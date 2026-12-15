@@ -8,7 +8,7 @@
   els.forEach((el) => io.observe(el));
 })();
 
-// Brand bubbles: open on hover, focus or tap; Escape or a tap elsewhere closes; nudged to stay on screen
+// Brand bubbles: open on hover, focus or first tap (a second tap follows the link); Escape or a tap elsewhere closes; nudged to stay on screen
 (() => {
   const items = [...document.querySelectorAll('.mk-item')]; if (!items.length) return;
   const close = () => items.forEach((li) => li.classList.remove('is-open'));
@@ -26,7 +26,11 @@
     li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
     li.addEventListener('focusin', () => open(li));
     li.addEventListener('focusout', close);
-    li.querySelector('button').addEventListener('click', () => open(li));
+    // on touch the first tap only shows the description; focus opens it before click, so remember the state at pointerdown
+    let first = false;
+    const link = li.querySelector('.mk-btn');
+    link.addEventListener('pointerdown', (e) => { first = e.pointerType !== 'mouse' && !li.classList.contains('is-open'); });
+    link.addEventListener('click', (e) => { if (first) { e.preventDefault(); open(li); } first = false; });
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
   addEventListener('pointerdown', (e) => { if (!e.target.closest('.mk-item')) close(); });
