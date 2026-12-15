@@ -62,7 +62,7 @@ const stair = (text) => {
   return cut(best).map((x) => `<span>${esc(x)}</span>`).join(' ');
 };
 // numbered steps: up to four in a row, longer lists in threes; <span> is the yellow bar
-const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p></li>`).join('')}</ol>`;
+const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b, note]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p>${note ? `<p class="step-note">${esc(note)}</p>` : ''}</li>`).join('')}</ol>`;
 
 // URL path of a page, e.g. "/en/networks/"
 const pathOf = (lang, page) => {
@@ -501,7 +501,7 @@ function servicePage(site, lang, siteKey, id) {
     <p class="muted">${esc(r.note)}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
-    ${stepsList(r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
+    ${stepsList(p ? r.steps.map((x, i) => (i === 2 ? [...x, `${pt.diag} ${p.diag} ${VAT[lang]}, ${pt.diagNote}`] : x)) : r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
     <div class="sheets">${prices}</div>
   </div>
 </section>`;

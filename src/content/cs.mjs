@@ -116,7 +116,7 @@ export default {
       cta: 'Co potřebujete?',
       features: [
         ["Ověřené díly", "Díly vybíráme podle toho, co budete na počítači dělat, a tak, aby se k sobě hodily."],
-        ["3 roky záruka", "Nový počítač od nás má tři roky záruky. Když se v té době něco pokazí, řešíte to přímo s námi."],
+        ["3 roky záruka", "Nový počítač od nás má tři roky záruky."],
         ["Ticho", "Kvalitní chlazení je základem tichého chodu a nízkých teplot komponent."],
         ["Zátěžový test", "Každou sestavu na míru před předáním několik hodin testujeme."],
       ],
@@ -133,7 +133,7 @@ export default {
       perk: 'prémiová herní i pracovní PC, 3letá záruka na nová, upgrady a opravy',
       mark: 'nejdřív zjistíme, v čem je chyba, potom řekneme cenu',
       // [word with the bubble, rest of the sentence, bubble text]
-      delid: ["Delid", "procesoru nabízíme těm nejnáročnějším: s takto upraveným procesorem dostanou ještě vyšší výkon.", "Delid je sejmutí kovového krytu procesoru a výměna materiálu pod ním. Teplo pak lépe prochází do chladiče."],
+      delid: ["Delid", "procesoru nabízíme těm nejnáročnějším: s takto upraveným procesorem dostanou ještě vyšší výkon. Na samotný delid se záruka nevztahuje.", "Delid je sejmutí kovového krytu procesoru a výměna materiálu pod ním. Teplo pak lépe prochází do chladiče."],
       story: [
         'Stisknete tlačítko, ventilátory se roztočí, ale obrazovka zůstane černá. A v hlavě už počítáte, co všechno na tom disku máte: fotky, rozdělanou práci, uložené hry.',
         'Počítačům se věnujeme deset let. Začalo to jako koníček a dál nás posouvá důvěra lidí, kteří nám svůj počítač svěří. Proto při opravě nejdřív zjistíme, v čem je chyba, potom řekneme cenu a teprve po vašem souhlasu se pustíme do práce.',
@@ -233,9 +233,9 @@ export default {
       stepsTitle: 'Jak probíhá oprava',
       steps: [
         ["Ozvete se", "Zavolejte, napište na WhatsApp nebo vyplňte formulář a popište, co zařízení dělá. Návštěvu si domluvte předem."],
-        ["Diagnostika", "Zařízení převezmeme a zjistíme, co je pokažené a co je potřeba opravit."],
+        ["Diagnostika", "Zjistíme, co je pokažené a co je potřeba opravit."],
         ["Cena předem", "Po diagnostice vám řekneme přesnou cenu opravy. Bez vašeho souhlasu neopravujeme."],
-        ["Oprava", "Po odsouhlasení ceny zařízení opravíme a dáme vám vědět, že si ho můžete převzít."],
+        ["Oprava", "Po odsouhlasení ceny zařízení opravíme."],
       ],
     },
     print: {

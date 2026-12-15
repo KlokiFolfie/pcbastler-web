@@ -124,7 +124,7 @@ export default {
       cta: 'What do you need?',
       features: [
         ["Proven parts", "We pick parts for what you will do on the computer, and so that they suit each other."],
-        ["3-year warranty", "A new PC from us has a three-year warranty. If something breaks in that time, you deal with us directly."],
+        ["3-year warranty", "A new PC from us has a three-year warranty."],
         ["Quiet", "Good cooling is the basis of quiet running and low component temperatures."],
         ["Stress-tested", "We test every custom build for several hours before handover."],
       ],
@@ -141,7 +141,7 @@ export default {
       perk: 'premium gaming and work PCs, 3-year warranty on new builds, upgrades and repairs',
       mark: 'we first find out what is wrong, then tell you the price',
       // [word with the bubble, rest of the sentence, bubble text]
-      delid: ["Delidding", "is our option for the most demanding customers: a delidded processor gives them even more performance.", "Delidding means taking the metal lid off the processor and replacing the material under it. Heat then moves to the cooler better."],
+      delid: ["Delidding", "is our option for the most demanding customers: a delidded processor gives them even more performance. The warranty does not cover the delidding itself.", "Delidding means taking the metal lid off the processor and replacing the material under it. Heat then moves to the cooler better."],
       story: [
         'You press the button, the fans spin up, but the screen stays black. And you are already counting what is on that drive: photos, unfinished work, saved games.',
         'We have been working with computers for ten years. It started as a hobby, and what keeps us going is the trust of people who hand us their computer. So with a repair we first find out what is wrong, then tell you the price, and only start once you agree.',
@@ -241,9 +241,9 @@ export default {
       stepsTitle: 'How a repair goes',
       steps: [
         ["Get in touch", "Call, message us on WhatsApp or use the form and describe what the device is doing. Please arrange a visit in advance."],
-        ["Diagnosis", "We take the device in and find out what is broken and what needs fixing."],
+        ["Diagnosis", "We find out what is broken and what needs fixing."],
         ["Price first", "After diagnosis we tell you the exact repair price. We do not repair without your approval."],
-        ["Repair", "Once you approve the price, we repair the device and let you know it is ready to collect."],
+        ["Repair", "Once you approve the price, we repair the device."],
       ],
     },
     print: {

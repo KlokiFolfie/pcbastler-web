@@ -741,6 +741,8 @@ body { background: var(--color-paper-2); }
 .js .steps li:not(.is-lit) span { transform: scaleX(0); }
 .js .steps li:not(.is-lit)::before { color: var(--color-muted); }
 
+#servis .steps .step-note { font-size: var(--text-sm); color: var(--color-muted); }
+
 /* v3.4: the service page servis block as a large price and repair list */
 #servis .sheets { grid-template-columns: minmax(0, 1fr); }
 #servis .rows dt { font: var(--display-weight) var(--text-2xl)/1.2 var(--font-display); color: var(--color-ink); }
