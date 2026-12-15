@@ -8,6 +8,31 @@
   els.forEach((el) => io.observe(el));
 })();
 
+// Brand bubbles: open on hover, focus or tap; Escape or a tap elsewhere closes; nudged to stay on screen
+(() => {
+  const items = [...document.querySelectorAll('.mk-item')]; if (!items.length) return;
+  const close = () => items.forEach((li) => li.classList.remove('is-open'));
+  const open = (li) => {
+    close(); li.classList.add('is-open');
+    const tip = li.querySelector('.bubble'), list = li.parentElement.getBoundingClientRect(), at = li.getBoundingClientRect();
+    tip.style.top = `${at.bottom - list.top}px`;
+    // computed from the layout width: the box itself may still be moving
+    const off = at.left + at.width / 2 - list.left - list.width / 2, left = list.left + list.width / 2 + off - tip.offsetWidth / 2;
+    const max = document.documentElement.clientWidth - 8 - tip.offsetWidth;
+    tip.style.setProperty('--dx', `${off + Math.min(Math.max(left, 8), max) - left}px`);
+  };
+  items.forEach((li) => {
+    li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(li); });
+    li.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') close(); });
+    li.addEventListener('focusin', () => open(li));
+    li.addEventListener('focusout', close);
+    li.querySelector('button').addEventListener('click', () => open(li));
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  addEventListener('pointerdown', (e) => { if (!e.target.closest('.mk-item')) close(); });
+  addEventListener('resize', close);
+})();
+
 // Steps light up one by one as the list scrolls up the screen
 (() => {
   const lists = [...document.querySelectorAll('.steps')]; if (!lists.length) return;

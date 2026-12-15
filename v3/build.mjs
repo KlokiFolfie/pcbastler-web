@@ -1,7 +1,7 @@
 // PC Bastler v3 (Hallmark redesign, Cobalt): `node v3/build.mjs` from the project root.
 // shortcut: copies the v1 build's helpers; delete whichever version you don't keep
 // Output: dist/pcbastler.sk, dist/pcbastler.cz (each with /en/)
-import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join, relative, posix } from 'node:path';
 import { sites, social, charityUrl, ratings } from '../src/config.mjs';
 import sk from '../src/content/sk.mjs';
@@ -468,6 +468,9 @@ function sheetsOf(s, extra = '') {
   const list = s.list ? `<div class="sheet"><h2>${esc(s.listTitle)}</h2><ul class="rows">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}</div>` : '';
   return list || extra ? `<div class="sheets">${list}${extra}</div>` : '';
 }
+// brand logos with a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
+const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
+const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><button type="button" class="mk-btn" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</button><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul></div>` : '';
 const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
 function servicePage(site, lang, siteKey, id) {
@@ -519,7 +522,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
-<section class="section story">
+<section class="section story${id === 'net' ? ' story--flow' : ''}">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
     <div class="story-body">${s.story.slice(1).map((x) => `<p>${mark(x)}</p>`).join('')}</div>
@@ -529,7 +532,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}
-    ${sheetsOf(s)}
+    ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>
 ${steps}
