@@ -1,0 +1,613 @@
+// PC Bastler v3 (Hallmark redesign, Cobalt): `node v3/build.mjs` from the project root.
+// shortcut: copies the v1 build's helpers; delete whichever version you don't keep
+// Output: dist/pcbastler.sk, dist/pcbastler.cz (each with /en/)
+import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { dirname, join, relative, posix } from 'node:path';
+import { sites, social, charityUrl, ratings } from '../src/config.mjs';
+import sk from '../src/content/sk.mjs';
+import cs from '../src/content/cs.mjs';
+import en from '../src/content/en.mjs';
+import { icons } from '../src/icons.mjs';
+import { reviews } from '../src/media.mjs';
+import { applyOverlay } from './overlay.mjs';
+import { privacy } from './privacy.mjs';
+import { lucide } from './lucide.mjs';
+import { brands } from './brands.mjs';
+import { map } from './map.mjs';
+
+// one icon recipe for the whole site: Lucide, 24px grid, stroke 1.5; brand marks from Simple Icons
+const ico = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[n]}</svg>`;
+const brand = (n) => `<svg class="ic ic--brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${brands[n]}"/></svg>`;
+
+const content = { sk, cs, en };
+applyOverlay(content, icons);
+const SERVICES = ['pc', 'net', 'it', 'smart', 'print'];
+const PAGES = ['home', ...SERVICES, 'contact', 'privacy'];
+const VAT = { sk: 'bez DPH', cs: 'bez DPH', en: 'excl. VAT' };
+const DIST = 'dist-v3';
+// Hero 3D scenes (public/scene.js): "featured|floaters". Featured = big draggable model.
+const SCENES = {
+  home: 'pc,fan,router,house,chip,printer,ram,wifi,screwdriver',
+  pc: 'pc|fan,chip,ram,fan',
+  net: 'router|switch,wifi,router,switch,wifi',
+  it: 'chip|router,switch,pc,chip',
+  smart: 'house|bulb,thermostat,wifi,bulb',
+  repair: 'fan|screwdriver,phone,chip,ram',
+  print: 'printer|cube,gear,cube,gear',
+  contact: 'phone,wifi,router,pc',
+};
+const scene = (page, here) => `<canvas class="scene" data-models="${SCENES[page]}" aria-hidden="true"></canvas>`;
+const sceneScript = (here) => `<script src="${rel(here, '/')}scene.js" defer></script>`;
+const todos = new Set();
+
+// "TODO: ..." values are treated as missing (hidden on the page, listed after build)
+const val = (v, label) => {
+  if (typeof v === 'string' && v.startsWith('TODO')) { todos.add(`${label}: ${v}`); return ''; }
+  return v || '';
+};
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const tel = (p) => 'tel:' + p.replace(/\s/g, '');
+
+// URL path of a page, e.g. "/en/networks/"
+const pathOf = (lang, page) => {
+  const base = lang === 'en' ? '/en/' : '/';
+  const slug = content[lang].slugs[page];
+  return base + (slug ? slug + '/' : '');
+};
+// Relative link so the build works from any folder (preview, file://, subpath)
+let ABS = false; // 404 pages are served at any URL, so they use absolute paths
+const rel = (from, to) => {
+  if (ABS) return to;
+  const r = posix.relative(from, to) || '.';
+  return (r.endsWith('/') ? r : r + '/').replace(/^\.\/$/, './');
+};
+
+function reviewsBlock(lang) {
+  const t = content[lang].ui, en = lang === 'en';
+  const item = (r, i) => `<figure class="quote${i ? '' : ' quote--lead'}" data-reveal style="--i:${i}"><blockquote lang="${en ? 'en' : r.lang}"><p>${esc(en ? r.en : r.text)}</p></blockquote><figcaption>${esc(r.author)}${en ? ` <span class="muted">(${esc(t.translated[r.lang])})</span>` : ''}</figcaption></figure>`;
+  return `<section class="section" aria-labelledby="h-reviews">
+  <div class="container">
+    <h2 id="h-reviews">${esc(t.reviews)}</h2>
+    <div class="quotes">${reviews.map(item).join('')}</div>
+  </div>
+</section>`;
+}
+
+// Podaj notebook ďalej: a laptop that gets fixed and handed on (draws once when the band scrolls in)
+
+
+function logo() {
+  // PC Bastler logo, concept B (fan in a tile), placeholder until the final logo kit; colours come from CSS tokens.
+  return `<svg class="logo" viewBox="0 0 900 256" role="img" aria-label="PC Bastler">
+  <rect class="logo-tile" width="256" height="256" rx="58"/>
+  <path class="logo-fan" d="M128.00 102.00Q154.56 71.73 211.27 80.23A96 96 0 0 1 223.53 137.51Q182.17 102.71 144.75 108.11ZM152.73 119.97Q189.72 135.87 199.16 192.44A96 96 0 0 1 148.48 221.79Q168.79 171.70 152.09 137.78ZM143.28 149.03Q139.59 189.13 88.71 215.59A96 96 0 0 1 45.13 176.46Q99.04 180.30 126.14 153.93ZM112.72 149.03Q73.44 157.91 32.55 117.70A96 96 0 0 1 56.30 64.16Q69.31 116.62 102.76 134.24ZM103.27 119.97Q82.69 85.35 108.30 34.04A96 96 0 0 1 166.56 40.09Q120.69 68.67 114.26 105.93Z"/>
+  <circle class="logo-hub" cx="128" cy="128" r="32"/><circle class="logo-tile" cx="128" cy="128" r="10"/>
+  <text class="logo-word" x="300" y="170" font-size="124" font-weight="700" letter-spacing="-3">PC Bastler</text>
+</svg>`;
+}
+
+const FLAG = {
+  cz: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#d7141a"/><path d="M0 0l12 8L0 16z" fill="#11457e"/></svg>',
+  sk: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0b4ea2"/><rect y="10.67" width="24" height="5.33" fill="#ee1c25"/></svg>',
+  en: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.2"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg>',
+};
+
+// Reviews stay off until real Google or Facebook reviews are supplied (owner item)
+
+
+// schema.org data for search engines and AI assistants (only facts that are already on the page)
+function structuredData(site, siteKey, lang, url) {
+  const t = content[lang];
+  const m = /^(.+), (\d{3} ?\d{2}) (.+)$/.exec(site.address || '');
+  const legal = val(site.company, `${siteKey}.company`);
+  const data = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'LocalBusiness', '@id': `${url}#business`, name: 'PC Bastler', ...(legal && { legalName: legal }), url,
+      description: t.home.lead, telephone: site.phones, email: site.email,
+      ...(m && { address: { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: siteKey === 'sk' ? 'SK' : 'CZ' } }),
+      areaServed: [{ '@type': 'Country', name: 'Slovakia' }, { '@type': 'Country', name: 'Czechia' }],
+      makesOffer: SERVICES.map((sv) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.services[sv].name } })),
+      sameAs: [social.facebook, social.instagram] },
+    { '@type': 'WebSite', '@id': `${url}#site`, url, name: 'PC Bastler', inLanguage: t.htmlLang },
+  ] };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
+
+// Operator details in the footer as a small table of labelled values (the register line sits below it)
+const SEAT = { sk: 'Sídlo', cs: 'Sídlo', en: 'Registered office' };
+function legalBlock(t, company, seat, ids, reg) {
+  const rows = (ids ? ids.split(', ') : []).map((x) => { const m = /^(.*) (\S+)$/.exec(x); return m ? [m[1], m[2]] : null; }).filter(Boolean);
+  const lang = t.htmlLang.slice(0, 2);
+  return `<section class="legal" aria-labelledby="f-legal">
+      <h2 class="foot-h" id="f-legal">${esc(t.ui.footer.company)}</h2>
+      <dl class="legal-list">
+        <div><dt>${{ sk: 'Firma', cs: 'Firma', en: 'Company' }[lang]}</dt><dd>${esc(company)}</dd></div>
+        ${seat ? `<div><dt>${SEAT[lang]}</dt><dd>${esc(seat)}</dd></div>` : ''}
+        ${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+      </dl>
+      ${reg ? `<p class="legal-reg">${esc(reg)}</p>` : ''}
+    </section>`;
+}
+
+function layout({ site, siteKey, lang, page, title, description, body }) {
+  const t = content[lang];
+  const here = pathOf(lang, page);
+  const otherLang = lang === 'en' ? site.lang : 'en';
+  const other = sites[site.other];
+  const otherCountryLang = lang === 'en' ? 'en' : other.lang;
+  const abs = (s, l) => `https://${s.domain}${pathOf(l, page)}`;
+  const link = (p) => rel(here, pathOf(lang, p));
+  const cur = (p) => (p === page ? ' aria-current="page"' : '');
+  const alternates = [
+    ['sk-SK', abs(sites.sk, 'sk')], ['en-SK', abs(sites.sk, 'en')],
+    ['cs-CZ', abs(sites.cz, 'cs')], ['en-CZ', abs(sites.cz, 'en')],
+    ['x-default', abs(sites.sk, 'en')],
+  ].map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join('\n  ');
+  const company = val(site.company, `${siteKey}.company`);
+  const ids = val(site.ids, `${siteKey}.ids`);
+  const address = val(site.seat || site.address, `${siteKey}.address`);
+  const reg = site.reg?.[lang] || site.reg?.[site.lang] || '';
+  const ol = content[otherLang];
+
+  return `<!doctype html>
+<html lang="${t.htmlLang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${abs(site, lang)}">
+  ${alternates}
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:locale" content="${lang === 'en' ? 'en_GB' : site.locale.replace('-', '_')}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PC Bastler">
+  <meta property="og:url" content="${abs(site, lang)}">
+  <meta property="og:image" content="https://${site.domain}/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="${rel(here, '/')}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${rel(here, '/')}styles.css">
+  ${page === 'home' ? structuredData(site, siteKey, lang, abs(site, lang)) : ''}
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="${rel(here, '/')}motion.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : lang === 'cs' ? 'Přeskočit na obsah' : 'Preskočiť na obsah'}</a>
+<header class="top on-dark">
+  <nav class="float" aria-label="${esc(t.ui.menu)}">
+    <a class="brand" href="${link('home')}">${logo()}</a>
+    <details class="menu">
+      <summary>${esc(t.ui.services)}</summary>
+      <ul>${SERVICES.map((p) => `<li><a href="${link(p)}"${cur(p)}>${esc(t.services[p].name)}</a></li>`).join('')}</ul>
+    </details>
+    <a class="navlink" href="${link('contact')}"${cur('contact')}>${esc(t.ui.contact)}</a>
+    <span class="switch">
+      <a class="flag" href="${abs(other, otherCountryLang)}" hreflang="${site.other === 'cz' ? 'cs' : 'sk'}" lang="${site.other === 'cz' ? 'cs' : 'sk'}" title="${esc(t.ui.country[site.other])}" aria-label="${esc(t.ui.country[site.other])} (${other.domain})">${FLAG[site.other]}</a>
+      <a class="flag" href="${rel(here, pathOf(otherLang, page))}" hreflang="${ol.htmlLang}" lang="${ol.htmlLang}" title="${esc(ol.ui.langName)}" aria-label="${esc(ol.ui.langName)}">${FLAG[otherLang === 'en' ? 'en' : siteKey]}</a>
+    </span>
+  </nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="foot on-dark">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="${link('home')}">${logo()}</a>
+        <p>${esc(t.home.h1.replace(/<[^>]+>/g, ''))}</p>
+      </div>
+      <nav aria-labelledby="f-services">
+        <h2 class="foot-h" id="f-services">${esc(t.ui.services)}</h2>
+        <ul>${SERVICES.map((p) => `<li><a href="${link(p)}">${esc(t.services[p].name)}</a></li>`).join('')}</ul>
+      </nav>
+      <div>
+        <h2 class="foot-h">${esc(t.ui.contact)}</h2>
+        <ul class="foot-contact">
+          ${site.phones.map((p) => `<li>${ico('phone')}<a href="${tel(p)}" data-evt="call">${p}</a></li>`).join('')}
+          <li>${ico('mail')}<a href="mailto:${site.email}">${site.email}</a></li>
+          <li>${brand('whatsapp')}<a href="https://wa.me/${social.whatsapp}">WhatsApp</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="foot-h">${esc(t.ui.footer.social)}</h2>
+        <ul class="foot-social">
+          <li><a class="soc" href="${social.facebook}" aria-label="Facebook">${brand('facebook')}</a></li>
+          <li><a class="soc" href="${social.instagram}" aria-label="Instagram">${brand('instagram')}</a></li>
+          <li><a class="soc" href="https://wa.me/${social.whatsapp}" aria-label="WhatsApp">${brand('whatsapp')}</a></li>
+        </ul>
+      </div>
+    </div>
+    ${company ? legalBlock(t, company, address, ids, reg) : ''}
+    <div class="foot-bar">
+      <p class="fine">© ${new Date().getFullYear()} PC Bastler</p>
+      <p class="fine foot-lang"><a href="${link('privacy')}">${esc(t.ui.footer.privacy)}</a><a href="${rel(here, pathOf(otherLang, page))}" hreflang="${ol.htmlLang}" lang="${ol.htmlLang}">${esc(ol.ui.langName)}</a><a href="${abs(other, otherCountryLang)}">PC Bastler ${esc(t.ui.country[site.other])}</a></p>
+    </div>
+  </div>
+</footer>
+${body.includes('class="scene"') ? sceneScript(here) : ''}
+${body.includes('class="h-captcha"') ? '<script src="https://web3forms.com/client/script.js" async defer></script>' : ''}
+${body.includes('class="field"') ? `<script src="${rel(here, '/')}field.js" defer></script>` : ''}
+</body>
+</html>`;
+}
+
+// One office per country: what each site has on file (TODO values stay hidden)
+function officePlate(key, lang, slim = false) {
+  const o = sites[key], t = content[lang], c = t.contact;
+  const address = val(o.address, `${key}.address`);
+  const company = slim ? '' : val(o.company, `${key}.company`), ids = slim ? '' : val(o.ids, `${key}.ids`), seat = slim ? '' : val(o.seat, `${key}.seat`);
+  const seatLabel = { sk: 'Sídlo', cs: 'Sídlo', en: 'Registered office' }[lang], coLabel = { sk: 'Firma', cs: 'Firma', en: 'Company' }[lang];
+  return `<section class="plate office" data-c="${key}" aria-labelledby="office-${key}">
+    <h3 id="office-${key}">${esc(t.ui.country[key])}</h3>
+    <dl>
+      ${slim ? '' : `<div><dt>${esc(c.phone)}</dt><dd>${o.phones.map((p) => `<a href="${tel(p)}">${p}</a>`).join('<br>')}</dd></div>
+      <div><dt>${esc(c.email)}</dt><dd><a href="mailto:${o.email}">${o.email}</a></dd></div>`}
+      ${address ? `<div><dt>${esc(c.address)}</dt><dd>${esc(address)}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(address)}" target="_blank" rel="noopener">${esc(c.map)}</a></dd></div>` : ''}
+      ${seat && seat !== address ? `<div><dt>${seatLabel}</dt><dd>${esc(seat)}</dd></div>` : ''}
+      ${company ? `<div><dt>${coLabel}</dt><dd>${esc(company)}${ids ? `<br>${ids.split(', ').map(esc).join('<br>')}` : ''}</dd></div>` : ''}
+    </dl>
+  </section>`;
+}
+
+// Where we work: Slovakia and Czechia with a dot per base, the two addresses and the by-appointment note
+function areaBlock(lang, slim = false) {
+  const t = content[lang], a = t.ui.area, [skName, czName] = [t.ui.country.sk, t.ui.country.cz];
+  // pin: a dark chip beside the dot; town: a grey dot with a small label, all towns one size
+  const pin = ([x, y], label, dx = 12) => { const wd = Math.round(label.length * 6.9 + 16), x0 = x + dx; return `<g class="pin"><circle class="pin-ping" cx="${x}" cy="${y}" r="5"/><circle class="pin-dot" cx="${x}" cy="${y}" r="5"/><rect class="pin-chip" x="${x0}" y="${y - 10}" width="${wd}" height="20" rx="4"/><text class="pin-label" x="${x0 + wd / 2}" y="${y + 4}" text-anchor="middle">${esc(label)}</text></g>`; };
+  const town = ([x, y], label, anchor = 'start', tx = 6, ty = 3.2) => `<g class="town"><circle cx="${x}" cy="${y}" r="2.8"/><text x="${x + (anchor === 'end' ? -tx : tx)}" y="${y + ty}" text-anchor="${anchor}">${esc(label)}</text></g>`;
+  const c = map.city, prague = lang === 'en' ? 'Prague' : 'Praha';
+  return `<section class="section area" aria-labelledby="h-area">
+  <div class="container area-in">
+    <div class="area-text">
+      <h2 id="h-area">${esc(a.title)}</h2>
+      <p class="lead">${esc(a.lead)}</p>
+      <div class="offices">${['cz', 'sk'].map((k) => officePlate(k, lang, slim)).join('')}</div>
+      <p class="visit-note">${ico('calendar-check')}<span>${esc(a.visits)}</span></p>
+    </div>
+    <figure class="map">
+      <svg viewBox="${map.box.join(' ')}" role="img" aria-label="${esc(['Hrubá Borša', prague].join(', '))}">
+        <defs>
+          <linearGradient id="fl"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="fr" x1="1" x2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="ft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <linearGradient id="fb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+          <mask id="nbmask" maskUnits="userSpaceOnUse" x="${map.box[0]}" y="${map.box[1]}" width="${map.box[2]}" height="${map.box[3]}">
+            <rect x="${map.box[0]}" y="${map.box[1]}" width="${map.box[2]}" height="${map.box[3]}" fill="#fff"/>
+            <rect x="${map.box[0]}" y="${map.box[1]}" width="110" height="${map.box[3]}" fill="url(#fl)"/>
+            <rect x="${map.box[0] + map.box[2] - 110}" y="${map.box[1]}" width="110" height="${map.box[3]}" fill="url(#fr)"/>
+            <rect x="${map.box[0]}" y="${map.box[1]}" width="${map.box[2]}" height="90" fill="url(#ft)"/>
+            <rect x="${map.box[0]}" y="${map.box[1] + map.box[3] - 90}" width="${map.box[2]}" height="90" fill="url(#fb)"/>
+          </mask>
+        </defs>
+        <path class="map-nb" mask="url(#nbmask)" d="${map.nb}"/>
+        <g class="country" data-c="cz"><path class="map-land" d="${map.cz}"/><text class="map-country" x="${map.czc[0]}" y="${map.czc[1] + 6}" text-anchor="middle">${esc(czName)}</text></g>
+        <g class="country" data-c="sk"><path class="map-land" d="${map.sk}"/><text class="map-country" x="${map.skc[0]}" y="${map.skc[1] + 6}" text-anchor="middle">${esc(skName)}</text></g>
+        ${town(c.br, 'Brno')}${town(c.os, 'Ostrava', 'end')}${town(c.ke, 'Košice', 'end')}${town(c.zi, 'Žilina')}${town(c.ba, 'Bratislava', 'start', -8, -15)}
+        ${pin(c.pr, prague)}${pin(c.hb, 'Hrubá Borša', 11)}
+      </svg>
+    </figure>
+  </div>
+</section>`;
+}
+
+// The close: contact details and the enquiry form
+function contactBlock(site, lang, siteKey, { details = true, dark = false, here = '/' } = {}) {
+  const t = content[lang], f = t.ui.form, c = t.contact;
+  const api = !!site.formKey; // Web3Forms (web3forms.com): the key is public by design, it only routes mail to the owner's address
+  const action = api ? 'https://api.web3forms.com/submit' : `mailto:${site.email}`;
+  const enc = api ? '' : ' enctype="text/plain"';
+  if (!api) todos.add(`${siteKey}.formKey: form falls back to mailto`);
+  const address = val(site.address, `${siteKey}.address`);
+  return `<section class="section close${dark ? ' on-dark' : ''}" id="kontakt" aria-labelledby="h-contact">
+  <div class="container close-in">
+    <div class="close-text">
+      <h2 id="h-contact">${esc(f.title)}</h2>
+      <p class="lead">${esc(f.lead)}</p>
+      ${details ? `<ul class="quick">
+        ${site.phones.map((p) => `<li>${ico('phone')}<a href="${tel(p)}" data-evt="call">${p}</a></li>`).join('')}
+        <li>${ico('mail')}<a href="mailto:${site.email}">${site.email}</a></li>
+        <li>${brand('whatsapp')}<a href="https://wa.me/${social.whatsapp}" data-evt="whatsapp">WhatsApp</a></li>
+      </ul>` : ''}
+    </div>
+    <form class="form" method="post" action="${action}"${enc}${api ? ` data-api data-ok="${esc(f.ok)}" data-fail="${esc(f.fail)}"` : ''}>
+      ${api ? `<input type="hidden" name="access_key" value="${esc(site.formKey)}"><input type="hidden" name="subject" value="${esc(`PC Bastler: ${site.domain}`)}"><input type="hidden" name="from_name" value="PC Bastler web"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">` : ''}
+      <div class="row">
+        <label>${esc(f.name)}<input name="name" autocomplete="name" required></label>
+        <label>${esc(f.company)}<input name="company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>${esc(f.phone)}<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>${esc(f.email)}<input name="email" type="email" autocomplete="email"></label>
+      </div>
+      <label>${esc(f.message)}<textarea name="message" rows="3" required></textarea></label>
+      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      ${api ? `<div class="h-captcha" data-captcha="true" data-lang="${lang}"></div>` : ''}
+      <div class="form-end">
+        <fieldset><legend>${esc(f.prefer)}</legend>
+          <label class="choice"><input type="radio" name="prefer" value="call" checked> ${esc(f.callMe)}</label>
+          <label class="choice"><input type="radio" name="prefer" value="write"> ${esc(f.writeMe)}</label>
+        </fieldset>
+        <button class="btn btn--primary" type="submit" data-evt="form-send">${esc(f.send)}</button>
+      </div>
+      <p class="form-note">${esc(f.note)} <a href="${rel(here, pathOf(lang, 'privacy'))}">${esc(f.privacy)}</a></p>
+      <p class="form-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>`;
+}
+
+// What we do, as an index of rows (no icon tiles)
+function serviceIndex(lang, here, exclude) {
+  const t = content[lang];
+  return `<ul class="index">${SERVICES.filter((s) => s !== exclude).map((s, i) => `<li data-reveal style="--i:${i}"><a href="${rel(here, pathOf(lang, s))}"><span class="index-icon draw" aria-hidden="true">${icons[s]}</span><span class="index-name">${esc(t.services[s].name)}</span><span class="index-text">${esc(t.services[s].short)}</span></a></li>`).join('')}</ul>`;
+}
+
+
+const motionToggle = (t) => `<button class="motion-toggle" type="button" aria-pressed="false" aria-label="${esc(t.ui.motion[0])}" data-labels="${esc(t.ui.motion.join('|'))}"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`;
+
+
+// Facebook and Google summary above the reviews: two link cards (numbers live in src/config.mjs)
+const RATE = {
+  sk: { fb: ['100 %', 'odporúča, 40 recenzií'], g: ['5,0', 'z 5, 13 recenzií'], go: (n) => `Prečítať recenzie na ${n} (otvorí sa v novej karte)` },
+  cs: { fb: ['100 %', 'doporučuje, 40 recenzí'], g: ['5,0', 'z 5, 13 recenzí'], go: (n) => `Přečíst recenze na ${n} (otevře se v nové záložce)` },
+  en: { fb: ['100%', 'recommend, 40 reviews'], g: ['5.0', 'out of 5, 13 reviews'], go: (n) => `Read reviews on ${n} (opens in a new tab)` },
+};
+const ratingLine = (lang) => {
+  const R = RATE[lang], star = `<svg class="ic ic--star" viewBox="0 0 24 24" aria-hidden="true">${lucide.star}</svg>`;
+  const card = (name, logo, r, url, lead) => `<li><a class="src" href="${url}" target="_blank" rel="noopener" aria-label="${esc(`${name}: ${r[0]} ${r[1]}. ${R.go(name)}`)}">
+        <span class="src-logo">${logo}</span>
+        <span class="src-body"><span class="src-name">${name}</span><span class="src-score">${lead}<strong>${r[0]}</strong></span><span class="src-note">${esc(r[1])}</span></span>
+        <span class="src-go">${ico('arrow-up-right')}</span></a></li>`;
+  return `<ul class="rv-sum">
+      ${card('Facebook', brand('facebook'), R.fb, ratings.facebook.url, ico('thumbs-up'))}
+      ${card('Google', brand('google'), R.g, ratings.google.url, `<span class="stars">${star.repeat(5)}</span>`)}
+    </ul>`;
+};
+const reviewsSection = (t, lang, showEn) => `
+<section class="section reviews" aria-labelledby="h-reviews">
+  <div class="container voices" data-rv>
+    <h2 id="h-reviews">${esc(t.ui.reviews)}</h2>
+    ${ratingLine(lang)}
+    <div class="rv">
+      <ol class="rv-list">${reviews.map((r) => `<li><figure><blockquote lang="${showEn ? 'en' : r.lang}"><p><span class="rv-full">${esc(showEn ? r.en : r.text)}</span><span class="rv-typed" aria-hidden="true"><span class="t-done"></span><span class="rv-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(showEn ? r.en : r.text)}</span></span></p></blockquote><figcaption class="cite">${esc(r.author)}${showEn ? ` <span class="muted">(${esc(t.ui.translated[r.lang])})</span>` : ''}</figcaption></figure></li>`).join('')}</ol>
+      <div class="dots">${reviews.map((r, i) => `<button class="dot" type="button" data-go="${i}" aria-label="${esc(r.author)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+    </div>
+  </div>
+</section>`;
+
+function homePage(site, lang, siteKey) {
+  const t = content[lang], h = t.home, here = pathOf(lang, 'home');
+  const showEn = lang === 'en';
+  return {
+    title: h.title,
+    description: h.description,
+    body: `<section class="hero hero--term" id="sluzby" aria-labelledby="h-hero">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="container term-hero">
+    <div class="term-head">
+      <h1 id="h-hero">${h.h1.replace(/<[^>]+>/g, '')}</h1>
+      <p class="lead">${esc(h.lead)}</p>
+      <p class="actions"><a class="btn btn--primary" href="#kontakt" data-evt="hero-write">${esc(t.ui.write)}</a><a class="textlink" href="https://wa.me/${social.whatsapp}" data-evt="hero-whatsapp">WhatsApp</a></p>
+    </div>
+    <div class="term" data-term>
+      <h2 id="h-services" class="visually-hidden">${esc(h.servicesTitle)}</h2>
+      <ol class="term-list">${SERVICES.map((s, i) => `<li data-i="${i}"><a class="term-link" href="${rel(here, pathOf(lang, s))}"><span class="term-icon" aria-hidden="true">${icons[s]}</span><span class="term-name">${esc(t.services[s].name)}</span></a>${[t.services[s].rot, t.services[s].perk].map((x, k) => `<p class="term-line${k ? ' term-line--perk' : ''}"><span class="term-prompt" aria-hidden="true">&gt;</span><span class="term-full">${esc(x)}</span><span class="term-typed" aria-hidden="true"><span class="t-done"></span><span class="term-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(x)}</span></span></p>`).join('')}</li>`).join('')}</ol>
+      <div class="dots">${SERVICES.map((s, i) => `<button class="dot" type="button" data-go="${i}" aria-label="${esc(t.services[s].name)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
+      ${motionToggle(t)}
+    </div>
+  </div>
+  <a class="hero-next" href="#vyber" aria-label="${{ sk: 'Pokračovať nižšie', cs: 'Pokračovat dál', en: 'Continue down' }[lang]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</section>
+<section class="section band--cast" id="vyber" aria-labelledby="h-pick">
+  <div class="container pick">
+    <h2 id="h-pick">${esc(t.ui.pick.title)}</h2>
+    <fieldset class="chips" aria-labelledby="h-pick">${t.ui.pick.problems.map(([q], i) => `<label class="chip"><input type="radio" name="pick" value="${i}"${i ? '' : ' checked'}><span>${esc(q)}</span></label>`).join('')}</fieldset>
+    <div class="answers" aria-live="polite">${t.ui.pick.problems.map(([, id], i) => `<div class="answer plate" data-q="${i}"><span class="answer-icon draw" aria-hidden="true">${icons[id]}</span><div><h3>${esc(t.services[id].name)}</h3><p>${esc(t.services[id].lead)}</p><p class="actions"><a class="textlink" href="${rel(here, pathOf(lang, id))}">${esc(t.ui.pick.more)}</a></p></div></div>`).join('')}</div>
+  </div>
+</section>
+<section class="section" aria-labelledby="h-why">
+  <div class="container fair">
+    <div>
+      <h2 id="h-why">${esc(h.why[2][0])}</h2>
+      <p class="lead">${esc(h.why[2][1])}</p>
+    </div>
+    <ul class="claims">${[h.why[0], h.why[1], h.time].map(([a, b], i) => `<li data-reveal style="--i:${i}"><span class="claim-icon draw" aria-hidden="true">${icons.why[[2, 1, 3][i]]}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div></li>`).join('')}</ul>
+  </div>
+</section>
+${areaBlock(lang, true)}
+<section class="section charity" aria-labelledby="h-charity">
+  <div class="container charity-in plate">
+    <div class="flow" data-flow>
+      <ol class="flow-nodes">${t.ui.charity.flow.map((w, i) => `<li><span class="node" aria-hidden="true">${icons.flow[i]}</span><span class="flow-word">${esc(w)}</span></li>`).join('')}</ol>
+      <div class="track" aria-hidden="true"><span class="carry">${icons.laptop}</span></div>
+    </div>
+    <div>
+      <h2 id="h-charity">${esc(t.ui.charity.title)}</h2>
+      <p class="lead">${esc(t.ui.charity.text)}</p>
+    </div>
+    <p class="actions"><a class="btn btn--secondary" href="${charityUrl || '#kontakt'}"${charityUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(t.ui.charity.cta)}</a></p>
+  </div>
+</section>
+${reviewsSection(t, lang, showEn)}${contactBlock(site, lang, siteKey, { here })}`,
+  };
+}
+
+// Servis estimator: hours x hourly rate; needs JS, hidden without it
+function calcBlock(t, p, lang) {
+  const c = t.ui.calc;
+  return `<div class="calc" data-calc data-dec="${lang === 'en' ? '.' : ','}" data-rate="${p.rate}" data-unit="${esc(p.unit)}" data-hunit="${esc(c.unit)}">
+    <h3>${esc(c.title)}</h3>
+    <label for="calc-h">${esc(c.hours)}</label>
+    <input id="calc-h" type="range" min="1" max="6" step="0.5" value="2">
+    <p class="calc-out">${esc(c.result)}: <output for="calc-h">2 ${esc(c.unit)}, ${2 * p.rate} ${esc(p.unit)}</output> <span class="muted">${VAT[lang]}</span></p>
+    <p class="muted">${esc(c.note)}</p>
+  </div>`;
+}
+
+function sheetsOf(s, extra = '') {
+  const list = s.list ? `<div class="sheet"><h2>${esc(s.listTitle)}</h2><ul class="rows">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}</div>` : '';
+  return list || extra ? `<div class="sheets">${list}${extra}</div>` : '';
+}
+const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
+
+function servicePage(site, lang, siteKey, id) {
+  const t = content[lang], s = t.services[id], here = pathOf(lang, id);
+  const steps = s.steps ? `<section class="section section--well" aria-labelledby="h-steps">
+  <div class="container">
+    <h2 id="h-steps">${esc(s.stepsTitle)}</h2>
+    <ol class="steps">${s.steps.map(([a, b], i) => `<li data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+  </div>
+</section>` : '';
+  // PC na mieru a servis: the repair service lives here as its own section with prices and the estimator
+  let servis = '';
+  if (id === 'pc') {
+    const r = t.services.repair, p = site.prices, pt = t.ui.prices;
+    if (!p) todos.add(`${siteKey}.prices: missing, showing "price on request"`);
+    const prices = `<div class="sheet price"><h2>${esc(pt.title)}</h2>${p ? `<dl class="rows">
+      <div><dt>${esc(pt.hour)}</dt><dd class="num">${esc(p.hour)} <span class="muted">${esc(pt.perHour)}</span></dd></div>
+      <div><dt>${esc(pt.diag)}<span class="muted">${esc(pt.diagNote)}</span></dt><dd class="num">${esc(p.diag)}</dd></div>
+    </dl><p class="muted">${VAT[lang]}</p>` : ''}<p>${esc(pt.onRequest)}</p>${p ? calcBlock(t, p, lang) : ''}</div>`;
+    servis = `<section class="section section--well" id="servis" aria-labelledby="h-servis">
+  <div class="container">
+    <h2 id="h-servis">${esc(r.name)}</h2>
+    <p class="lead">${esc(r.lead)}</p>
+    ${featuresOf(r)}
+    ${sheetsOf(r, prices)}
+  </div>
+</section>`;
+  }
+  return {
+    title: `${s.name}: PC Bastler`,
+    description: `${s.lead} ${s.short}`,
+    body: `<section class="hero hero--stage on-dark" aria-labelledby="h-hero">
+  ${scene(id)}
+  <div class="container stage">
+    <div class="stage-text">
+      <p class="crumb"><a href="${rel(here, pathOf(lang, 'home'))}#sluzby">${esc(t.ui.services)}</a></p>
+      <h1 id="h-hero">${esc(s.name)}</h1>
+      <p class="lead">${esc(s.lead)}</p>
+      <p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>
+      <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(t.services.repair.name)}</a>` : ''}</p>
+    </div>
+    <div class="hero-stage" aria-hidden="true"><div class="hero-icon">${icons[id]}</div></div>
+  </div>
+  ${motionToggle(t)}
+</section>
+<section class="section" aria-labelledby="h-features">
+  <div class="container">
+    <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
+    ${featuresOf(s)}
+    ${sheetsOf(s)}
+  </div>
+</section>
+${steps}
+${servis}
+${contactBlock(site, lang, siteKey)}
+<section class="section" aria-labelledby="h-more">
+  <div class="container">
+    <h2 id="h-more">${esc(t.home.servicesTitle)}</h2>
+    ${serviceIndex(lang, here, id)}
+  </div>
+</section>`,
+  };
+}
+
+
+function privacyPage(site, lang, siteKey) {
+  const t = content[lang];
+  const company = val(site.company, `${siteKey}.company`);
+  const seat = val(site.seat || site.address, `${siteKey}.address`);
+  const ids = val(site.ids, `${siteKey}.ids`);
+  const doc = privacy[lang]({ company, seat, ids, email: site.email, phone: site.phones[0], provider: site.formProvider, dpa: site.dpa });
+  const html = (x) => esc(x).replace('{dpa}', `<a href="${site.dpa.url}" target="_blank" rel="noopener">${esc(site.dpa.name)}</a>`);
+  return {
+    title: `${doc.title}: PC Bastler`,
+    description: doc.sections[0][1][0].slice(0, 150),
+    body: `<section class="section prose" aria-labelledby="h-hero"><div class="container">
+  <h1 id="h-hero">${esc(doc.title)}</h1>
+  ${doc.sections.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((x) => `<p>${html(x)}</p>`).join('')}`).join('\n  ')}
+</div></section>`,
+  };
+}
+
+function contactPage(site, lang, siteKey) {
+  const t = content[lang], c = t.contact;
+  const address = val(site.address, `${siteKey}.address`);
+  return {
+    title: `${c.title}: PC Bastler`,
+    description: c.lead,
+    body: `<section class="hero hero--banner on-dark" aria-labelledby="h-hero">
+  ${scene('contact')}
+  <div class="container">
+    <h1 id="h-hero">${esc(c.title)}</h1>
+    <p class="lead">${esc(c.lead)}</p>
+    <dl class="facts facts--big">
+      <div><dt>${esc(c.phone)}</dt><dd>${site.phones.map((p) => `<a href="${tel(p)}">${p}</a>`).join('<br>')}<br><a href="https://wa.me/${social.whatsapp}">WhatsApp</a></dd></div>
+      <div><dt>${esc(c.email)}</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
+      ${address ? `<div><dt>${esc(c.address)}</dt><dd>${esc(address)}<br><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(address)}">${esc(c.map)}</a><br><span class="muted">${esc(t.ui.footer.visits)}</span></dd></div>` : ''}
+    </dl>
+  </div>
+  ${motionToggle(t)}
+</section>
+${areaBlock(lang)}
+${contactBlock(site, lang, siteKey, { details: false, dark: false, here: pathOf(lang, 'contact') })}`,
+  };
+}
+
+// ---- build ----
+rmSync(DIST, { recursive: true, force: true });
+const out = (domain, urlPath, html) => {
+  const file = join(DIST, domain, urlPath, 'index.html');
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+};
+let count = 0;
+for (const [siteKey, site] of Object.entries(sites)) {
+  for (const lang of [site.lang, 'en']) {
+    for (const page of PAGES) {
+      const p = page === 'home' ? homePage(site, lang, siteKey)
+        : page === 'contact' ? contactPage(site, lang, siteKey)
+        : page === 'privacy' ? privacyPage(site, lang, siteKey)
+        : servicePage(site, lang, siteKey, page);
+      out(site.domain, pathOf(lang, page), layout({ site, siteKey, lang, page, ...p }));
+      count++;
+    }
+  }
+  // /servis/ moved into PC na mieru a servis
+  for (const lang of [site.lang, 'en']) {
+    const to = pathOf(lang, 'pc') + '#servis';
+    out(site.domain, pathOf(lang, 'repair'), `<!doctype html><html lang="${content[lang].htmlLang}"><head><meta charset="utf-8"><title>${esc(content[lang].services.pc.name)}</title><meta name="robots" content="noindex"><link rel="canonical" href="https://${site.domain}${pathOf(lang, 'pc')}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">${esc(content[lang].services.pc.name)}</a></p></body></html>`);
+  }
+  // 404 (main language, absolute paths)
+  ABS = true;
+  const nf = content[site.lang].ui.notFound;
+  writeFileSync(join(DIST, site.domain, '404.html'), layout({ site, siteKey, lang: site.lang, page: 'home', title: `404: PC Bastler`, description: nf[1],
+    body: `<section class="hero hero--stage on-dark" aria-labelledby="h-hero"><div class="container stage"><div class="stage-text"><h1 id="h-hero">${esc(nf[0])}</h1><p class="lead">${esc(nf[1])}</p><p class="actions"><a class="btn btn--primary" href="/">${esc(nf[2])}</a></p></div><img class="nf-img" src="/img/crapintosh-404.gif" width="1080" height="1080" alt="Crapintosh: Error 404"></div></section>` })
+    .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n  <link rel="canonical"'));
+  ABS = false;
+  cpSync('v3/public', join(DIST, site.domain), { recursive: true });
+  const alt = (page) => [['sk-SK', sites.sk, 'sk'], ['en-SK', sites.sk, 'en'], ['cs-CZ', sites.cz, 'cs'], ['en-CZ', sites.cz, 'en']]
+    .map(([h, st, l]) => `<xhtml:link rel="alternate" hreflang="${h}" href="https://${st.domain}${pathOf(l, page)}"/>`).join('');
+  const entries = [site.lang, 'en'].flatMap((lang) => PAGES.map((page) => `  <url><loc>https://${site.domain}${pathOf(lang, page)}</loc>${alt(page)}</url>`));
+  writeFileSync(join(DIST, site.domain, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries.join('\n')}\n</urlset>\n`);
+  // everything is open to search engines and AI crawlers; to keep AI training out, add "User-agent: GPTBot / Disallow: /" groups here
+  writeFileSync(join(DIST, site.domain, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: https://${site.domain}/sitemap.xml\n`);
+  const st = content[site.lang], base = `https://${site.domain}`;
+  writeFileSync(join(DIST, site.domain, 'llms.txt'), [
+    '# PC Bastler', '', `> ${st.home.lead}`, '',
+    '## ' + st.home.servicesTitle, '',
+    ...SERVICES.map((sv) => `- [${st.services[sv].name}](${base}${pathOf(site.lang, sv)}): ${st.services[sv].short}`), '',
+    '## ' + st.contact.title, '',
+    `- ${site.email}`, ...site.phones.map((ph) => `- ${ph}`), site.address && `- ${site.address}`,
+    `- [${st.contact.title}](${base}${pathOf(site.lang, 'contact')})`,
+    `- [English](${base}${pathOf('en', 'home')})`, '',
+  ].filter((x) => x !== undefined && x !== false && x !== '' || x === '').join('\n'));
+}
+
+console.log(`Built ${count} pages -> ${DIST}/`);
+if (todos.size) console.log('\nMissing data (TODO):\n- ' + [...todos].join('\n- '));

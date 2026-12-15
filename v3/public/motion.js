@@ -1,0 +1,179 @@
+// One reveal (Hallmark patterns): content is visible without script; html.js hides it until it scrolls in.
+(() => {
+  const els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -10% 0px' });
+  els.forEach((el) => io.observe(el));
+})();
+
+// Servis estimator: hours x hourly rate (the static default stays without JS)
+document.querySelectorAll('[data-calc]').forEach((c) => {
+  const range = c.querySelector('input'), out = c.querySelector('output');
+  const show = () => { out.textContent = `${String(range.value).replace('.', c.dataset.dec)} ${c.dataset.hunit}, ${Math.round(range.value * c.dataset.rate)} ${c.dataset.unit}`; };
+  range.addEventListener('input', show);
+});
+
+// Pause control for heroes without a 3D scene (the typed panel and the notebook hand-off); scene.js owns the others
+document.querySelectorAll('.hero:not(:has(canvas.scene)) .motion-toggle').forEach((b) => {
+  const [pause, play] = (b.dataset.labels || '').split('|'), hero = b.closest('.hero');
+  b.addEventListener('click', () => {
+    const on = hero.classList.toggle('is-paused');
+    document.documentElement.classList.toggle('is-paused', on);
+    if (!on) document.querySelector('.charity-in')?.classList.remove('is-rest');
+    b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? play : pause);
+  });
+});
+
+// The typed service panel: line one types, Enter, line two (the strength) types in yellow, hold with a blinking cursor,
+// both lines erase, the block fades to the next service. Without script every service shows its full lines;
+// reduced motion shows them at once and never auto-advances.
+// The text not typed yet stays in the layout as transparent type, so nothing reflows or jumps while it is written.
+const paused = () => document.documentElement.classList.contains('is-paused');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// a loop that stops when `me` is no longer the current run, and waits while paused
+// pausing never cuts a line short: only the steps marked gate (before erasing, before the next service) wait
+const ticker = (state) => { const me = ++state.run; return async (ms, gate) => { await sleep(ms); while (gate && paused()) await sleep(200); return me === state.run; }; };
+const setKeys = (keys, i) => keys.forEach((k, n) => (n === i ? k.setAttribute('aria-current', 'true') : k.removeAttribute('aria-current')));
+const line = (host, full) => ({ done: host.querySelector('.t-done'), rest: host.querySelector('.t-rest'), cur: host.querySelector('.term-cursor, .rv-cursor'), full });
+const put = (l, n) => { l.done.textContent = l.full.slice(0, n); l.rest.textContent = l.full.slice(n); };
+
+(() => {
+  const term = document.querySelector('[data-term]'); if (!term) return;
+  const items = [...term.querySelectorAll('.term-list > li')], keys = [...term.querySelectorAll('.dot')];
+  const L = items.map((li) => [...li.querySelectorAll('.term-line')].map((l) => line(l, l.querySelector('.term-full').textContent)));
+  const state = { run: 0 };
+  const cursor = (i, k) => L.forEach((ls, n) => ls.forEach((l, m) => { l.cur.hidden = !(n === i && m === k); }));
+  const show = (i) => { items.forEach((li, n) => li.classList.toggle('is-active', n === i)); setKeys(keys, i); dispatchEvent(new CustomEvent('svc', { detail: i })); };
+  const clear = () => L.forEach((ls) => ls.forEach((l) => put(l, 0)));
+  const full = (i) => { show(i); cursor(i, 1); L[i].forEach((l) => put(l, l.full.length)); };
+  async function cycle(start) {
+    const alive = ticker(state);
+    for (let i = start; ; i = (i + 1) % items.length) {
+      const [a, b] = L[i];
+      clear(); cursor(i, 0); show(i);
+      if (!(await alive(450))) return;
+      for (let c = 1; c <= a.full.length; c++) { put(a, c); if (!(await alive(48))) return; }
+      if (!(await alive(550))) return;
+      cursor(i, 1); // Enter
+      if (!(await alive(250))) return;
+      for (let c = 1; c <= b.full.length; c++) { put(b, c); if (!(await alive(34))) return; }
+      if (!(await alive(2800, true))) return;
+      for (let c = b.full.length - 1; c >= 0; c--) { put(b, c); if (!(await alive(12))) return; }
+      cursor(i, 0);
+      for (let c = a.full.length - 1; c >= 0; c--) { put(a, c); if (!(await alive(18))) return; }
+      if (!(await alive(250, true))) return;
+    }
+  }
+  keys.forEach((k, i) => k.addEventListener('click', () => { if (still) { state.run++; full(i); } else cycle(i); }));
+  if (still) full(0); else cycle(0);
+})();
+
+// Reviews: one quote at a time, typed, the author fades in under it, then the next quote replaces it. Starts when scrolled into view.
+(() => {
+  const rv = document.querySelector('[data-rv]'); if (!rv) return;
+  const items = [...rv.querySelectorAll('.rv-list > li')], keys = [...rv.querySelectorAll('.dot')];
+  const R = items.map((li) => ({ ...line(li.querySelector('.rv-typed'), li.querySelector('.rv-full').textContent), who: li.querySelector('figcaption') }));
+  const state = { run: 0 };
+  const show = (i) => { items.forEach((li, n) => li.classList.toggle('is-active', n === i)); setKeys(keys, i); };
+  const clear = (r) => { put(r, 0); r.who.classList.remove('is-in'); };
+  // the old quote fades out with its text intact, only then is it emptied
+  const swap = (i) => { clear(R[i]); show(i); setTimeout(() => R.forEach((r, n) => n !== i && clear(r)), 700); };
+  async function cycle(start) {
+    const alive = ticker(state);
+    for (let i = start; ; i = (i + 1) % items.length) {
+      const r = R[i];
+      swap(i);
+      if (!(await alive(450))) return;
+      for (let c = 3; c <= r.full.length + 2; c += 3) { put(r, c); if (!(await alive(36))) return; }
+      put(r, r.full.length); r.who.classList.add('is-in');
+      if (!(await alive(3200 + r.full.length * 14, true))) return;
+    }
+  }
+  const showAll = (i) => { state.run++; R.forEach(clear); show(i); put(R[i], R[i].full.length); R[i].who.classList.add('is-in'); };
+  keys.forEach((k, i) => k.addEventListener('click', () => (still ? showAll(i) : cycle(i))));
+  if (still) { showAll(0); return; }
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { io.disconnect(); cycle(0); } }, { threshold: 0.4 });
+  io.observe(rv);
+})();
+
+// Podaj notebook ďalej: when paused, the hand-over finishes its loop and then rests at the end (laptop given on)
+(() => {
+  const f = document.querySelector('[data-flow]'), box = f?.closest('.charity-in'); if (!f) return;
+  f.querySelector('.carry').addEventListener('animationiteration', () => box.classList.toggle('is-rest', paused()));
+})();
+
+// In-page links glide to their section instead of jumping (reduced motion keeps the jump); focus follows the move
+(() => {
+  const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - ((-2 * t + 2) ** 3) / 2);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href*="#"]'); if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    const u = new URL(a.href, location.href); if (u.pathname !== location.pathname || u.origin !== location.origin || !u.hash || u.hash === '#') return;
+    const el = document.getElementById(decodeURIComponent(u.hash.slice(1))); if (!el) return;
+    e.preventDefault();
+    const y1 = Math.max(0, el.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)), y0 = scrollY;
+    const done = () => { history.pushState(null, '', u.hash); el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); };
+    if (still || Math.abs(y1 - y0) < 4) { scrollTo(0, y1); done(); return; }
+    const dur = Math.min(1200, 450 + Math.abs(y1 - y0) * 0.35), t0 = performance.now();
+    const step = (now) => { const p = Math.min(1, (now - t0) / dur); scrollTo(0, y0 + (y1 - y0) * ease(p)); if (p < 1) requestAnimationFrame(step); else done(); };
+    requestAnimationFrame(step);
+  });
+})();
+
+// Contact form: the field the person asked to be reached on is the required one (phone for a call, e-mail for a written reply)
+document.querySelectorAll('form.form').forEach((f) => {
+  const phone = f.elements.phone, email = f.elements.email; if (!phone || !email) return;
+  const sync = () => { const call = f.elements.prefer.value !== 'write'; phone.required = call; email.required = !call; };
+  f.querySelectorAll('input[name="prefer"]').forEach((r) => r.addEventListener('change', sync)); sync();
+});
+
+// Form errors: say what is missing next to the field, in the page language, and focus the first one (no backend needed)
+{
+  const L = {
+    sk: { name: 'Doplňte meno', phone: 'Doplňte telefón, aby sme vám zavolali', email: 'Doplňte e-mail, aby sme vám odpísali', message: 'Napíšte, s čím vám máme pomôcť', bad: 'E-mail vyzerá neúplne, skúste meno@domena.sk', captcha: 'Potvrďte, že nie ste robot' },
+    cs: { name: 'Doplňte jméno', phone: 'Doplňte telefon, abychom vám zavolali', email: 'Doplňte e-mail, abychom vám odpověděli', message: 'Napište, s čím vám máme pomoci', bad: 'E-mail vypadá neúplně, zkuste jmeno@domena.cz', captcha: 'Potvrďte, že nejste robot' },
+    en: { name: 'Add your name', phone: 'Add a phone number so we can call you', email: 'Add an e-mail so we can reply', message: 'Tell us what you need help with', bad: 'That e-mail looks incomplete, try name@domain.com', captcha: 'Please confirm you are not a robot' },
+  }[document.documentElement.lang.slice(0, 2)] || {};
+  const clear = (el) => { el.removeAttribute('aria-invalid'); el.parentElement.querySelector('.err')?.remove(); };
+  // Posts to the form service without leaving the page; a bot that fills the hidden field gets a fake "thanks"
+  async function send(f) {
+    const st = f.querySelector('.form-status'), btn = f.querySelector('[type=submit]');
+    const say = (m, bad) => { st.textContent = m; st.hidden = false; st.classList.toggle('is-bad', !!bad); };
+    if (f.elements.website.value) { say(f.dataset.ok); return; }
+    btn.disabled = true;
+    try {
+      const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
+      if (!(await r.json()).success) throw 0;
+      f.reset(); f.elements.prefer[0].dispatchEvent(new Event('change', { bubbles: true })); say(f.dataset.ok);
+    } catch { say(f.dataset.fail, true); }
+    window.hcaptcha?.reset(); // a token works once, so the next send needs a fresh check
+    btn.disabled = false;
+  }
+  document.querySelectorAll('form.form').forEach((f) => {
+    f.noValidate = true;
+    f.addEventListener('input', (e) => clear(e.target));
+    f.addEventListener('submit', (e) => {
+      let first = null;
+      [...f.elements].filter((el) => el.willValidate && el.name && el.name !== 'website').forEach((el) => {
+        clear(el);
+        if (el.checkValidity()) return;
+        const err = document.createElement('span'); err.className = 'err'; err.setAttribute('role', 'alert');
+        err.textContent = el.validity.typeMismatch ? L.bad : (L[el.name] || el.validationMessage);
+        el.setAttribute('aria-invalid', 'true'); el.after(err); first = first || el;
+      });
+      const cap = f.querySelector('.h-captcha');
+      cap?.nextElementSibling?.classList.contains('err') && cap.nextElementSibling.remove();
+      if (!first && cap && !f.querySelector('[name="h-captcha-response"]')?.value) {
+        const err = document.createElement('span'); err.className = 'err'; err.setAttribute('role', 'alert'); err.textContent = L.captcha;
+        cap.after(err); e.preventDefault(); return;
+      }
+      if (first) { e.preventDefault(); first.focus(); return; }
+      if (f.hasAttribute('data-api')) { e.preventDefault(); send(f); }
+    });
+  });
+}
+
+// Anonymous click counts: sends a named event to Plausible if the owner adds its script; does nothing otherwise
+document.addEventListener('click', (e) => { const n = e.target.closest?.('[data-evt]')?.dataset.evt; if (n && typeof window.plausible === 'function') window.plausible(n); });
