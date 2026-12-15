@@ -48,6 +48,12 @@ const NET = {
   cs: { short: 'Wi-Fi, která pokryje celý dům i kancelář. Prémiové Ubiquiti nebo cenově výhodný TP-Link.', lead: 'Stabilní signál v každé místnosti i na terase. Navrhneme síť, natáhneme kabely, nastavíme ji a podle potřeby spravujeme na dálku.', list: ['Ubiquiti UniFi: prémiová volba pro náročné sítě', 'TP-Link Omada: cenově výhodná volba, certifikovaný integrátor', 'TP-Link Deco: jednoduchá Wi-Fi pro domácnosti, certifikovaný integrátor'] },
   en: { short: 'Wi-Fi that covers the whole house or office. Premium Ubiquiti or budget-friendly TP-Link.', lead: 'A steady signal in every room and on the terrace. We plan the network, run the cables, configure it and manage it remotely if you like.', list: ['Ubiquiti UniFi: the premium choice for demanding networks', 'TP-Link Omada: the budget-friendly choice, certified integrator', 'TP-Link Deco: simple home Wi-Fi, certified integrator'] },
 };
+// Networks only: how a job goes, taken from the lead above (no new promises)
+const NET_STEPS = {
+  sk: { stepsTitle: 'Ako to prebieha', steps: [['Návrh', 'Navrhneme sieť pre váš dom alebo kanceláriu.'], ['Kabeláž', 'Natiahneme káble tam, kde ich treba.'], ['Nastavenie', 'Sieť nastavíme a pripojíme.'], ['Správa', 'Ak chcete, spravujeme ju potom na diaľku.']] },
+  cs: { stepsTitle: 'Jak to probíhá', steps: [['Návrh', 'Navrhneme síť pro váš dům nebo kancelář.'], ['Kabeláž', 'Natáhneme kabely tam, kde jsou potřeba.'], ['Nastavení', 'Síť nastavíme a připojíme.'], ['Správa', 'Pokud chcete, spravujeme ji potom na dálku.']] },
+  en: { stepsTitle: 'How it goes', steps: [['Plan', 'We plan the network for your home or office.'], ['Cabling', 'We run the cables where they are needed.'], ['Setup', 'We configure the network and get you connected.'], ['Management', 'If you like, we then manage it remotely.']] },
+};
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
   cs: { title: 'Kde působíme', lead: 'Máme zázemí u Sence a v Praze. Pracujeme po celém Slovensku a Česku, podle potřeby i v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky se stálou otevírací dobou. Návštěvu si předem domluvte telefonicky nebo e-mailem.' },
@@ -67,7 +73,7 @@ export function applyOverlay(content, icons) {
     Object.assign(S.pc, { name, short, lead, cta, rot });
     Object.assign(c.home, HOME[lang]);
     c.ui.area = AREA[lang]; c.ui.footer.visits = AREA[lang].visits;
-    Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list });
+    Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list }, NET_STEPS[lang]);
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
