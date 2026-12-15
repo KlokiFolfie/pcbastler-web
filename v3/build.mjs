@@ -497,7 +497,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
-<section class="section${id === 'net' ? ' net-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' || id === 'smart' ? ' net-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}
