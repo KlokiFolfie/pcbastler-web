@@ -166,6 +166,7 @@ export default {
         ['Správa na dálku', 'Přehled a ovládání odkudkoli, i z mobilu.'],
       ],
       listTitle: 'Značky, se kterými pracujeme',
+      brandNote: 'Ubiquiti® a UniFi® jsou ochranné známky společnosti Ubiquiti Inc. v USA a jiných zemích. Ostatní značky patří jejich vlastníkům.',
       brands: [
         ['ubiquiti', 'Ubiquiti', 'Nejmodernější řešení pro náročné. Používáme řadu UniFi.'],
         ['tplink', 'TP-Link', 'Hodně výkonu za rozumné peníze: řada Omada i domácí Deco.'],

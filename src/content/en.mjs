@@ -165,6 +165,7 @@ export default {
         ['Remote management', 'Overview and control from anywhere, including your phone.'],
       ],
       listTitle: 'Brands we work with',
+      brandNote: 'Ubiquiti® and UniFi® are trademarks of Ubiquiti Inc. in the United States and other countries. Other marks belong to their owners.',
       brands: [
         ['ubiquiti', 'Ubiquiti', 'The most modern solutions for demanding users. We use the UniFi line.'],
         ['tplink', 'TP-Link', 'Lots of performance for the money: the Omada line and Deco for homes.'],
