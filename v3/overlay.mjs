@@ -59,6 +59,12 @@ const REPAIR_STEPS = {
   sk: { stepsTitle: 'Ako prebieha oprava', steps: [['Ozvete sa', 'Zavolajte, napíšte na WhatsApp alebo vyplňte formulár. Návštevu si dohodnite vopred.'], ['Diagnostika', 'Zistíme, v čom je chyba.'], ['Cena vopred', 'Presnú cenu povieme po diagnostike, vždy pred opravou.'], ['Oprava', 'Ak cenu odsúhlasíte, pustíme sa do opravy.']] },
   cs: { stepsTitle: 'Jak probíhá oprava', steps: [['Ozvete se', 'Zavolejte, napište na WhatsApp nebo vyplňte formulář. Návštěvu si domluvte předem.'], ['Diagnostika', 'Zjistíme, v čem je chyba.'], ['Cena předem', 'Přesnou cenu řekneme po diagnostice, vždy před opravou.'], ['Oprava', 'Pokud cenu odsouhlasíte, pustíme se do opravy.']] },
   en: { stepsTitle: 'How a repair goes', steps: [['Get in touch', 'Call, message us on WhatsApp or use the form. Please arrange a visit in advance.'], ['Diagnosis', 'We find out what is wrong.'], ['Price first', 'You get the exact price after diagnosis, always before the repair.'], ['Repair', 'Once you approve the price, we get to work.']] },
+  };
+// IT services only: how a job goes, taken from the lead and features above (no new promises)
+const IT_STEPS = {
+  sk: { stepsTitle: 'Ako to prebieha', steps: [['Porada', 'Poviete nám, čo potrebujete, a poradíme vám.'], ['Technika', 'Čo treba, dodáme, nastavíme a odovzdáme hotové.'], ['Zálohy', 'Nastavíme zálohovanie, lokálne aj do cloudu.'], ['Správa', 'Potom sa staráme o údržbu a pomôžeme, keď sa niečo pokazí.']] },
+  cs: { stepsTitle: 'Jak to probíhá', steps: [['Porada', 'Řeknete nám, co potřebujete, a poradíme vám.'], ['Technika', 'Co je potřeba, dodáme, nastavíme a předáme hotové.'], ['Zálohy', 'Nastavíme zálohování, lokálně i do cloudu.'], ['Správa', 'Potom se staráme o údržbu a pomůžeme, když se něco pokazí.']] },
+  en: { stepsTitle: 'How it goes', steps: [['Advice', 'You tell us what you need and we advise you.'], ['Hardware', 'We supply what is needed, set it up and hand it over ready.'], ['Backups', 'We set up backups, both local and to the cloud.'], ['Care', 'After that we handle maintenance and help when something breaks.']] },
 };
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
@@ -84,7 +90,7 @@ export function applyOverlay(content, icons) {
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
-    S.it = { perk: PERK[lang][2], name: iname, short: ishort, lead: ilead, cta: icta, rot: irot, features: ifeat };
+    S.it = { perk: PERK[lang][2], name: iname, short: ishort, lead: ilead, cta: icta, rot: irot, features: ifeat, ...IT_STEPS[lang] };
     // picker: the old Servis answers now point at PC and servis
     c.ui.pick.problems = c.ui.pick.problems.map(([q, id]) => [q, id === 'repair' ? 'pc' : id]);
   }
