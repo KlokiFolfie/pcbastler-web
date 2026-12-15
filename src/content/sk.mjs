@@ -3,6 +3,7 @@
 export default {
   htmlLang: 'sk',
   slugs: {
+    quiz: 'zostava-na-mieru',
     home: '',
     pc: 'pc-na-mieru',
     net: 'siete',
@@ -14,6 +15,7 @@ export default {
     it: 'it-sluzby',
   },
   ui: {
+    quiz: {"button": "Vyplniť dotazník k novému PC", "title": "Dotazník k novému počítaču", "lead": "Odpovedzte na pár otázok a my sa vám ozveme s návrhom zostavy. Ponuka je nezáväzná.", "use": ["Na čo bude počítač", ["Hry", "Práca", "Škola a kancelária", "Iné"]], "budget": ["Rozpočet ({cur})", "Stačí približná suma."], "prio": ["Na čom vám záleží najviac", ["Tichý chod", "Výkon", "Vzhľad"]], "monitor": "Potrebujete aj monitor?", "os": "Potrebujete aj operačný systém?", "yn": ["Áno", "Nie"], "yes": "áno", "more": "Chcete niečo doplniť? (nepovinné)", "subject": "dotazník k PC"},
     reviews: 'Povedali o nás',
     notFound: ['Stránka sa nenašla', 'Táto stránka asi išla na recykláciu. Skúste to od začiatku.', 'Späť domov'],
     motion: ['Zastaviť pohyb', 'Spustiť pohyb'],
@@ -102,7 +104,7 @@ export default {
     pc: {
       name: 'PC na mieru a servis',
       short: 'Herné aj pracovné PC s 3-ročnou zárukou. Plus upgrady a opravy počítačov, notebookov a mobilov.',
-      lead: 'Zostavu navrhneme podľa toho, na čo ju budete používať, poctivo zložíme a niekoľko hodín testujeme. Keď sa niečo pokazí, opravíme to, aj na zariadeniach Apple.',
+      lead: 'Zostavu navrhneme podľa toho, na čo ju budete používať, zložíme a niekoľko hodín testujeme. Keď sa niečo pokazí, opravíme to, aj na zariadeniach Apple.',
       cta: 'Čo potrebujete?',
       features: [
         ["Overené diely", "Diely vyberáme podľa toho, či na počítači pracujete alebo hráte, a tak, aby sa k sebe hodili."],
@@ -205,7 +207,7 @@ export default {
     repair: {
       name: 'Servis',
       short: 'Opravy PC, notebookov, mobilov a konzol. Opravujeme aj zariadenia Apple.',
-      lead: 'Opravíme počítače, notebooky, mobily, tablety aj konzoly. Opravujeme aj zariadenia Apple.',
+      lead: 'Opravíme počítače, notebooky, mobily, tablety aj konzoly, vrátane zariadení Apple.',
       cta: 'Opravte mi to',
       features: [
         ['Hardvér', "Výmena a oprava dielov a konektorov (USB, napájanie aj špeciálne). Starší počítač vieme aj upgradovať."],

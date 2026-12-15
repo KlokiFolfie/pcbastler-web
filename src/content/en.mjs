@@ -2,6 +2,7 @@
 export default {
   htmlLang: 'en',
   slugs: {
+    quiz: 'pc-questionnaire',
     home: '',
     pc: 'custom-pc',
     net: 'networks',
@@ -13,6 +14,7 @@ export default {
     it: 'it-services',
   },
   ui: {
+    quiz: {"button": "Fill in the new PC questionnaire", "title": "New PC questionnaire", "lead": "Answer a few questions and we will get back to you with a proposed build. No obligation.", "use": ["What the PC is for", ["Games", "Work", "School and office", "Other"]], "budget": ["Budget ({cur})", "A rough amount is enough."], "prio": ["What matters most to you", ["Quiet running", "Performance", "Looks"]], "monitor": "Do you also need a monitor?", "os": "Do you also need an operating system?", "yn": ["Yes", "No"], "yes": "yes", "more": "Anything to add? (optional)", "subject": "PC questionnaire"},
     reviews: 'What clients say',
     translated: { sk: 'translated from Slovak', cs: 'translated from Czech' },
     notFound: [
@@ -109,7 +111,7 @@ export default {
     pc: {
       name: 'Custom PCs and repair',
       short: 'Gaming and work PCs with a 3-year warranty. Plus upgrades and repairs for computers, laptops and phones.',
-      lead: 'We design the build around what you will use it for, assemble it carefully and stress-test it for hours. When something breaks, we fix it, Apple devices included.',
+      lead: 'We design the build around what you will use it for, assemble it and stress-test it for hours. When something breaks, we fix it, Apple devices included.',
       cta: 'What do you need?',
       features: [
         ["Proven parts", "We pick parts for what you do on the computer, work or games, and so that they fit together."],
@@ -212,7 +214,7 @@ export default {
     repair: {
       name: 'Repair',
       short: 'PCs, laptops, phones and consoles. We repair Apple devices too.',
-      lead: 'We repair computers, laptops, phones, tablets and consoles. We repair Apple devices too.',
+      lead: 'We repair computers, laptops, phones, tablets and consoles, Apple devices included.',
       cta: 'Fix it',
       features: [
         ['Hardware', "Replacement and repair of parts and connectors (USB, power and proprietary). We can also upgrade an older computer."],

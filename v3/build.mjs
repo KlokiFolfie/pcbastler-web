@@ -27,7 +27,7 @@ const icons = {
   laptop: svg('laptop-minimal'),
 };
 const SERVICES = ['pc', 'net', 'it', 'smart', 'print'];
-const PAGES = ['home', ...SERVICES, 'contact', 'privacy'];
+const PAGES = ['home', ...SERVICES, 'quiz', 'contact', 'privacy'];
 const VAT = { sk: 'bez DPH', cs: 'bez DPH', en: 'excl. VAT' };
 const DIST = 'dist-v3';
 // Hero 3D scenes (public/scene.js): "featured|floaters". Featured = big draggable model.
@@ -311,18 +311,29 @@ function areaBlock(lang, slim = false) {
 }
 
 // The close: contact details and the enquiry form
-function contactBlock(site, lang, siteKey, { details = true, dark = false, here = '/' } = {}) {
+function contactBlock(site, lang, siteKey, { details = true, dark = false, here = '/', quiz = false } = {}) {
   const t = content[lang], f = t.ui.form, c = t.contact;
   const api = !!site.formKey; // Web3Forms (web3forms.com): the key is public by design, it only routes mail to the owner's address
   const action = api ? 'https://api.web3forms.com/submit' : `mailto:${site.email}`;
   const enc = api ? '' : ' enctype="text/plain"';
   if (!api) todos.add(`${siteKey}.formKey: form falls back to mailto`);
   const address = val(site.address, `${siteKey}.address`);
-  return `<section class="section close${dark ? ' on-dark' : ''}" id="kontakt" aria-labelledby="h-contact">
+  // the PC questionnaire is this same form with questions in it; each answer arrives labelled by its question
+  const q = quiz && t.ui.quiz;
+  const pick = (type, name, value, label) => `<label class="choice"><input type="${type}" name="${esc(name)}" value="${esc(value)}"> ${esc(label)}</label>`;
+  const group = (legend, inner) => `<fieldset><legend>${esc(legend)}</legend>${inner}</fieldset>`;
+  const many = ([legend, opts]) => group(legend, opts.map((o) => pick('checkbox', `${legend}: ${o}`, q.yes, o)).join(''));
+  const one = (legend) => group(legend, q.yn.map((o) => pick('radio', legend, o, o)).join(''));
+  const budget = q && q.budget[0].replace('{cur}', site.lang === 'cs' ? 'Kč' : '€');
+  const questions = q ? `${many(q.use)}
+      <label>${esc(budget)}<input name="${esc(budget)}" inputmode="numeric" autocomplete="off" aria-describedby="budget-hint"><span class="form-note" id="budget-hint">${esc(q.budget[1])}</span></label>
+      ${many(q.prio)}${one(q.monitor)}${one(q.os)}` : '';
+  const H = q ? 'h1' : 'h2';
+  return `<section class="section close${dark ? ' on-dark' : ''}${q ? ' quiz' : ''}" id="kontakt" aria-labelledby="h-contact">
   <div class="container close-in">
     <div class="close-text">
-      <h2 id="h-contact">${esc(f.title)}</h2>
-      <p class="lead">${esc(f.lead)}</p>
+      <${H} id="h-contact">${esc(q ? q.title : f.title)}</${H}>
+      <p class="lead">${esc(q ? q.lead : f.lead)}</p>
       ${details ? `<ul class="quick">
         ${site.phones.map((p) => `<li>${ico('phone')}<a href="${tel(p)}" data-evt="call">${p}</a></li>`).join('')}
         <li>${ico('mail')}<a href="mailto:${site.email}">${site.email}</a></li>
@@ -330,16 +341,17 @@ function contactBlock(site, lang, siteKey, { details = true, dark = false, here 
       </ul>` : ''}
     </div>
     <form class="form" method="post" action="${action}"${enc}${api ? ` data-api data-ok="${esc(f.ok)}" data-fail="${esc(f.fail)}"` : ''}>
-      ${api ? `<input type="hidden" name="access_key" value="${esc(site.formKey)}"><input type="hidden" name="subject" value="${esc(`PC Bastler: ${site.domain}`)}"><input type="hidden" name="from_name" value="PC Bastler web"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">` : ''}
-      <div class="row">
+      ${api ? `<input type="hidden" name="access_key" value="${esc(site.formKey)}"><input type="hidden" name="subject" value="${esc(`PC Bastler: ${site.domain}${q ? `, ${q.subject}` : ''}`)}"><input type="hidden" name="from_name" value="PC Bastler web"><input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">` : ''}
+      ${questions}
+      <div${q ? '' : ' class="row"'}>
         <label>${esc(f.name)}<input name="name" autocomplete="name" required></label>
-        <label>${esc(f.company)}<input name="company" autocomplete="organization"></label>
+        ${q ? '' : `<label>${esc(f.company)}<input name="company" autocomplete="organization"></label>`}
       </div>
       <div class="row">
         <label>${esc(f.phone)}<input name="phone" type="tel" autocomplete="tel" required></label>
         <label>${esc(f.email)}<input name="email" type="email" autocomplete="email"></label>
       </div>
-      <label>${esc(f.message)}<textarea name="message" rows="3" required></textarea></label>
+      <label>${esc(q ? q.more : f.message)}<textarea name="message" rows="3"${q ? '' : ' required'}></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       ${api ? `<div class="h-captcha" data-captcha="true" data-lang="${lang}"></div>` : ''}
       <div class="form-end">
@@ -505,7 +517,7 @@ function servicePage(site, lang, siteKey, id) {
       <p class="crumb"><a href="${rel(here, pathOf(lang, 'home'))}#sluzby">${esc(t.ui.services)}</a></p>
       <h1 id="h-hero" class="stair">${stair(s.name)}</h1>
       <p class="lead">${esc(s.lead)}</p>
-      <p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>
+      ${s.stats ? '' : `<p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>`}
       ${stats}
       <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(t.services.repair.name)}</a>` : ''}</p>
     </div>
@@ -527,6 +539,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
 </section>
 ${steps}
+${id === 'pc' ? `<section class="section quiz-cta"><div class="container"><a class="btn btn--primary" href="${rel(here, pathOf(lang, 'quiz'))}">${esc(t.ui.quiz.button)}</a></div></section>` : ''}
 ${servis}
 ${contactBlock(site, lang, siteKey, { dark: true, here })}
 <section class="section" aria-labelledby="h-more">
@@ -538,6 +551,11 @@ ${contactBlock(site, lang, siteKey, { dark: true, here })}
   };
 }
 
+
+function quizPage(site, lang, siteKey) {
+  const q = content[lang].ui.quiz;
+  return { title: `${q.title}: PC Bastler`, description: q.lead, body: contactBlock(site, lang, siteKey, { details: false, here: pathOf(lang, 'quiz'), quiz: true }) };
+}
 
 function privacyPage(site, lang, siteKey) {
   const t = content[lang];
@@ -593,6 +611,7 @@ for (const [siteKey, site] of Object.entries(sites)) {
     for (const page of PAGES) {
       const p = page === 'home' ? homePage(site, lang, siteKey)
         : page === 'contact' ? contactPage(site, lang, siteKey)
+        : page === 'quiz' ? quizPage(site, lang, siteKey)
         : page === 'privacy' ? privacyPage(site, lang, siteKey)
         : servicePage(site, lang, siteKey, page);
       out(site.domain, pathOf(lang, page), layout({ site, siteKey, lang, page, ...p }));

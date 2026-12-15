@@ -2,6 +2,7 @@
 export default {
   htmlLang: 'cs',
   slugs: {
+    quiz: 'sestava-na-miru',
     home: '',
     pc: 'pc-na-miru',
     net: 'site',
@@ -13,6 +14,7 @@ export default {
     it: 'it-sluzby',
   },
   ui: {
+    quiz: {"button": "Vyplnit dotazník k novému PC", "title": "Dotazník k novému počítači", "lead": "Odpovězte na pár otázek a my se vám ozveme s návrhem sestavy. Nabídka je nezávazná.", "use": ["Na co bude počítač", ["Hry", "Práce", "Škola a kancelář", "Jiné"]], "budget": ["Rozpočet ({cur})", "Stačí přibližná částka."], "prio": ["Na čem vám záleží nejvíc", ["Tichý chod", "Výkon", "Vzhled"]], "monitor": "Potřebujete i monitor?", "os": "Potřebujete i operační systém?", "yn": ["Ano", "Ne"], "yes": "ano", "more": "Chcete něco doplnit? (nepovinné)", "subject": "dotazník k PC"},
     reviews: 'Řekli o nás',
     notFound: ['Stránka nenalezena', 'Tahle stránka asi šla na recyklaci. Zkuste to od začátku.', 'Zpět domů'],
     motion: ['Zastavit pohyb', 'Spustit pohyb'],
@@ -101,7 +103,7 @@ export default {
     pc: {
       name: 'PC na míru a servis',
       short: 'Herní i pracovní PC s 3letou zárukou. K tomu upgrady a opravy počítačů, notebooků a mobilů.',
-      lead: 'Sestavu navrhneme podle toho, na co ji budete používat, pečlivě složíme a několik hodin testujeme. Když se něco pokazí, opravíme to, i na zařízeních Apple.',
+      lead: 'Sestavu navrhneme podle toho, na co ji budete používat, složíme a několik hodin testujeme. Když se něco pokazí, opravíme to, i na zařízeních Apple.',
       cta: 'Co potřebujete?',
       features: [
         ["Ověřené díly", "Díly vybíráme podle toho, jestli na počítači pracujete nebo hrajete, a tak, aby se k sobě hodily."],
@@ -204,7 +206,7 @@ export default {
     repair: {
       name: 'Servis',
       short: 'Opravy PC, notebooků, mobilů a konzolí. Opravujeme i zařízení Apple.',
-      lead: 'Opravíme počítače, notebooky, mobily, tablety i konzole. Opravujeme i zařízení Apple.',
+      lead: 'Opravíme počítače, notebooky, mobily, tablety i konzole, včetně zařízení Apple.',
       cta: 'Opravte mi to',
       features: [
         ['Hardware', "Výměna a oprava dílů a konektorů (USB, napájení i speciální). Starší počítač umíme i upgradovat."],
