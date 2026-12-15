@@ -708,6 +708,7 @@ body { background: var(--color-paper-2); }
 .repair-how + .steps { margin-top: var(--space-md); }
 .fixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; padding: 0; list-style: none; }
 .fixes li { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); font: var(--display-weight) var(--text-2xl)/1.2 var(--font-display); color: var(--color-ink); }
+.fixes .nowrap { white-space: nowrap; }
 .fixes .ic { width: 40px; height: 40px; color: var(--color-accent-deep); }
 @media (max-width: 60rem) { .fixes { grid-template-columns: minmax(0, 1fr); } .fixes li { font-size: var(--text-title); } }
 .repair-how + .steps h4 { margin: 0; font: var(--display-weight) var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }

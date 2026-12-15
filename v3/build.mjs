@@ -496,7 +496,7 @@ function servicePage(site, lang, siteKey, id) {
     <h2 id="h-servis">${esc(r.name)}</h2>
     <p class="lead">${esc(r.lead)}</p>
     <h3 class="repair-how">${esc(r.listTitle)}</h3>
-    <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x).replace(/all-in-ones?/, '<span class="nowrap">$&</span>')}</span></li>`).join('')}</ul>
     <p>${esc(r.more)}</p>
     <p class="muted">${esc(r.note)}</p>
     ${featuresOf(r)}
