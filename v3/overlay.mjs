@@ -54,6 +54,12 @@ const NET_STEPS = {
   cs: { stepsTitle: 'Jak to probíhá', steps: [['Návrh', 'Navrhneme síť pro váš dům nebo kancelář.'], ['Kabeláž', 'Natáhneme kabely tam, kde jsou potřeba.'], ['Nastavení', 'Síť nastavíme a připojíme.'], ['Správa', 'Pokud chcete, spravujeme ji potom na dálku.']] },
   en: { stepsTitle: 'How it goes', steps: [['Plan', 'We plan the network for your home or office.'], ['Cabling', 'We run the cables where they are needed.'], ['Setup', 'We configure the network and get you connected.'], ['Management', 'If you like, we then manage it remotely.']] },
 };
+// 3D printing only: restates the page lead, features and hero line (no new promises)
+const PRINT_STEPS = {
+  sk: { stepsTitle: 'Ako to prebieha', steps: [['Podklad', 'Stačí 3D model, nákres alebo pôvodný kus.'], ['Model', 'Ak hotový model nemáte, diel navrhneme.'], ['Tlač', 'Diel, držiak, kryt či prototyp vytlačíme.'], ['Dodanie', 'Hotový výtlačok vám dodáme.']] },
+  cs: { stepsTitle: 'Jak to probíhá', steps: [['Podklady', 'Stačí 3D model, náčrt nebo původní kus.'], ['Model', 'Pokud hotový model nemáte, díl navrhneme.'], ['Tisk', 'Díl, držák, kryt či prototyp vytiskneme.'], ['Dodání', 'Hotový výtisk vám dodáme.']] },
+  en: { stepsTitle: 'How it goes', steps: [['Source', 'A 3D model, a sketch or the original part is enough.'], ['Model', 'If you have no model yet, we design the part.'], ['Print', 'We print the part, holder, cover or prototype.'], ['Delivery', 'We deliver the finished print to you.']] },
+};
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
   cs: { title: 'Kde působíme', lead: 'Máme zázemí u Sence a v Praze. Pracujeme po celém Slovensku a Česku, podle potřeby i v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky se stálou otevírací dobou. Návštěvu si předem domluvte telefonicky nebo e-mailem.' },
@@ -74,6 +80,7 @@ export function applyOverlay(content, icons) {
     Object.assign(c.home, HOME[lang]);
     c.ui.area = AREA[lang]; c.ui.footer.visits = AREA[lang].visits;
     Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list }, NET_STEPS[lang]);
+    Object.assign(S.print, PRINT_STEPS[lang]);
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
