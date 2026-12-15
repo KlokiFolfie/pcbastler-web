@@ -736,9 +736,7 @@ body { background: var(--color-paper-2); }
 .mk-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 /* widths give the four marks about the same visible area; the Ubiquiti file carries wide empty margins */
 .mk-btn img { display: block; height: auto; max-width: 100%; }
-/* the maker's white-on-blue version; negative margins trim the empty canvas so the tile stays small */
-.mk-item--ubiquiti .mk-btn { background: var(--color-ubiquiti, #006FFF); }
-.mk-item--ubiquiti img { width: 188px; margin: -18px -14px; }
+.mk-item--ubiquiti img { width: 188px; }
 .mk-item--tplink img { width: 108px; }
 .mk-item--mikrotik img { width: 160px; }
 .mk-item--teltonika img { width: 152px; }
