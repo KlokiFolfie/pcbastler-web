@@ -1,11 +1,22 @@
 // One reveal (Hallmark patterns): content is visible without script; html.js hides it until it scrolls in.
 (() => {
-  const els = document.querySelectorAll('[data-reveal]');
+  const els = document.querySelectorAll('[data-reveal], .story mark, main > .section + .section, .foot');
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
   }), { rootMargin: '0px 0px -10% 0px' });
   els.forEach((el) => io.observe(el));
+})();
+
+// Steps light up one by one as the list scrolls up the screen
+(() => {
+  const lists = [...document.querySelectorAll('.steps')]; if (!lists.length) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const light = () => lists.forEach((ol) => {
+    const p = (innerHeight * 0.95 - ol.getBoundingClientRect().top) / (innerHeight * 0.45);
+    [...ol.children].forEach((li, i, all) => li.classList.toggle('is-lit', still || p * all.length > i));
+  });
+  addEventListener('scroll', light, { passive: true }); addEventListener('resize', light); light();
 })();
 
 // Servis estimator: hours x hourly rate (the static default stays without JS)

@@ -7,21 +7,25 @@ import { sites, social, charityUrl, ratings } from '../src/config.mjs';
 import sk from '../src/content/sk.mjs';
 import cs from '../src/content/cs.mjs';
 import en from '../src/content/en.mjs';
-import { icons } from '../src/icons.mjs';
 import { reviews } from '../src/media.mjs';
-import { applyOverlay } from './overlay.mjs';
 import { privacy } from './privacy.mjs';
 import { lucide } from './lucide.mjs';
 import { brands } from './brands.mjs';
 import { map } from './map.mjs';
-import { STORIES } from './stories.mjs';
 
 // one icon recipe for the whole site: Lucide, 24px grid, stroke 1.5; brand marks from Simple Icons
 const ico = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[n]}</svg>`;
 const brand = (n) => `<svg class="ic ic--brand" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${brands[n]}"/></svg>`;
 
 const content = { sk, cs, en };
-applyOverlay(content, icons);
+// section icons: the same Lucide set and stroke as the rest of the site
+const svg = (name, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[name]}${extra}</svg>`;
+const icons = {
+  pc: svg('pc-case'), net: svg('router'), it: svg('server'), smart: svg('house-wifi'), print: svg('printer'),
+  why: [svg('users'), svg('ruler'), svg('tag'), svg('clock')],
+  flow: [svg('trash-2', '<path d="M3 3l18 18"/>'), svg('gift'), svg('wrench'), svg('hand-heart')],
+  laptop: svg('laptop-minimal'),
+};
 const SERVICES = ['pc', 'net', 'it', 'smart', 'print'];
 const PAGES = ['home', ...SERVICES, 'contact', 'privacy'];
 const VAT = { sk: 'bez DPH', cs: 'bez DPH', en: 'excl. VAT' };
@@ -48,6 +52,17 @@ const val = (v, label) => {
 };
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const tel = (p) => 'tel:' + p.replace(/\s/g, '');
+// a headline in two steps; the text stays the same for readers and search engines
+const stair = (text) => {
+  const w = text.split(' ');
+  if (w.length < 2) return esc(text);
+  // break where the longer of the two lines is shortest
+  const cut = (k) => [w.slice(0, k).join(' '), w.slice(k).join(' ')], long = (k) => Math.max(...cut(k).map((x) => x.length));
+  const best = w.slice(1).map((_, i) => i + 1).reduce((x, y) => (long(y) < long(x) ? y : x));
+  return cut(best).map((x) => `<span>${esc(x)}</span>`).join(' ');
+};
+// numbered steps: up to four in a row, longer lists in threes; <span> is the yellow bar
+const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p></li>`).join('')}</ol>`;
 
 // URL path of a page, e.g. "/en/networks/"
 const pathOf = (lang, page) => {
@@ -369,7 +384,7 @@ const ratingLine = (lang) => {
     </ul>`;
 };
 const reviewsSection = (t, lang, showEn) => `
-<section class="section reviews" aria-labelledby="h-reviews">
+<section class="section reviews on-dark" aria-labelledby="h-reviews">
   <div class="container voices" data-rv>
     <h2 id="h-reviews">${esc(t.ui.reviews)}</h2>
     ${ratingLine(lang)}
@@ -390,7 +405,7 @@ function homePage(site, lang, siteKey) {
   <canvas class="field" aria-hidden="true"></canvas>
   <div class="container term-hero">
     <div class="term-head">
-      <h1 id="h-hero">${h.h1.replace(/<[^>]+>/g, '')}</h1>
+      <h1 id="h-hero" class="stair">${stair(h.h1.replace(/<[^>]+>/g, ''))}</h1>
       <p class="lead">${esc(h.lead)}</p>
       <p class="actions"><a class="btn btn--primary" href="#kontakt" data-evt="hero-write">${esc(t.ui.write)}</a><a class="textlink" href="https://wa.me/${social.whatsapp}" data-evt="hero-whatsapp">WhatsApp</a></p>
     </div>
@@ -410,7 +425,7 @@ function homePage(site, lang, siteKey) {
     <div class="answers" aria-live="polite">${t.ui.pick.problems.map(([, id], i) => `<div class="answer plate" data-q="${i}"><span class="answer-icon draw" aria-hidden="true">${icons[id]}</span><div><h3>${esc(t.services[id].name)}</h3><p>${esc(t.services[id].lead)}</p><p class="actions"><a class="textlink" href="${rel(here, pathOf(lang, id))}">${esc(t.ui.pick.more)}</a></p></div></div>`).join('')}</div>
   </div>
 </section>
-<section class="section" aria-labelledby="h-why">
+<section class="section on-dark" aria-labelledby="h-why">
   <div class="container fair">
     <div>
       <h2 id="h-why">${esc(h.why[2][0])}</h2>
@@ -457,12 +472,14 @@ const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) =>
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
-  const steps = s.steps ? `<section class="section section--well" aria-labelledby="h-steps">
+  const steps = s.steps ? `<section class="section on-dark" aria-labelledby="h-steps">
   <div class="container">
     <h2 id="h-steps">${esc(s.stepsTitle)}</h2>
-    <ol class="steps">${s.steps.map(([a, b], i) => `<li data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ol>
+    ${stepsList(s.steps, 'h3')}
   </div>
 </section>` : '';
+  // one sentence of the story gets the yellow marker
+  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`);
   // PC na mieru a servis: the repair service lives here as its own section with prices and the estimator
   let servis = '';
   if (id === 'pc') {
@@ -478,7 +495,7 @@ function servicePage(site, lang, siteKey, id) {
     <p class="lead">${esc(r.lead)}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
-    <ol class="steps" aria-labelledby="h-repair-how">${r.steps.map(([a, b], i) => `<li data-reveal style="--i:${i}"><h4>${esc(a)}</h4><p>${esc(b)}</p></li>`).join('')}</ol>
+    ${stepsList(r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
     ${sheetsOf(r, prices)}
   </div>
 </section>`;
@@ -491,7 +508,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container stage">
     <div class="stage-text">
       <p class="crumb"><a href="${rel(here, pathOf(lang, 'home'))}#sluzby">${esc(t.ui.services)}</a></p>
-      <h1 id="h-hero">${esc(s.name)}</h1>
+      <h1 id="h-hero" class="stair">${stair(s.name)}</h1>
       <p class="lead">${esc(s.lead)}</p>
       <p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>
       <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(t.services.repair.name)}</a>` : ''}</p>
@@ -501,7 +518,10 @@ function servicePage(site, lang, siteKey, id) {
   ${motionToggle(t)}
 </section>
 <section class="section story">
-  <div class="container">${STORIES[lang][id].map((x) => `<p>${esc(x)}</p>`).join('')}</div>
+  <div class="container">
+    <p class="story-open">${mark(s.story[0])}</p>
+    <div class="story-body">${s.story.slice(1).map((x) => `<p>${mark(x)}</p>`).join('')}</div>
+  </div>
 </section>
 <section class="section${id === 'net' || id === 'smart' ? ' net-features' : id === 'pc' ? ' pc-features' : ''}" aria-labelledby="h-features">
   <div class="container">
@@ -512,7 +532,7 @@ function servicePage(site, lang, siteKey, id) {
 </section>
 ${steps}
 ${servis}
-${contactBlock(site, lang, siteKey)}
+${contactBlock(site, lang, siteKey, { dark: true, here })}
 <section class="section" aria-labelledby="h-more">
   <div class="container">
     <h2 id="h-more">${esc(t.home.servicesTitle)}</h2>
