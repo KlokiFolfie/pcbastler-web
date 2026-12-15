@@ -62,7 +62,7 @@ const stair = (text) => {
   return cut(best).map((x) => `<span>${esc(x)}</span>`).join(' ');
 };
 // numbered steps: up to four in a row, longer lists in threes; <span> is the yellow bar
-const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p></li>`).join('')}</ol>`;
+const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b, note]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p>${note ? `<p class="step-note">${esc(note)}</p>` : ''}</li>`).join('')}</ol>`;
 
 // URL path of a page, e.g. "/en/networks/"
 const pathOf = (lang, page) => {
@@ -446,21 +446,9 @@ ${reviewsSection(t, lang, showEn)}${contactBlock(site, lang, siteKey, { here })}
   };
 }
 
-// Servis estimator: hours x hourly rate; needs JS, hidden without it
-function calcBlock(t, p, lang) {
-  const c = t.ui.calc;
-  return `<div class="calc" data-calc data-dec="${lang === 'en' ? '.' : ','}" data-rate="${p.rate}" data-unit="${esc(p.unit)}" data-hunit="${esc(c.unit)}">
-    <h3>${esc(c.title)}</h3>
-    <label for="calc-h">${esc(c.hours)}</label>
-    <input id="calc-h" type="range" min="1" max="6" step="0.5" value="2">
-    <p class="calc-out">${esc(c.result)}: <output for="calc-h">2 ${esc(c.unit)}, ${2 * p.rate} ${esc(p.unit)}</output> <span class="muted">${VAT[lang]}</span></p>
-    <p class="muted">${esc(c.note)}</p>
-  </div>`;
-}
-
-function sheetsOf(s, extra = '') {
+function sheetsOf(s) {
   const list = s.list ? `<div class="sheet"><h2>${esc(s.listTitle)}</h2><ul class="rows">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}</div>` : '';
-  return list || extra ? `<div class="sheets">${list}${extra}</div>` : '';
+  return list ? `<div class="sheets">${list}</div>` : '';
 }
 const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
@@ -474,26 +462,33 @@ function servicePage(site, lang, siteKey, id) {
 </section>` : '';
   // one sentence of the story gets the yellow marker
   const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`);
-  // PC na mieru a servis: the repair service lives here as its own section with prices and the estimator
+  // a sentence opening with a word that explains itself on hover, focus or tap
+  const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
+  // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
   let servis = '';
   if (id === 'pc') {
     const r = t.services.repair, p = site.prices, pt = t.ui.prices;
-    if (!p) todos.add(`${siteKey}.prices: missing, showing "price on request"`);
-    const prices = `<div class="sheet price"><h2>${esc(pt.title)}</h2>${p ? `<dl class="rows">
-      <div><dt>${esc(pt.hour)}</dt><dd class="num">${esc(p.hour)} <span class="muted">${esc(pt.perHour)}</span></dd></div>
-      <div><dt>${esc(pt.diag)}<span class="muted">${esc(pt.diagNote)}</span></dt><dd class="num">${esc(p.diag)}</dd></div>
-    </dl><p class="muted">${VAT[lang]}</p>` : ''}<p>${esc(pt.onRequest)}</p>${p ? calcBlock(t, p, lang) : ''}</div>`;
+    if (!p) todos.add(`${siteKey}.prices: missing, diagnostics fee hidden`);
     servis = `<section class="section section--well" id="servis" aria-labelledby="h-servis">
   <div class="container">
     <h2 id="h-servis">${esc(r.name)}</h2>
     <p class="lead">${esc(r.lead)}</p>
+    <h3 class="repair-how">${esc(r.listTitle)}</h3>
+    <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <p class="muted">${esc(r.note)}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
-    ${stepsList(r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
-    ${sheetsOf(r, prices)}
+    ${stepsList(p ? r.steps.map((x, i) => (i === 2 ? [...x, `${pt.diag} ${p.diag} ${VAT[lang]}, ${pt.diagNote}`] : x)) : r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
   </div>
 </section>`;
   }
+  // PCs built and warranty: the markup is the final state, motion.js only plays the way there
+  const st = s.stats;
+  const stats = st ? `<div class="stats" data-stats>
+        <p class="visually-hidden">${esc(st.sr)}</p>
+        <p class="stat" aria-hidden="true"><span class="stat-num"><span class="stat-ghost">100+</span><span data-count="100">100+</span></span> ${esc(st.built)}</p>
+        <p class="stat" aria-hidden="true">${esc(st.warranty)} <span class="stat-num"><s>2</s><b>3</b></span> ${esc(st.years)}</p>
+      </div>` : '';
   return {
     title: `${s.name}: PC Bastler`,
     description: `${s.lead} ${s.short}`,
@@ -504,7 +499,8 @@ function servicePage(site, lang, siteKey, id) {
       <p class="crumb"><a href="${rel(here, pathOf(lang, 'home'))}#sluzby">${esc(t.ui.services)}</a></p>
       <h1 id="h-hero" class="stair">${stair(s.name)}</h1>
       <p class="lead">${esc(s.lead)}</p>
-      <p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>
+      ${s.stats ? '' : `<p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>`}
+      ${stats}
       <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(t.services.repair.name)}</a>` : ''}</p>
     </div>
     <div class="hero-stage" aria-hidden="true"><div class="hero-icon">${icons[id]}</div></div>
@@ -514,10 +510,10 @@ function servicePage(site, lang, siteKey, id) {
 <section class="section story">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
-    <div class="story-body">${s.story.slice(1).map((x) => `<p>${mark(x)}</p>`).join('')}</div>
+    <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>`).join('')}${s.delid ? tipLine(s.delid) : ''}</div>
   </div>
 </section>
-<section class="section${id === 'net' || id === 'smart' ? ' net-features' : id === 'pc' ? ' pc-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' || id === 'smart' ? ' net-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}

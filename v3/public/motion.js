@@ -19,11 +19,38 @@
   addEventListener('scroll', light, { passive: true }); addEventListener('resize', light); light();
 })();
 
-// Servis estimator: hours x hourly rate (the static default stays without JS)
-document.querySelectorAll('[data-calc]').forEach((c) => {
-  const range = c.querySelector('input'), out = c.querySelector('output');
-  const show = () => { out.textContent = `${String(range.value).replace('.', c.dataset.dec)} ${c.dataset.hunit}, ${Math.round(range.value * c.dataset.rate)} ${c.dataset.unit}`; };
-  range.addEventListener('input', show);
+// PC page hero: count up to 100+, then strike the 2-year warranty and pop the 3. Without this the final state shows.
+document.querySelectorAll('[data-stats]').forEach((s) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const n = s.querySelector('[data-count]'), to = Number(n.dataset.count);
+  let t0;
+  const tick = (t) => {
+    const p = Math.min(1, (t - (t0 ??= t)) / 1200);
+    n.textContent = p < 1 ? Math.round(to * (1 - (1 - p) ** 3)) : `${to}+`;
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  n.textContent = 0; requestAnimationFrame(tick);
+  s.classList.add('is-old');
+  setTimeout(() => s.classList.add('is-struck'), 900);
+  setTimeout(() => { s.classList.remove('is-old', 'is-struck'); s.classList.add('is-new'); }, 1400);
+});
+
+// Repair tiles, once: the icon alone and large in the middle, then it moves aside and the text appears
+document.querySelectorAll('.fixes').forEach((ul) => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  ul.classList.add('is-wait');
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    [...ul.children].forEach((li, i) => setTimeout(() => {
+      const a = li.getBoundingClientRect(), b = li.querySelector('.ic').getBoundingClientRect();
+      li.style.setProperty('--dx', `${a.left + a.width / 2 - b.left - b.width / 2}px`);
+      li.style.setProperty('--dy', `${a.top + a.height / 2 - b.top - b.height / 2}px`);
+      li.classList.add('is-icon');
+      setTimeout(() => li.classList.add('is-done'), 550);
+    }, i * 90));
+  }, { threshold: 0.6 });
+  io.observe(ul);
 });
 
 // Pause control for heroes without a 3D scene (the typed panel and the notebook hand-off); scene.js owns the others
@@ -188,3 +215,9 @@ document.querySelectorAll('form.form').forEach((f) => {
 
 // Anonymous click counts: sends a named event to Plausible if the owner adds its script; does nothing otherwise
 document.addEventListener('click', (e) => { const n = e.target.closest?.('[data-evt]')?.dataset.evt; if (n && typeof window.plausible === 'function') window.plausible(n); });
+
+// Escape closes the delid bubble; leaving the word arms it again
+document.querySelectorAll('.tip').forEach((tip) => {
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.add('is-closed'); });
+  ['pointerenter', 'focusin'].forEach((n) => tip.addEventListener(n, () => tip.classList.remove('is-closed')));
+});

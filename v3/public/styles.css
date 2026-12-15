@@ -188,27 +188,12 @@ html:not(.js) .motion-toggle { display: none; }
 .sheets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); margin-top: var(--section-gap-s); align-items: start; }
 .sheets:has(> :only-child) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .sheet h2 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
-.sheet.price { padding: var(--space-xl); background: var(--color-plate); border: var(--rule-hair) solid var(--color-rule-2); box-shadow: var(--shadow-card); }
 .rows { margin: 0 0 var(--space-md); padding: 0; list-style: none; border-top: var(--rule-hair) solid var(--color-rule-2); }
-.rows > li, .rows > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.rows dt .muted { display: block; font-size: var(--text-sm); }
-.rows dd { margin: 0; font: var(--display-weight) var(--text-2xl)/1 var(--font-display); color: var(--color-ink); white-space: nowrap; }
-.rows dd .muted { font: 400 var(--text-sm) var(--font-body); }
+.rows > li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); padding-block: var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); }
 .sheet > p { margin-top: var(--space-sm); }
 .steps { margin: var(--space-xl) 0 0; padding: 0; list-style: none; counter-reset: step; border-top: var(--rule-hair) solid var(--color-rule-2); }
 .steps li { counter-increment: step; }
 .steps li::before { content: counter(step); font: var(--display-weight) var(--text-3xl)/1 var(--font-display); color: var(--color-ink); font-variant-numeric: tabular-nums; }
-.calc { margin-top: var(--space-xl); padding-top: var(--space-md); border-top: var(--rule-hair) solid var(--color-rule-2); }
-html:not(.js) .calc { display: none; }
-.calc h3 { font-size: var(--text-lg); margin-bottom: var(--space-sm); }
-.calc label { display: block; font-size: var(--text-sm); font-weight: 500; }
-.calc input { width: 100%; min-height: 44px; accent-color: var(--color-ink); cursor: pointer; }
-.calc input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
-.calc input:hover { opacity: 0.9; }
-.calc input:active { cursor: grabbing; }
-.calc input:disabled { opacity: 0.55; cursor: not-allowed; }
-.calc-out { margin-top: var(--space-xs); font-size: var(--text-lg); }
-.calc output { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .fine { font-size: var(--text-sm); color: var(--color-muted); }
 
@@ -244,8 +229,8 @@ html:not(.js) .calc { display: none; }
 /* ====== v3 layer: Cobalt surfaces, keys, the typed hero ====== */
 .on-dark { --color-paper: var(--color-graphite); --color-paper-2: var(--color-graphite-2); --color-rule: var(--color-graphite-2); --color-rule-2: var(--color-graphite-glyph-2); --color-plate: var(--color-graphite-2); --color-ink: var(--color-graphite-ink); --color-ink-2: var(--color-graphite-ink); --color-muted: var(--color-graphite-muted); background: var(--color-graphite); color: var(--color-graphite-ink); }
 
-.plate, .form, .sheet.price, .term { border-radius: var(--cut-l) 4px; }
-@supports (corner-shape: bevel) { .plate, .form, .sheet.price, .term { corner-shape: bevel round bevel round; } }
+.plate, .form, .term { border-radius: var(--cut-l) 4px; }
+@supports (corner-shape: bevel) { .plate, .form, .term { corner-shape: bevel round bevel round; } }
 
 /* keycaps */
 .btn { border: var(--rule-hair) solid var(--color-key-edge); border-radius: var(--radius-input); background: var(--color-key-face); color: var(--color-ink); box-shadow: var(--shadow-key); font-weight: 600; transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
@@ -395,7 +380,7 @@ html:not(.js) .rv-cursor { display: none; }
   .btn, .chip span, .dot::before { transition: none; }
 }
 .js #servis .lead { margin-top: var(--space-md); }
-#servis .features, #servis .sheets { margin-top: var(--space-xl); }
+#servis .features { margin-top: var(--space-xl); }
 .term-line--perk { color: var(--color-accent); }
 .term-line--perk .term-prompt { color: var(--color-graphite-muted); }
 .perk { margin-top: var(--space-md); font: 400 var(--text-md)/1.5 var(--font-outlier); color: var(--color-accent); }
@@ -691,11 +676,21 @@ body { background: var(--color-paper-2); }
   .src-go .ic { transition: transform var(--dur-micro) var(--ease-out); }
   .src:hover .src-go .ic { transform: translate(2px, -2px); }
 }
-/* networks and PC: the single list takes the full width on narrow screens (the :only-child rule outranks the shared stack rule) */
-@media (max-width: 60rem) { .net-features .sheets:has(> :only-child), .pc-features .sheets:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
+/* networks: the single list takes the full width on narrow screens (the :only-child rule outranks the shared stack rule) */
+@media (max-width: 60rem) { .net-features .sheets:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
 /* PC: repair steps sit inside the servis section, so their headings are one level down */
 .repair-how { margin-top: var(--space-2xl); }
 .repair-how + .steps { margin-top: var(--space-md); }
+.fixes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; padding: 0; list-style: none; }
+.fixes li { display: flex; align-items: center; gap: var(--space-md); min-height: 8rem; padding: var(--space-lg); font: var(--display-weight) var(--text-2xl)/1.2 var(--font-display); color: var(--color-ink); }
+.fixes .ic { flex: none; width: 40px; height: 40px; color: var(--color-accent-deep); }
+@media (max-width: 60rem) { .fixes { grid-template-columns: minmax(0, 1fr); } .fixes li { font-size: var(--text-title); } }
+.fixes.is-wait li { opacity: 0; transition: opacity 250ms var(--ease-out); }
+.fixes.is-wait li.is-icon { opacity: 1; }
+.fixes .ic { transition: transform 280ms var(--ease-out); }
+.fixes span { transition: opacity 250ms var(--ease-out); }
+.fixes.is-wait li:not(.is-done) .ic { transform: translate(var(--dx, 0), var(--dy, 0)) scale(1.8); transition: none; }
+.fixes.is-wait li:not(.is-done) span { opacity: 0; }
 .repair-how + .steps h4 { margin: 0; font: var(--display-weight) var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
 
 /* story text on service pages */
@@ -708,6 +703,31 @@ body { background: var(--color-paper-2); }
 .story-body p + p { margin-top: 1em; }
 .story mark { padding: 0 0.1em; color: inherit; background: linear-gradient(var(--color-accent), var(--color-accent)) no-repeat 0 0 / 100% 100%; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
+/* PC hero stats: ghost "100+" and the stacked 2/3 hold their width, so nothing shifts */
+.stats { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-lg); }
+.stat { margin: 0; font-size: var(--text-md); }
+.stat-num { display: inline-grid; margin-inline: 0.15em; justify-items: center; font: var(--display-weight) var(--text-3xl)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--color-accent); }
+.stat-num > * { grid-area: 1 / 1; }
+.stat-ghost { visibility: hidden; }
+.stat-num s { position: relative; text-decoration: none; opacity: 0; color: var(--color-muted); }
+.stat-num s::after { content: ""; position: absolute; left: -15%; right: -15%; top: 50%; height: 3px; background: var(--color-accent); transform: scaleX(0) rotate(-14deg); transition: transform 220ms var(--ease-out); }
+.stat-num b { font-weight: inherit; }
+.stats.is-old s { opacity: 1; }
+.stats.is-old b { opacity: 0; }
+.stats.is-struck s::after { transform: scaleX(1) rotate(-14deg); }
+.stats.is-new b { animation: pop 280ms var(--ease-out); }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } 60% { opacity: 1; transform: scale(1.45); } to { transform: scale(1); } }
+.story { position: relative; z-index: 1; } /* the delid bubble hangs over the next section */
+
+/* delid bubble: the word opens its line, so a left-aligned bubble stays on screen */
+.tip { position: relative; }
+.tip dfn { font-style: normal; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 0.2em; cursor: help; padding-block: 0.6em; }
+.tip dfn:hover, .tip dfn:focus { color: var(--color-accent-deep); }
+.tip-bubble { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); width: min(20rem, 80vw); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-input); background: var(--color-graphite); color: var(--color-graphite-ink); box-shadow: var(--shadow-card); font-size: var(--text-sm); line-height: 1.5; opacity: 0; visibility: hidden; translate: 0 4px; transition: opacity 160ms var(--ease-out), translate 160ms var(--ease-out), visibility 160ms; }
+.tip-bubble::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; } /* bridge, so the pointer can reach the bubble */
+.tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; visibility: visible; translate: 0 0; }
+.tip.is-closed .tip-bubble { opacity: 0; visibility: hidden; }
+
 /* v3.4: steps side by side, a yellow bar lights each one (all lit without script) */
 .steps, .repair-how + .steps { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap-columns); border-top: 0; }
 .steps li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding-block: var(--space-lg) 0; border: 0; }
@@ -717,12 +737,8 @@ body { background: var(--color-paper-2); }
 .js .steps li:not(.is-lit) span { transform: scaleX(0); }
 .js .steps li:not(.is-lit)::before { color: var(--color-muted); }
 
-/* v3.4: the service page servis block as a large price and repair list */
-#servis .sheets { grid-template-columns: minmax(0, 1fr); }
-#servis .sheet.price { order: -1; }
-#servis .rows > li, #servis .rows dt { font: var(--display-weight) var(--text-2xl)/1.2 var(--font-display); color: var(--color-ink); }
-#servis .rows > li, #servis .rows > div { padding-block: var(--space-lg); }
-#servis .rows dt .muted { font: 400 var(--text-md)/1.4 var(--font-body); }
+#servis .steps .step-note { font-size: var(--text-sm); color: var(--color-muted); }
+
 
 /* v3.4: dark sections between light ones */
 .on-dark .cite.is-in, .reviews.on-dark .rv-list .cite.is-in, .reviews.on-dark .rv-cursor { color: var(--color-accent); }
