@@ -727,6 +727,35 @@ body { background: var(--color-paper-2); }
 .tip-bubble::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; } /* bridge, so the pointer can reach the bubble */
 .tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; visibility: visible; translate: 0 0; }
 .tip.is-closed .tip-bubble { opacity: 0; visibility: hidden; }
+/* networks: the story is one line of thought, the opening across the top and the rest in two balanced columns */
+.story--flow .container { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+.story--flow .story-open { max-width: 36ch; }
+.story--flow .story-body { columns: 2; column-gap: var(--gap-columns); }
+.story--flow .story-body p { break-inside: avoid; }
+@media (max-width: 60rem) { .story--flow .story-body { columns: 1; } }
+
+/* networks: brands, four side by side at the same visual weight, each with a description bubble */
+.brandset { margin-top: var(--section-gap-s); text-align: center; }
+.brandset h2 { font-size: var(--text-2xl); margin-inline: auto; }
+.mks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-xl); max-width: 60rem; margin: var(--space-xl) auto 0; padding: 0; list-style: none; position: relative; }
+.mk-item { display: flex; justify-content: center; align-items: center; }
+@media (max-width: 48rem) { .mks { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mk-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: var(--space-sm); border: 0; border-radius: var(--radius-card); background: none; color: var(--color-ink); cursor: pointer; transition: color var(--dur-micro) var(--ease-out); }
+.mk-btn:hover, .mk-item.is-open .mk-btn { color: var(--color-accent-deep); }
+.mk-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+/* widths give the four marks about the same visible area; the Ubiquiti file carries wide empty margins */
+.mk-btn img { display: block; height: auto; max-width: 100%; }
+.mk-item--ubiquiti img { width: 188px; }
+.mk-item--tplink img { width: 108px; }
+.mk-item--mikrotik img { width: 160px; }
+.mk-item--teltonika img { width: 152px; }
+.mk-word { display: flex; align-items: center; min-height: 64px; font: var(--display-weight) var(--text-3xl) var(--font-display); letter-spacing: var(--tracking-display); }
+.brand-note { margin: var(--space-xl) auto 0; font-size: var(--text-xs, 0.75rem); color: var(--color-ink-2, inherit); }
+/* the bubble hangs under its row; motion.js centres it under the logo and keeps it on screen */
+.bubble { display: none; position: absolute; z-index: 5; left: 50%; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; max-width: min(18rem, 100%); margin-top: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-graphite); color: var(--color-graphite-ink); font-size: var(--text-sm); line-height: 1.5; text-align: left; border: var(--rule-hair) solid var(--color-graphite-glyph-2); box-shadow: var(--shadow-card); }
+.bubble::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--space-xs); }
+.bubble strong { display: block; }
+.mk-item.is-open .bubble, html:not(.js) .mk-item:is(:hover, :focus-within) .bubble { display: block; }
 
 /* v3.4: steps side by side, a yellow bar lights each one (all lit without script) */
 .steps, .repair-how + .steps { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap-columns); border-top: 0; }

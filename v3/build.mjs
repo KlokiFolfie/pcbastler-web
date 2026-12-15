@@ -1,7 +1,7 @@
 // PC Bastler v3 (Hallmark redesign, Cobalt): `node v3/build.mjs` from the project root.
 // shortcut: copies the v1 build's helpers; delete whichever version you don't keep
 // Output: dist/pcbastler.sk, dist/pcbastler.cz (each with /en/)
-import { mkdirSync, writeFileSync, cpSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { dirname, join, relative, posix } from 'node:path';
 import { sites, social, charityUrl, ratings } from '../src/config.mjs';
 import sk from '../src/content/sk.mjs';
@@ -450,6 +450,10 @@ function sheetsOf(s) {
   const list = s.list ? `<div class="sheet"><h2>${esc(s.listTitle)}</h2><ul class="rows">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}</div>` : '';
   return list ? `<div class="sheets">${list}</div>` : '';
 }
+const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com/', mikrotik: 'https://mikrotik.com/', teltonika: 'https://teltonika-networks.com/' };
+// brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
+const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
+const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
 const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
 function servicePage(site, lang, siteKey, id) {
@@ -461,7 +465,9 @@ function servicePage(site, lang, siteKey, id) {
   </div>
 </section>` : '';
   // one sentence of the story gets the yellow marker
-  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`);
+  // "[text](it)" in a story paragraph links to that page in the same language
+  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`)
+    .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
@@ -507,7 +513,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
-<section class="section story">
+<section class="section story${id === 'net' ? ' story--flow' : ''}">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
     <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>`).join('')}${s.delid ? tipLine(s.delid) : ''}</div>
@@ -517,7 +523,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}
-    ${sheetsOf(s)}
+    ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>
 ${steps}
