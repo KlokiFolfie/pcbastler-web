@@ -71,6 +71,12 @@ const SMART_STEPS = {
   sk: { stepsTitle: 'Ako to prebieha', steps: [['Plán', 'Naplánujeme, čo má dom riadiť: kúrenie, svetlá či záhradu.'], ['Prepojenie', 'Zariadenia prepojíme. V hotovom bývaní aj bezdrôtovo, bez sekania do stien.'], ['Automatizácia', 'Nastavíme, aby sa veci diali samy, napríklad kúrenie alebo zavlažovanie.'], ['Prehľad', 'Spotrebu a teploty potom sledujete v mobile.']] },
   cs: { stepsTitle: 'Jak to probíhá', steps: [['Plán', 'Naplánujeme, co má dům řídit: topení, světla či zahradu.'], ['Propojení', 'Zařízení propojíme. V hotovém bydlení i bezdrátově, bez sekání do zdí.'], ['Automatizace', 'Nastavíme, aby se věci děly samy, například topení nebo zavlažování.'], ['Přehled', 'Spotřebu a teploty potom sledujete v mobilu.']] },
   en: { stepsTitle: 'How it goes', steps: [['Plan', 'We plan what your home should control: heating, lights or garden.'], ['Connect', 'We connect the devices. In finished homes this can be wireless, with no wall chasing.'], ['Automate', 'We set things up to run by themselves, such as heating or watering.'], ['Overview', 'You can then follow energy use and temperatures on your phone.']] },
+  };
+// 3D printing only: restates the page lead, features and hero line (no new promises)
+const PRINT_STEPS = {
+  sk: { stepsTitle: 'Ako to prebieha', steps: [['Podklad', 'Stačí 3D model, nákres alebo pôvodný kus.'], ['Model', 'Ak hotový model nemáte, diel navrhneme.'], ['Tlač', 'Diel, držiak, kryt či prototyp vytlačíme.'], ['Dodanie', 'Hotový výtlačok vám dodáme.']] },
+  cs: { stepsTitle: 'Jak to probíhá', steps: [['Podklady', 'Stačí 3D model, náčrt nebo původní kus.'], ['Model', 'Pokud hotový model nemáte, díl navrhneme.'], ['Tisk', 'Díl, držák, kryt či prototyp vytiskneme.'], ['Dodání', 'Hotový výtisk vám dodáme.']] },
+  en: { stepsTitle: 'How it goes', steps: [['Source', 'A 3D model, a sketch or the original part is enough.'], ['Model', 'If you have no model yet, we design the part.'], ['Print', 'We print the part, holder, cover or prototype.'], ['Delivery', 'We deliver the finished print to you.']] },
 };
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
@@ -94,6 +100,7 @@ export function applyOverlay(content, icons) {
     Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list }, NET_STEPS[lang]);
     Object.assign(S.repair, REPAIR_STEPS[lang]);
     Object.assign(S.smart, SMART_STEPS[lang]);
+    Object.assign(S.print, PRINT_STEPS[lang]);
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
