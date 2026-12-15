@@ -14,6 +14,7 @@ import { privacy } from './privacy.mjs';
 import { lucide } from './lucide.mjs';
 import { brands } from './brands.mjs';
 import { map } from './map.mjs';
+import { STORIES } from './stories.mjs';
 
 // one icon recipe for the whole site: Lucide, 24px grid, stroke 1.5; brand marks from Simple Icons
 const ico = (n) => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${lucide[n]}</svg>`;
@@ -498,6 +499,9 @@ function servicePage(site, lang, siteKey, id) {
     <div class="hero-stage" aria-hidden="true"><div class="hero-icon">${icons[id]}</div></div>
   </div>
   ${motionToggle(t)}
+</section>
+<section class="section story">
+  <div class="container">${STORIES[lang][id].map((x) => `<p>${esc(x)}</p>`).join('')}</div>
 </section>
 <section class="section${id === 'net' || id === 'smart' ? ' net-features' : id === 'pc' ? ' pc-features' : ''}" aria-labelledby="h-features">
   <div class="container">

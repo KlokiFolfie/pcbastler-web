@@ -711,3 +711,8 @@ body { background: var(--color-paper-2); }
 .repair-how { margin-top: var(--space-2xl); }
 .repair-how + .steps { margin-top: var(--space-md); }
 .repair-how + .steps h4 { margin: 0; font: var(--display-weight) var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+
+/* story text on service pages */
+.story p { max-width: 65ch; font-size: 1.125rem; line-height: 1.65; }
+.story p + p { margin-top: 1em; }
+.story + .section { padding-top: 0; }
