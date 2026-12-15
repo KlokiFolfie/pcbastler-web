@@ -169,7 +169,7 @@ export default {
       listTitle: 'Značky, s ktorými pracujeme',
       brands: [
         ['ubiquiti', 'Ubiquiti', 'Najmodernejšie riešenia pre náročných. Používame rad UniFi.'],
-        ['tplink', 'TP-Link', 'Veľa výkonu za rozumné peniaze: rad Omada aj domáce Deco. Na TP-Link sme certifikovaný integrátor.'],
+        ['tplink', 'TP-Link', 'Veľa výkonu za rozumné peniaze: rad Omada aj domáce Deco.'],
         ['mikrotik', 'MikroTik', 'Používame ho zriedka, v špeciálnych prípadoch, keď sieť potrebuje podrobné nastavenie.'],
         ['teltonika', 'Teltonika', 'Tiež zriedka. Priemyselné 4G/5G routery pre miesta, kde nie je internet cez kábel.'],
       ],

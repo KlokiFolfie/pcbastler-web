@@ -167,7 +167,7 @@ export default {
       listTitle: 'Brands we work with',
       brands: [
         ['ubiquiti', 'Ubiquiti', 'The most modern solutions for demanding users. We use the UniFi line.'],
-        ['tplink', 'TP-Link', 'Lots of performance for the money: the Omada line and Deco for homes. We are a certified TP-Link integrator.'],
+        ['tplink', 'TP-Link', 'Lots of performance for the money: the Omada line and Deco for homes.'],
         ['mikrotik', 'MikroTik', 'We use it rarely, for special cases where the network needs detailed configuration.'],
         ['teltonika', 'Teltonika', 'Also rarely. Industrial 4G/5G routers for places where there is no cable internet connection.'],
       ],
