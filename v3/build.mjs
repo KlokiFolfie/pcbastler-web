@@ -479,7 +479,9 @@ function servicePage(site, lang, siteKey, id) {
   </div>
 </section>` : '';
   // one sentence of the story gets the yellow marker
-  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`);
+  // "[text](it)" in a story paragraph links to that page in the same language
+  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`)
+    .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // PC na mieru a servis: the repair service lives here as its own section with prices and the estimator
   let servis = '';
   if (id === 'pc') {
