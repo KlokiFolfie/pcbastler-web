@@ -36,13 +36,6 @@ export default {
       cta: 'Chcem pomôcť',
       flow: ['Nevyhadzuj', 'Daruj', 'Opravíme', 'Pomôžeme'],
     },
-    calc: {
-      title: 'Odhad ceny',
-      hours: 'Čas práce',
-      unit: 'hod',
-      result: 'Odhad',
-      note: 'Presnú cenu povieme po diagnostike, vždy pred opravou.',
-    },
     menu: 'Menu',
     services: 'Služby',
     contact: 'Kontakt',
@@ -69,12 +62,8 @@ export default {
       fail: 'Správu sa nepodarilo odoslať. Skúste to ešte raz alebo nám zavolajte.',
     },
     prices: {
-      title: 'Cenník',
-      hour: 'Práca technika',
-      perHour: '/ hod',
       diag: 'Diagnostika',
       diagNote: 'platíte len ak opravu odmietnete',
-      onRequest: 'Cenu vám radi povieme vopred.',
     },
     footer: {
       company: 'Prevádzkovateľ',
@@ -116,8 +105,8 @@ export default {
       lead: 'Zostavu navrhneme podľa toho, na čo ju budete používať, poctivo zložíme a niekoľko hodín testujeme. Keď sa niečo pokazí, opravíme to, aj na zariadeniach Apple.',
       cta: 'Čo potrebujete?',
       features: [
-        ["Overené diely", "Diely vyberáme podľa toho, čo budete na počítači robiť, a tak, aby sa k sebe hodili."],
-        ["3 roky záruka", "Nový počítač od nás má tri roky záruky."],
+        ["Overené diely", "Diely vyberáme podľa toho, či na počítači pracujete alebo hráte, a tak, aby sa k sebe hodili."],
+        ["3 roky záruka", "Na každý nový počítač, ktorý od nás dostanete, dávame záruku tri roky."],
         ["Ticho", "Kvalitné chladenie je základom tichého chodu a nízkych teplôt komponentov."],
         ["Záťažový test", "Každú zostavu na mieru pred odovzdaním niekoľko hodín testujeme."],
       ],
@@ -133,6 +122,7 @@ export default {
       rot: 'navrhneme, zložíme, opravíme',
       perk: 'prémiové herné aj pracovné PC, 3-ročná záruka na nové, upgrady a opravy',
       mark: 'najprv zistíme, v čom je chyba, potom povieme cenu',
+      stats: {"built": "hotových počítačov", "warranty": "Záruka", "years": "roky", "sr": "100+ hotových počítačov. Záruka 3 roky na nové zostavy."},
       // [word with the bubble, rest of the sentence, bubble text]
       delid: ["Delid", "procesora ponúkame tým najnáročnejším: s takto upraveným procesorom dostanú ešte vyšší výkon. Na samotný delid sa záruka nevzťahuje.", "Delid je zloženie kovového krytu procesora a výmena materiálu pod ním. Teplo potom lepšie prechádza do chladiča."],
       story: [
@@ -225,11 +215,10 @@ export default {
       ],
       listTitle: 'Čo opravujeme',
       list: [
-        "Stolné PC, notebooky a all-in-one",
+        "Stolné PC a notebooky",
         "Mobily a tablety",
         "Herné konzoly",
       ],
-      more: "Opravujeme aj monitory a displeje, disky a pamäťové médiá a zariadenia Apple.",
       note: 'Predávame aj náhradné diely na svojpomocnú výmenu bez straty záruky: displeje, klávesnice, batérie, adaptéry, disky a pamäte RAM.',
       stepsTitle: 'Ako prebieha oprava',
       steps: [

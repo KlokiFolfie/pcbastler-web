@@ -24,7 +24,7 @@ export const sites = {
     phones: ['+421 911 753 646', '+421 948 753 645'],
     email: 'info@pcbastler.sk', // TODO: confirm the address
     currency: 'EUR',
-    prices: { hour: '30 €', diag: '20 €', rate: 30, unit: '€' }, // rate feeds the Servis estimator
+    prices: { diag: '20 €' }, // diagnostics fee, paid if the repair is declined
     formKey: '13d21a88-60e1-40b2-8237-57c4dd02a96f', // Web3Forms access key for info@pcbastler.sk (6. 12. 2026)
     formProvider: 'Web3Forms',
     dpa: { name: 'Úrad na ochranu osobných údajov SR', url: 'https://dataprotection.gov.sk' },
@@ -40,7 +40,7 @@ export const sites = {
     phones: ['+420 608 734 264'],
     email: 'info@pcbastler.cz', // TODO: confirm the address
     currency: 'CZK',
-    prices: null, // TODO: hodinová sazba + diagnostika v Kč
+    prices: null, // TODO: diagnostika v Kč
     formKey: '', // TODO: Web3Forms access key for info@pcbastler.cz
     formProvider: 'Web3Forms',
     dpa: { name: 'Úřad pro ochranu osobních údajů', url: 'https://uoou.gov.cz' },

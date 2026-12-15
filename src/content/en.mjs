@@ -40,13 +40,6 @@ export default {
       cta: 'I want to help',
       flow: ['Don’t bin it', 'Donate it', 'We fix it', 'We help'],
     },
-    calc: {
-      title: 'Price estimate',
-      hours: 'Labour time',
-      unit: 'h',
-      result: 'Estimate',
-      note: 'You get the exact price after diagnostics, always before the repair.',
-    },
     menu: 'Menu',
     services: 'Services',
     contact: 'Contact',
@@ -73,12 +66,8 @@ export default {
       fail: 'We could not send your message. Please try again or give us a call.',
     },
     prices: {
-      title: 'Prices',
-      hour: 'Technician labour',
-      perHour: '/ hour',
       diag: 'Diagnostics',
       diagNote: 'charged only if you decline the repair',
-      onRequest: 'We are happy to tell you the price up front.',
     },
     footer: {
       company: 'Operated by',
@@ -123,10 +112,10 @@ export default {
       lead: 'We design the build around what you will use it for, assemble it carefully and stress-test it for hours. When something breaks, we fix it, Apple devices included.',
       cta: 'What do you need?',
       features: [
-        ["Proven parts", "We pick parts for what you will do on the computer, and so that they suit each other."],
-        ["3-year warranty", "A new PC from us has a three-year warranty."],
+        ["Proven parts", "We pick parts for what you do on the computer, work or games, and so that they fit together."],
+        ["3-year warranty", "Every new PC that you get from us comes with a three-year warranty."],
         ["Quiet", "Good cooling is the basis of quiet running and low component temperatures."],
-        ["Stress-tested", "We test every custom build for several hours before handover."],
+        ["Stress-tested", "Every custom build is tested by us for several hours before we hand it over to you."],
       ],
       stepsTitle: 'How a build works',
       steps: [
@@ -140,6 +129,7 @@ export default {
       rot: 'design, build, repair',
       perk: 'premium gaming and work PCs, 3-year warranty on new builds, upgrades and repairs',
       mark: 'we first find out what is wrong, then tell you the price',
+      stats: {"built": "PCs built", "warranty": "Warranty", "years": "years", "sr": "100+ PCs built. 3-year warranty on new builds."},
       // [word with the bubble, rest of the sentence, bubble text]
       delid: ["Delidding", "is our option for the most demanding customers: a delidded processor gives them even more performance. The warranty does not cover the delidding itself.", "Delidding means taking the metal lid off the processor and replacing the material under it. Heat then moves to the cooler better."],
       story: [
@@ -232,11 +222,10 @@ export default {
       ],
       listTitle: 'What we repair',
       list: [
-        "Desktop PCs, laptops and all-in-ones",
+        "Desktop PCs and laptops",
         "Phones and tablets",
         "Game consoles",
       ],
-      more: "We also repair monitors and displays, drives and storage media, and Apple devices.",
       note: 'We also sell spare parts for DIY replacement without voiding your warranty: displays, keyboards, batteries, adapters, drives and RAM.',
       stepsTitle: 'How a repair goes',
       steps: [
