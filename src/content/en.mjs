@@ -2,7 +2,6 @@
 export default {
   htmlLang: 'en',
   slugs: {
-    quiz: 'pc-questionnaire',
     home: '',
     pc: 'custom-pc',
     net: 'networks',
@@ -14,7 +13,6 @@ export default {
     it: 'it-services',
   },
   ui: {
-    quiz: {"button": "Fill in the new PC questionnaire", "title": "New PC questionnaire", "lead": "Answer a few questions and we will get back to you with a proposed build. No obligation.", "use": ["What the PC is for", ["Games", "Work", "School and office", "Other"]], "budget": ["Budget ({cur})", "A rough amount is enough."], "prio": ["What matters most to you", ["Quiet running", "Performance", "Looks"]], "monitor": "Do you also need a monitor?", "os": "Do you also need an operating system?", "yn": ["Yes", "No"], "yes": "yes", "more": "Anything to add? (optional)", "subject": "PC questionnaire"},
     reviews: 'What clients say',
     translated: { sk: 'translated from Slovak', cs: 'translated from Czech' },
     notFound: [

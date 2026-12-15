@@ -3,7 +3,6 @@
 export default {
   htmlLang: 'sk',
   slugs: {
-    quiz: 'zostava-na-mieru',
     home: '',
     pc: 'pc-na-mieru',
     net: 'siete',
@@ -15,7 +14,6 @@ export default {
     it: 'it-sluzby',
   },
   ui: {
-    quiz: {"button": "Vyplniť dotazník k novému PC", "title": "Dotazník k novému počítaču", "lead": "Odpovedzte na pár otázok a my sa vám ozveme s návrhom zostavy. Ponuka je nezáväzná.", "use": ["Na čo bude počítač", ["Hry", "Práca", "Škola a kancelária", "Iné"]], "budget": ["Rozpočet ({cur})", "Stačí približná suma."], "prio": ["Na čom vám záleží najviac", ["Tichý chod", "Výkon", "Vzhľad"]], "monitor": "Potrebujete aj monitor?", "os": "Potrebujete aj operačný systém?", "yn": ["Áno", "Nie"], "yes": "áno", "more": "Chcete niečo doplniť? (nepovinné)", "subject": "dotazník k PC"},
     reviews: 'Povedali o nás',
     notFound: ['Stránka sa nenašla', 'Táto stránka asi išla na recykláciu. Skúste to od začiatku.', 'Späť domov'],
     motion: ['Zastaviť pohyb', 'Spustiť pohyb'],

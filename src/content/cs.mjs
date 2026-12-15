@@ -2,7 +2,6 @@
 export default {
   htmlLang: 'cs',
   slugs: {
-    quiz: 'sestava-na-miru',
     home: '',
     pc: 'pc-na-miru',
     net: 'site',
@@ -14,7 +13,6 @@ export default {
     it: 'it-sluzby',
   },
   ui: {
-    quiz: {"button": "Vyplnit dotazník k novému PC", "title": "Dotazník k novému počítači", "lead": "Odpovězte na pár otázek a my se vám ozveme s návrhem sestavy. Nabídka je nezávazná.", "use": ["Na co bude počítač", ["Hry", "Práce", "Škola a kancelář", "Jiné"]], "budget": ["Rozpočet ({cur})", "Stačí přibližná částka."], "prio": ["Na čem vám záleží nejvíc", ["Tichý chod", "Výkon", "Vzhled"]], "monitor": "Potřebujete i monitor?", "os": "Potřebujete i operační systém?", "yn": ["Ano", "Ne"], "yes": "ano", "more": "Chcete něco doplnit? (nepovinné)", "subject": "dotazník k PC"},
     reviews: 'Řekli o nás',
     notFound: ['Stránka nenalezena', 'Tahle stránka asi šla na recyklaci. Zkuste to od začátku.', 'Zpět domů'],
     motion: ['Zastavit pohyb', 'Spustit pohyb'],
