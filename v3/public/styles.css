@@ -705,5 +705,9 @@ body { background: var(--color-paper-2); }
   .src-go .ic { transition: transform var(--dur-micro) var(--ease-out); }
   .src:hover .src-go .ic { transform: translate(2px, -2px); }
 }
-/* networks: the single brand list takes the full width on narrow screens (the :only-child rule outranks the shared stack rule) */
-@media (max-width: 60rem) { .net-features .sheets:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
+/* networks and PC: the single list takes the full width on narrow screens (the :only-child rule outranks the shared stack rule) */
+@media (max-width: 60rem) { .net-features .sheets:has(> :only-child), .pc-features .sheets:has(> :only-child) { grid-template-columns: minmax(0, 1fr); } }
+/* PC: repair steps sit inside the servis section, so their headings are one level down */
+.repair-how { margin-top: var(--space-2xl); }
+.repair-how + .steps { margin-top: var(--space-md); }
+.repair-how + .steps h4 { margin: 0; font: var(--display-weight) var(--text-title)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }

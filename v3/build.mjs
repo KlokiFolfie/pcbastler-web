@@ -476,6 +476,8 @@ function servicePage(site, lang, siteKey, id) {
     <h2 id="h-servis">${esc(r.name)}</h2>
     <p class="lead">${esc(r.lead)}</p>
     ${featuresOf(r)}
+    <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
+    <ol class="steps" aria-labelledby="h-repair-how">${r.steps.map(([a, b], i) => `<li data-reveal style="--i:${i}"><h4>${esc(a)}</h4><p>${esc(b)}</p></li>`).join('')}</ol>
     ${sheetsOf(r, prices)}
   </div>
 </section>`;
@@ -497,7 +499,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
-<section class="section${id === 'net' ? ' net-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' ? ' net-features' : id === 'pc' ? ' pc-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}

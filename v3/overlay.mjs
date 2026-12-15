@@ -54,6 +54,12 @@ const NET_STEPS = {
   cs: { stepsTitle: 'Jak to probíhá', steps: [['Návrh', 'Navrhneme síť pro váš dům nebo kancelář.'], ['Kabeláž', 'Natáhneme kabely tam, kde jsou potřeba.'], ['Nastavení', 'Síť nastavíme a připojíme.'], ['Správa', 'Pokud chcete, spravujeme ji potom na dálku.']] },
   en: { stepsTitle: 'How it goes', steps: [['Plan', 'We plan the network for your home or office.'], ['Cabling', 'We run the cables where they are needed.'], ['Setup', 'We configure the network and get you connected.'], ['Management', 'If you like, we then manage it remotely.']] },
 };
+// PC page, repair section: restates the price note and contact options already on the page (no new promises)
+const REPAIR_STEPS = {
+  sk: { stepsTitle: 'Ako prebieha oprava', steps: [['Ozvete sa', 'Zavolajte, napíšte na WhatsApp alebo vyplňte formulár. Návštevu si dohodnite vopred.'], ['Diagnostika', 'Zistíme, v čom je chyba.'], ['Cena vopred', 'Presnú cenu povieme po diagnostike, vždy pred opravou.'], ['Oprava', 'Ak cenu odsúhlasíte, pustíme sa do opravy.']] },
+  cs: { stepsTitle: 'Jak probíhá oprava', steps: [['Ozvete se', 'Zavolejte, napište na WhatsApp nebo vyplňte formulář. Návštěvu si domluvte předem.'], ['Diagnostika', 'Zjistíme, v čem je chyba.'], ['Cena předem', 'Přesnou cenu řekneme po diagnostice, vždy před opravou.'], ['Oprava', 'Pokud cenu odsouhlasíte, pustíme se do opravy.']] },
+  en: { stepsTitle: 'How a repair goes', steps: [['Get in touch', 'Call, message us on WhatsApp or use the form. Please arrange a visit in advance.'], ['Diagnosis', 'We find out what is wrong.'], ['Price first', 'You get the exact price after diagnosis, always before the repair.'], ['Repair', 'Once you approve the price, we get to work.']] },
+};
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
   cs: { title: 'Kde působíme', lead: 'Máme zázemí u Sence a v Praze. Pracujeme po celém Slovensku a Česku, podle potřeby i v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky se stálou otevírací dobou. Návštěvu si předem domluvte telefonicky nebo e-mailem.' },
@@ -74,6 +80,7 @@ export function applyOverlay(content, icons) {
     Object.assign(c.home, HOME[lang]);
     c.ui.area = AREA[lang]; c.ui.footer.visits = AREA[lang].visits;
     Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list }, NET_STEPS[lang]);
+    Object.assign(S.repair, REPAIR_STEPS[lang]);
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
