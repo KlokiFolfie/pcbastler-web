@@ -738,7 +738,7 @@ body { background: var(--color-paper-2); }
 .mk-word { display: flex; align-items: center; min-height: 64px; font: var(--display-weight) var(--text-3xl) var(--font-display); letter-spacing: var(--tracking-display); }
 .mk-item--mikrotik .mk-word, .mk-item--teltonika .mk-word { min-height: 32px; font-size: var(--text-xl); }
 /* the bubble hangs under its row; motion.js centres it under the logo and keeps it on screen */
-.bubble { display: none; position: absolute; z-index: 5; left: 50%; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; max-width: min(18rem, 100%); margin-top: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-graphite); color: var(--color-graphite-ink); font-size: var(--text-sm); line-height: 1.5; text-align: left; box-shadow: var(--shadow-card); }
+.bubble { display: none; position: absolute; z-index: 5; left: 50%; translate: calc(-50% + var(--dx, 0px)) 0; width: max-content; max-width: min(18rem, 100%); margin-top: var(--space-2xs); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-graphite); color: var(--color-graphite-ink); font-size: var(--text-sm); line-height: 1.5; text-align: left; border: var(--rule-hair) solid var(--color-graphite-glyph-2); box-shadow: var(--shadow-card); }
 .bubble::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--space-xs); }
 .bubble strong { display: block; }
 .mk-item.is-open .bubble, html:not(.js) .mk-item:is(:hover, :focus-within) .bubble { display: block; }
