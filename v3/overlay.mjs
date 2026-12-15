@@ -65,6 +65,12 @@ const IT_STEPS = {
   sk: { stepsTitle: 'Ako to prebieha', steps: [['Porada', 'Poviete nám, čo potrebujete, a poradíme vám.'], ['Technika', 'Čo treba, dodáme, nastavíme a odovzdáme hotové.'], ['Zálohy', 'Nastavíme zálohovanie, lokálne aj do cloudu.'], ['Správa', 'Potom sa staráme o údržbu a pomôžeme, keď sa niečo pokazí.']] },
   cs: { stepsTitle: 'Jak to probíhá', steps: [['Porada', 'Řeknete nám, co potřebujete, a poradíme vám.'], ['Technika', 'Co je potřeba, dodáme, nastavíme a předáme hotové.'], ['Zálohy', 'Nastavíme zálohování, lokálně i do cloudu.'], ['Správa', 'Potom se staráme o údržbu a pomůžeme, když se něco pokazí.']] },
   en: { stepsTitle: 'How it goes', steps: [['Advice', 'You tell us what you need and we advise you.'], ['Hardware', 'We supply what is needed, set it up and hand it over ready.'], ['Backups', 'We set up backups, both local and to the cloud.'], ['Care', 'After that we handle maintenance and help when something breaks.']] },
+  };
+// Smart home only: restates the page lead, features and hero line (no new promises)
+const SMART_STEPS = {
+  sk: { stepsTitle: 'Ako to prebieha', steps: [['Plán', 'Naplánujeme, čo má dom riadiť: kúrenie, svetlá či záhradu.'], ['Prepojenie', 'Zariadenia prepojíme. V hotovom bývaní aj bezdrôtovo, bez sekania do stien.'], ['Automatizácia', 'Nastavíme, aby sa veci diali samy, napríklad kúrenie alebo zavlažovanie.'], ['Prehľad', 'Spotrebu a teploty potom sledujete v mobile.']] },
+  cs: { stepsTitle: 'Jak to probíhá', steps: [['Plán', 'Naplánujeme, co má dům řídit: topení, světla či zahradu.'], ['Propojení', 'Zařízení propojíme. V hotovém bydlení i bezdrátově, bez sekání do zdí.'], ['Automatizace', 'Nastavíme, aby se věci děly samy, například topení nebo zavlažování.'], ['Přehled', 'Spotřebu a teploty potom sledujete v mobilu.']] },
+  en: { stepsTitle: 'How it goes', steps: [['Plan', 'We plan what your home should control: heating, lights or garden.'], ['Connect', 'We connect the devices. In finished homes this can be wireless, with no wall chasing.'], ['Automate', 'We set things up to run by themselves, such as heating or watering.'], ['Overview', 'You can then follow energy use and temperatures on your phone.']] },
 };
 const AREA = {
   sk: { title: 'Kde pôsobíme', lead: 'Máme zázemie pri Senci a v Prahe. Pracujeme po celom Slovensku a Česku, podľa potreby aj v zahraničí.', places: ['Bratislava, Senec', 'Praha'], visits: 'Nejde o pobočky so stálou otváracou dobou. Návštevu si vopred dohodnite telefonicky alebo e-mailom.' },
@@ -87,6 +93,7 @@ export function applyOverlay(content, icons) {
     c.ui.area = AREA[lang]; c.ui.footer.visits = AREA[lang].visits;
     Object.assign(S.net, { short: NET[lang].short, lead: NET[lang].lead, list: NET[lang].list }, NET_STEPS[lang]);
     Object.assign(S.repair, REPAIR_STEPS[lang]);
+    Object.assign(S.smart, SMART_STEPS[lang]);
     const pk = PERK[lang]; S.pc.perk = pk[0]; S.net.perk = pk[1]; S.smart.perk = pk[3]; S.print.perk = pk[4];
     S.net.rot = o.net[0]; S.smart.rot = o.smart[0]; S.print.rot = o.print[0];
     const [iname, ishort, ilead, icta, irot, ifeat] = o.it;
