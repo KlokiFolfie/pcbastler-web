@@ -25,7 +25,7 @@ The build lists missing data (TODO) at the end. Open any `index.html` in a brows
 | Icons | `v3/lucide.mjs`, `v3/brands.mjs` |
 | Fonts (Inter, JetBrains Mono, OFL licences alongside) | `v3/public/fonts/` |
 | 3D wireframe heroes | `v3/public/scene.js` |
-| Scroll reveal + Servis estimator | `v3/public/motion.js` |
+| Scroll reveal, bubbles, counters, tiles | `v3/public/motion.js` |
 
 ## Deploy (suggestion)
 
@@ -38,9 +38,34 @@ and the Ponytail audit (`/ponytail:ponytail-audit`). The first lines of `v3/publ
 
 ## TODO
 
-- [ ] Final logo (concept B placeholder in `logo()` in build.mjs + `v3/public/favicon.svg`)
-- [ ] Confirm pcbastler.cz domain and e-mail addresses
-- [ ] CZ: OSVČ name, IČO, address, prices in Kč · SK: IČO / DIČ / IČ DPH
-- [ ] Contact form: register at web3forms.com with info@pcbastler.sk and put the key into `formKey` in `src/config.mjs` for any site still without one; until then that form falls back to mailto
-- [ ] Refresh `ratings` in `src/config.mjs` by hand from the Facebook and Google profiles
-- [ ] Confirm the 12-month retention in `v3/privacy.mjs`
+Stav po 15. 12. 2026.
+
+### Stránky, po poradí
+- [x] PC na mieru a servis
+- [x] Siete a Wi-Fi
+- [ ] IT služby (doplniť vlastný cloud na NAS, servery, IT techniku)
+- [ ] Chytrá domácnosť
+- [ ] 3D tlač
+- [ ] Domov
+- [ ] Kontakt
+
+### Rozhodnúť
+- [ ] Obrázok alebo video na pozadí na začiatku webu (vlastné fotky / videobanka)
+- [ ] PC, krok „Nastavenie“: je systém naozaj „v cene“, alebo len jeho inštalácia?
+- [ ] Diagnostika: uvádzať 20 € bez DPH, alebo cenu s DPH?
+- [ ] Stránka „Reklamácie a riešenie sporov“ (áno / nie)
+
+### Doplniť údaje
+- [ ] CZ: meno OSVČ, IČO, adresa, ceny v Kč
+- [ ] Potvrdiť doménu pcbastler.cz a e-maily
+- [ ] Web3Forms kľúč pre info@pcbastler.cz (`formKey` v `src/config.mjs`)
+- [ ] Finálne logo (teraz koncept B v `logo()` v build.mjs + `v3/public/favicon.svg`)
+
+### Nasadenie
+- [ ] Nahrať nový build na lokálny server (priečinok `test`, najprv záloha)
+- [ ] Po nasadení otestovať formulár s hCaptcha na doméne
+- [ ] Search Console, Bing, Google Business Profile
+- [ ] Ručne obnovovať hodnotenia (`ratings` v `src/config.mjs`)
+
+### Až keď bude web hotový
+- [ ] Ochrana údajov a cookies (12 mesiacov uchovávania, kontrola právnikom)
