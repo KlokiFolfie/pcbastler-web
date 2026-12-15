@@ -249,6 +249,7 @@ html:not(.js) .calc { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .draw svg *,   .js .rings path, .js .marker { animation: none; opacity: 1; }
+  .js [data-reveal] .draw svg *, .js [data-reveal].is-in .draw svg * { animation: none; stroke-dashoffset: 0; }
   .cursor { animation: none; }
   .btn, .chip span { transition: none; }
 }

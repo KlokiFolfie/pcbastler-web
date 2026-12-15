@@ -81,7 +81,7 @@ export default {
       lead: 'Rychlá a stabilní Wi-Fi v celém domě, kanceláři i na terase. Navrhneme, zapojíme a nastavíme.',
       cta: 'Připojíme vás',
       features: [
-        ['Vše v jednom', 'Wi-Fi, přístupové systémy i digitální panely v jednom systému.'],
+        ['Vše v jednom', 'Wi-Fi i digitální panely v jednom systému.'],
         ['Výkon', 'Rychlá Wi-Fi podle aktuálních standardů.'],
         ['Roste s vámi', 'Síť jde kdykoli rozšířit.'],
         ['Správa na dálku', 'Přehled a ovládání odkudkoli, i z mobilu.'],

@@ -82,7 +82,7 @@ export default {
       lead: 'Fast, stable Wi-Fi across the whole house, office and terrace. Designed, installed and configured.',
       cta: 'Get connected',
       features: [
-        ['All in one', 'Wi-Fi, access control and digital signage in one system.'],
+        ['All in one', 'Wi-Fi and digital signage in one system.'],
         ['Performance', 'Fast Wi-Fi on current standards.'],
         ['Grows with you', 'Extend the network whenever you need.'],
         ['Remote management', 'Overview and control from anywhere, including your phone.'],
