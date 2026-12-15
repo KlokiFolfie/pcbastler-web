@@ -356,12 +356,6 @@ function contactBlock(site, lang, siteKey, { details = true, dark = false, here 
 </section>`;
 }
 
-// What we do, as an index of rows (no icon tiles)
-function serviceIndex(lang, here, exclude) {
-  const t = content[lang];
-  return `<ul class="index">${SERVICES.filter((s) => s !== exclude).map((s, i) => `<li data-reveal style="--i:${i}"><a href="${rel(here, pathOf(lang, s))}"><span class="index-icon draw" aria-hidden="true">${icons[s]}</span><span class="index-name">${esc(t.services[s].name)}</span><span class="index-text">${esc(t.services[s].short)}</span></a></li>`).join('')}</ul>`;
-}
-
 
 const motionToggle = (t) => `<button class="motion-toggle" type="button" aria-pressed="false" aria-label="${esc(t.ui.motion[0])}" data-labels="${esc(t.ui.motion.join('|'))}"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`;
 
@@ -532,13 +526,7 @@ function servicePage(site, lang, siteKey, id) {
 </section>
 ${steps}
 ${servis}
-${contactBlock(site, lang, siteKey, { dark: true, here })}
-<section class="section" aria-labelledby="h-more">
-  <div class="container">
-    <h2 id="h-more">${esc(t.home.servicesTitle)}</h2>
-    ${serviceIndex(lang, here, id)}
-  </div>
-</section>`,
+${contactBlock(site, lang, siteKey, { dark: true, here })}`,
   };
 }
 
