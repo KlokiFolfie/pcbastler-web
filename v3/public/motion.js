@@ -188,3 +188,9 @@ document.querySelectorAll('form.form').forEach((f) => {
 
 // Anonymous click counts: sends a named event to Plausible if the owner adds its script; does nothing otherwise
 document.addEventListener('click', (e) => { const n = e.target.closest?.('[data-evt]')?.dataset.evt; if (n && typeof window.plausible === 'function') window.plausible(n); });
+
+// Escape closes the delid bubble; leaving the word arms it again
+document.querySelectorAll('.tip').forEach((tip) => {
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.add('is-closed'); });
+  ['pointerenter', 'focusin'].forEach((n) => tip.addEventListener(n, () => tip.classList.remove('is-closed')));
+});

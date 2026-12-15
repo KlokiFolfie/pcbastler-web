@@ -464,9 +464,9 @@ function calcBlock(t, p, lang) {
   </div>`;
 }
 
-function sheetsOf(s, extra = '') {
+function sheetsOf(s) {
   const list = s.list ? `<div class="sheet"><h2>${esc(s.listTitle)}</h2><ul class="rows">${s.list.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>${s.note ? `<p class="muted">${esc(s.note)}</p>` : ''}</div>` : '';
-  return list || extra ? `<div class="sheets">${list}${extra}</div>` : '';
+  return list ? `<div class="sheets">${list}</div>` : '';
 }
 const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
@@ -480,6 +480,8 @@ function servicePage(site, lang, siteKey, id) {
 </section>` : '';
   // one sentence of the story gets the yellow marker
   const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`);
+  // a sentence opening with a word that explains itself on hover, focus or tap
+  const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with prices and the estimator
   let servis = '';
   if (id === 'pc') {
@@ -493,10 +495,14 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-servis">${esc(r.name)}</h2>
     <p class="lead">${esc(r.lead)}</p>
+    <h3 class="repair-how">${esc(r.listTitle)}</h3>
+    <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <p>${esc(r.more)}</p>
+    <p class="muted">${esc(r.note)}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
     ${stepsList(r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
-    ${sheetsOf(r, prices)}
+    <div class="sheets">${prices}</div>
   </div>
 </section>`;
   }
@@ -520,10 +526,10 @@ function servicePage(site, lang, siteKey, id) {
 <section class="section story">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
-    <div class="story-body">${s.story.slice(1).map((x) => `<p>${mark(x)}</p>`).join('')}</div>
+    <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>${s.delid && i === 1 ? tipLine(s.delid) : ''}`).join('')}</div>
   </div>
 </section>
-<section class="section${id === 'net' || id === 'smart' ? ' net-features' : id === 'pc' ? ' pc-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' || id === 'smart' ? ' net-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s)}
