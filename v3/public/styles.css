@@ -789,7 +789,7 @@ main > .story + .section::before { content: none; }
 .burger { display: none; }
 @media (max-width: 64rem) {
   .float { grid-template-columns: 1fr auto auto; padding-inline: var(--space-md); }
-  .burger { display: grid; place-content: center; gap: 4px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .burger { display: grid; place-content: center; gap: var(--space-2xs); width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
   .burger:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
   .burger span { display: block; width: 22px; height: 2px; background: var(--color-ink); transition: transform 300ms var(--ease-out), opacity 160ms var(--ease-out); }
   .is-menu .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
@@ -809,7 +809,7 @@ main > .story + .section::before { content: none; }
 /* odometer: each digit is a column that slides; the final markup is the plain number */
 .stat-num { position: relative; display: inline-flex; align-items: center; transform-origin: 50% 50%; }
 .stat { user-select: none; }
-.od { display: inline-block; width: 1ch; height: 2em; margin-block: -0.5em; overflow: hidden; mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent); } /* each digit has a cell twice its height and the window fades at top and bottom, so a rolling digit melts away instead of being cut; at rest no neighbour reaches into view */
+.od { display: inline-block; width: 1ch; height: 2em; margin-block: -0.5em; overflow: hidden; mask-image: linear-gradient(transparent, var(--color-ink) 32%, var(--color-ink) 68%, transparent); } /* each digit has a cell twice its height and the window fades at top and bottom, so a rolling digit melts away instead of being cut; at rest no neighbour reaches into view */
 .od-strip { display: block; will-change: transform; }
 .od-strike { position: absolute; inset: -0.02em -0.14em 0.02em; width: auto; height: auto; overflow: visible; pointer-events: none; }
 .od-strike path { fill: none; stroke: var(--color-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-dasharray: 0 1; }
@@ -836,3 +836,13 @@ main > .story + .section::before { content: none; }
   .is-arriving main > *, .is-arriving .foot { animation: page-in 400ms var(--ease-out) calc(var(--k) * 50ms) backwards; }
   @keyframes page-in { from { translate: calc(var(--side) * var(--shift)) 0; opacity: 0; } }
 }
+
+/* Mobile call bar: slides up after the hero, steps aside at the contact form and the footer */
+.callbar { display: none; }
+@media (max-width: 40rem) {
+  .js .callbar { position: fixed; inset: auto var(--space-sm) var(--space-sm); z-index: var(--z-sticky); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); padding: var(--space-xs); background: var(--color-paper); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); translate: 0 calc(100% + var(--space-lg)); transition: translate var(--dur-short) var(--ease-in); }
+  .callbar.is-shown { translate: 0 0; transition-timing-function: var(--ease-out); }
+  .callbar .btn { min-height: 48px; padding-inline: var(--space-sm); gap: var(--space-xs); }
+  .callbar .ic { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }

@@ -313,3 +313,14 @@ document.querySelectorAll('.tip').forEach((tip) => {
   });
   addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
 })();
+
+// Mobile call bar (CSS shows it only on small screens): out of the way over the hero, the contact form and the footer
+(() => {
+  const bar = document.querySelector('[data-callbar]'); if (!bar || !('IntersectionObserver' in window)) return;
+  const hero = document.querySelector('.hero'), near = new Set();
+  let past = !hero;
+  const set = () => { const on = past && !near.size; bar.classList.toggle('is-shown', on); bar.inert = !on; };
+  if (hero) new IntersectionObserver(([e]) => { past = !e.isIntersecting && e.boundingClientRect.top < 0; set(); }).observe(hero);
+  const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); set(); });
+  document.querySelectorAll('#kontakt, .foot').forEach((el) => io.observe(el));
+})();

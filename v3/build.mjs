@@ -132,6 +132,18 @@ function structuredData(site, siteKey, lang, url) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
+// Service + breadcrumb data for one service page (only what is already on the page)
+function serviceData(site, lang, id, name, description) {
+  const home = `https://${site.domain}${pathOf(lang, 'home')}`, url = `https://${site.domain}${pathOf(lang, id)}`;
+  const data = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Service', '@id': `${url}#service`, name, description, url, inLanguage: content[lang].htmlLang,
+      provider: { '@id': `${home}#business` }, areaServed: [{ '@type': 'Country', name: 'Slovakia' }, { '@type': 'Country', name: 'Czechia' }] },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'PC Bastler', item: home },
+      { '@type': 'ListItem', position: 2, name, item: url } ] },
+  ] };
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
 
 // Operator details in the footer as a small table of labelled values (the register line sits below it)
 const SEAT = { sk: 'Sídlo', cs: 'Sídlo', en: 'Registered office' };
@@ -247,6 +259,7 @@ ${body}
 </footer>
 ${body.includes('class="scene"') ? sceneScript(here) : ''}
 ${body.includes('class="h-captcha"') ? '<script src="https://web3forms.com/client/script.js" async defer></script>' : ''}
+${page === 'contact' ? '' : `<div class="callbar on-dark" data-callbar inert><a class="btn btn--primary" href="${tel(site.phones[0])}" data-evt="bar-call">${ico('phone')}${esc(t.ui.call)}</a><a class="btn btn--secondary" href="https://wa.me/${social.whatsapp}" data-evt="bar-whatsapp">${brand('whatsapp')}WhatsApp</a></div>`}
 ${body.includes('class="field"') ? `<script src="${rel(here, '/')}${v('field.js')}" defer></script>` : ''}
 </body>
 </html>`;
@@ -378,8 +391,8 @@ const ratingLine = (lang) => {
       ${card('Google', brand('google'), R.g, ratings.google.url, `<span class="stars">${star.repeat(5)}</span>`)}
     </ul>`;
 };
-const reviewsSection = (t, lang, showEn) => `
-<section class="section reviews on-dark" aria-labelledby="h-reviews">
+const reviewsSection = (t, lang, showEn, dark = true) => `
+<section class="section reviews${dark ? ' on-dark' : ''}" aria-labelledby="h-reviews">
   <div class="container voices" data-rv>
     <h2 id="h-reviews">${esc(t.ui.reviews)}</h2>
     ${ratingLine(lang)}
@@ -499,8 +512,8 @@ function servicePage(site, lang, siteKey, id) {
         <p class="stat" aria-hidden="true">${esc(st.warranty)} <span class="stat-num" data-odo="3" data-from="2">3</span> ${esc(st.years)}</p>
       </div>` : '';
   return {
-    title: `${s.name}: PC Bastler`,
-    description: `${s.lead} ${s.short}`,
+    title: s.title || `${s.name}: PC Bastler`,
+    description: s.meta || `${s.lead} ${s.short}`,
     body: `<section class="hero hero--stage on-dark" aria-labelledby="h-hero">
   ${scene(id)}
   <div class="container stage">
@@ -531,7 +544,9 @@ function servicePage(site, lang, siteKey, id) {
 </section>
 ${steps}
 ${servis}
-${contactBlock(site, lang, siteKey, { dark: true, here })}`,
+${reviewsSection(t, lang, lang === 'en', false)}
+${contactBlock(site, lang, siteKey, { dark: true, here })}
+${serviceData(site, lang, id, s.name, s.meta || `${s.lead} ${s.short}`)}`,
   };
 }
 
