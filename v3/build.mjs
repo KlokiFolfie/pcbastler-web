@@ -342,7 +342,7 @@ function contactBlock(site, lang, siteKey, { details = true, dark = false, here 
       </div>
       <label>${esc(f.message)}<textarea name="message" rows="3" required></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      ${api ? `<div class="h-captcha" data-captcha="true" data-lang="${lang}"></div>` : ''}
+      ${api ? `<div class="h-captcha" data-captcha="true" data-lang="${lang}" data-theme="${dark ? 'dark' : 'light'}"></div>` : ''}
       <div class="form-end">
         <fieldset><legend>${esc(f.prefer)}</legend>
           <label class="choice"><input type="radio" name="prefer" value="call" checked> ${esc(f.callMe)}</label>
