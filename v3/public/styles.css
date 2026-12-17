@@ -807,11 +807,13 @@ main > .story + .section::before { content: none; }
 @media (prefers-reduced-motion: reduce) { .tiles, .tiles li, .burger span { transition: none; } }
 
 /* odometer: each digit is a column that slides; the final markup is the plain number */
-.stat-num { display: inline-flex; align-items: flex-end; vertical-align: middle; translate: 0 -0.27em; transform-origin: 50% 85%; } /* middle ignores the clipped wheel's odd baseline; the lift puts the digits on the label's baseline */
+.stat-num { position: relative; display: inline-flex; align-items: flex-end; vertical-align: middle; translate: 0 -0.27em; transform-origin: 50% 85%; } /* middle ignores the clipped wheel's odd baseline; the lift puts the digits on the label's baseline */
 .stat { user-select: none; }
-.od { display: inline-block; width: 1ch; height: 1em; overflow: hidden; }
+.od { display: inline-block; width: 1ch; height: 1.5em; margin-block: -0.25em; overflow: hidden; mask-image: linear-gradient(transparent, #000 20%, #000 80%, transparent); } /* each digit has a cell taller than itself and the window fades at top and bottom, so a rolling digit melts away instead of being cut; at rest no neighbour reaches into view */
 .od-strip { display: block; will-change: transform; }
-.od-strip > span { display: block; height: 1em; line-height: 1; text-align: center; }
+.od-strike { position: absolute; inset: -0.02em -0.14em 0.02em; width: auto; height: auto; overflow: visible; pointer-events: none; }
+.od-strike path { fill: none; stroke: var(--color-ink); stroke-width: 4; vector-effect: non-scaling-stroke; stroke-dasharray: 0 1; }
+.od-strip > span { display: block; height: 1.5em; line-height: 1.5em; text-align: center; }
 .od-plus { opacity: 0; scale: 0.4; transition: opacity 240ms var(--ease-out), scale 420ms var(--ease-spring, var(--ease-out)); }
 .od-plus.is-on { opacity: 1; scale: 1; }
 

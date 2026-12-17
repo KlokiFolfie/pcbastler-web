@@ -64,15 +64,19 @@
     return { col, n, at: (d) => d + !!blank, strip };
   };
   const roll = (w, from, to, keys, duration, delay = 0) => w.strip.animate(keys(w.at(from), w.at(to)), { duration, delay, fill: 'both' }).finished;
-  const y = (d) => `translateY(${-d}em)`;
+  const y = (d) => `translateY(${-d * 1.5}em)`; // each digit sits in a cell 1.5em tall (see .od in styles.css)
   const smooth = (a, b) => [{ transform: y(a), easing: 'cubic-bezier(0.7, 0, 0.25, 1)' }, { transform: y(b) }];
   const [count, warranty] = nums;
   // 100 = three wheels with different laps; the hundreds start late, like a real counter
   const wheels = [...String(count.dataset.odo)].map((d, i, all) => wheel(Number(d), [0, 2, 5][i + 3 - all.length], i < all.length - 1));
   const plus = Object.assign(document.createElement('span'), { className: 'od-plus', textContent: '+' });
   count.replaceChildren(...wheels.map((w) => w.col), plus);
-  const w3 = wheel(Number(warranty.dataset.odo), 1, false);
-  warranty.replaceChildren(w3.col);
+  const w3 = wheel(Number(warranty.dataset.odo), 0, false);
+  const NS = 'http://www.w3.org/2000/svg', strike = document.createElementNS(NS, 'svg'), line = document.createElementNS(NS, 'path');
+  strike.setAttribute('class', 'od-strike'); strike.setAttribute('viewBox', '0 0 100 100'); strike.setAttribute('preserveAspectRatio', 'none'); strike.setAttribute('aria-hidden', 'true');
+  line.setAttribute('d', 'M0 100 L100 0'); line.setAttribute('pathLength', '1'); // starts bottom left; the dash grows and shrinks from that end
+  strike.append(line);
+  warranty.replaceChildren(w3.col, strike);
   roll(w3, Number(warranty.dataset.from), Number(warranty.dataset.from), (a) => [{ transform: y(a) }, { transform: y(a) }], 1);
   wheels.forEach((w) => roll(w, 0, 0, (a) => [{ transform: y(a) }, { transform: y(a) }], 1));
   const plain = () => { count.textContent = `${count.dataset.odo}+`; warranty.textContent = warranty.dataset.odo; }; // a failed animation must never leave 0 or 2 on the page
@@ -85,13 +89,12 @@
     }));
     plus.classList.add('is-on');
     await wait(900);
-    // the warranty wheel leans back first, then turns once round and settles on 3
-    const from = Number(warranty.dataset.from);
-    await roll(w3, from, w3.n, (a, b) => [
-      { transform: y(a), easing: 'ease-out' },
-      { transform: y(a - 0.4), offset: 0.12, easing: 'cubic-bezier(0.55, 0, 0.2, 1)' },
-      { transform: y(b) },
-    ], 1300);
+    // strike the 2 out (bottom left to top right), draw the stroke back to where it started, then the wheel steps up one
+    const dash = (from, to, duration) => line.animate([{ strokeDasharray: `${from} 1` }, { strokeDasharray: `${to} 1` }], { duration, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' }).finished;
+    await dash(0, 1, 320);
+    await wait(120);
+    await dash(1, 0, 260);
+    await roll(w3, Number(warranty.dataset.from), w3.n, smooth, 520);
     warranty.animate([{ scale: 1 }, { scale: 1.45, offset: 0.4 }, { scale: 1 }], { duration: 620, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
   })().catch(plain);
 })();
