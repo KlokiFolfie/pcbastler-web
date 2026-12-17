@@ -64,7 +64,7 @@
     return { col, n, at: (d) => d + !!blank, strip };
   };
   const roll = (w, from, to, keys, duration, delay = 0) => w.strip.animate(keys(w.at(from), w.at(to)), { duration, delay, fill: 'both' }).finished;
-  const y = (d) => `translateY(${-d * 1.5}em)`; // each digit sits in a cell 1.5em tall (see .od in styles.css)
+  const y = (d) => `translateY(${-d * 2}em)`; // each digit sits in a cell 2em tall (see .od in styles.css)
   const smooth = (a, b) => [{ transform: y(a), easing: 'cubic-bezier(0.7, 0, 0.25, 1)' }, { transform: y(b) }];
   const [count, warranty] = nums;
   // 100 = three wheels with different laps; the hundreds start late, like a real counter
