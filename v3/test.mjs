@@ -14,6 +14,8 @@ for (const domain of ['pcbastler.sk', 'pcbastler.cz']) {
     const file = join(root, page), html = readFileSync(file, 'utf8');
     if (/undefined|\[object Object\]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) bad.push(`${file}: "undefined" in the page`);
     if (html.includes('<mark>')) marked++;
+    // the SK form must post to Web3Forms; without the key it silently falls back to mailto:
+    if (domain === 'pcbastler.sk' && html.includes('<form class="form"') && !html.includes('action="https://api.web3forms.com/submit"')) bad.push(`${file}: form does not post to Web3Forms`);
     const links = [...html.matchAll(/(?:href|src)="([^"#?]+)/g)].map((m) => m[1]).filter((u) => !/^[a-z]+:/.test(u));
     for (const url of links) {
       let to = join(url.startsWith('/') ? root : dirname(file), url);

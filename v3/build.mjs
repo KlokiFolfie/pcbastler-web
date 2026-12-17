@@ -1,6 +1,5 @@
 // PC Bastler v3 (Hallmark redesign, Cobalt): `node v3/build.mjs` from the project root.
-// shortcut: copies the v1 build's helpers; delete whichever version you don't keep
-// Output: dist/pcbastler.sk, dist/pcbastler.cz (each with /en/)
+// Output: dist-v3/pcbastler.sk, dist-v3/pcbastler.cz (each with /en/)
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative, posix } from 'node:path';
@@ -42,7 +41,7 @@ const SCENES = {
   print: 'printer|cube,gear,cube,gear',
   contact: 'phone,wifi,router,pc',
 };
-const scene = (page, here) => `<canvas class="scene" data-models="${SCENES[page]}" aria-hidden="true"></canvas>`;
+const scene = (page) => `<canvas class="scene" data-models="${SCENES[page]}" aria-hidden="true"></canvas>`;
 const sceneScript = (here) => `<script src="${rel(here, '/')}${v('scene.js')}" defer></script>`;
 // ?v=<hash> on every script and stylesheet: Cloudflare and browsers cache them, so a new page must never meet an old file
 const hash = (...fs) => createHash('sha1').update(Buffer.concat(fs.map((f) => readFileSync(`v3/public/${f}`)))).digest('hex').slice(0, 8);
@@ -82,18 +81,6 @@ const rel = (from, to) => {
   return (r.endsWith('/') ? r : r + '/').replace(/^\.\/$/, './');
 };
 
-function reviewsBlock(lang) {
-  const t = content[lang].ui, en = lang === 'en';
-  const item = (r, i) => `<figure class="quote${i ? '' : ' quote--lead'}" data-reveal style="--i:${i}"><blockquote lang="${en ? 'en' : r.lang}"><p>${esc(en ? r.en : r.text)}</p></blockquote><figcaption>${esc(r.author)}${en ? ` <span class="muted">(${esc(t.translated[r.lang])})</span>` : ''}</figcaption></figure>`;
-  return `<section class="section" aria-labelledby="h-reviews">
-  <div class="container">
-    <h2 id="h-reviews">${esc(t.reviews)}</h2>
-    <div class="quotes">${reviews.map(item).join('')}</div>
-  </div>
-</section>`;
-}
-
-// Podaj notebook ďalej: a laptop that gets fixed and handed on (draws once when the band scrolls in)
 
 
 function logo() {
@@ -375,10 +362,11 @@ const motionToggle = (t) => `<button class="motion-toggle" type="button" aria-pr
 
 
 // Facebook and Google summary above the reviews: two link cards (numbers live in src/config.mjs)
+const { facebook: FB, google: GG } = ratings;
 const RATE = {
-  sk: { fb: ['100 %', 'odporúča, 40 recenzií'], g: ['5,0', 'z 5, 13 recenzií'], go: (n) => `Prečítať recenzie na ${n} (otvorí sa v novej karte)` },
-  cs: { fb: ['100 %', 'doporučuje, 40 recenzí'], g: ['5,0', 'z 5, 13 recenzí'], go: (n) => `Přečíst recenze na ${n} (otevře se v nové záložce)` },
-  en: { fb: ['100%', 'recommend, 40 reviews'], g: ['5.0', 'out of 5, 13 reviews'], go: (n) => `Read reviews on ${n} (opens in a new tab)` },
+  sk: { fb: [`${FB.pct} %`, `odporúča, ${FB.count} recenzií`], g: [GG.score, `z 5, ${GG.count} recenzií`], go: (n) => `Prečítať recenzie na ${n} (otvorí sa v novej karte)` },
+  cs: { fb: [`${FB.pct} %`, `doporučuje, ${FB.count} recenzí`], g: [GG.score, `z 5, ${GG.count} recenzí`], go: (n) => `Přečíst recenze na ${n} (otevře se v nové záložce)` },
+  en: { fb: [`${FB.pct}%`, `recommend, ${FB.count} reviews`], g: [GG.score.replace(',', '.'), `out of 5, ${GG.count} reviews`], go: (n) => `Read reviews on ${n} (opens in a new tab)` },
 };
 const ratingLine = (lang) => {
   const R = RATE[lang], star = `<svg class="ic ic--star" viewBox="0 0 24 24" aria-hidden="true">${lucide.star}</svg>`;
@@ -560,7 +548,7 @@ function privacyPage(site, lang, siteKey) {
   const html = (x) => esc(x).replace('{dpa}', `<a href="${site.dpa.url}" target="_blank" rel="noopener">${esc(site.dpa.name)}</a>`);
   return {
     title: `${doc.title}: PC Bastler`,
-    description: doc.sections[0][1][0].slice(0, 150),
+    description: doc.sections[0][1][0].length > 155 ? doc.sections[0][1][0].slice(0, doc.sections[0][1][0].lastIndexOf(' ', 150)) + '…' : doc.sections[0][1][0],
     body: `<section class="section prose" aria-labelledby="h-hero"><div class="container">
   <h1 id="h-hero">${esc(doc.title)}</h1>
   ${doc.sections.map(([h, ps]) => `<h2>${esc(h)}</h2>${ps.map((x) => `<p>${html(x)}</p>`).join('')}`).join('\n  ')}
@@ -621,7 +609,7 @@ for (const [siteKey, site] of Object.entries(sites)) {
   const nf = content[site.lang].ui.notFound;
   writeFileSync(join(DIST, site.domain, '404.html'), layout({ site, siteKey, lang: site.lang, page: 'home', title: `404: PC Bastler`, description: nf[1],
     body: `<section class="hero hero--stage on-dark" aria-labelledby="h-hero"><div class="container stage"><div class="stage-text"><h1 id="h-hero">${esc(nf[0])}</h1><p class="lead">${esc(nf[1])}</p><p class="actions"><a class="btn btn--primary" href="/">${esc(nf[2])}</a></p></div><img class="nf-img" src="/img/crapintosh-404.gif" width="1080" height="1080" alt="Crapintosh: Error 404"></div></section>` })
-    .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n  <link rel="canonical"'));
+    .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'));
   ABS = false;
   cpSync('v3/public', join(DIST, site.domain), { recursive: true });
   // styles.css @imports tokens.css and base.css: stamp those too, or they stay cached
@@ -643,7 +631,7 @@ for (const [siteKey, site] of Object.entries(sites)) {
     `- ${site.email}`, ...site.phones.map((ph) => `- ${ph}`), site.address && `- ${site.address}`,
     `- [${st.contact.title}](${base}${pathOf(site.lang, 'contact')})`,
     `- [English](${base}${pathOf('en', 'home')})`, '',
-  ].filter((x) => x !== undefined && x !== false && x !== '' || x === '').join('\n'));
+  ].filter((x) => x !== undefined && x !== false).join('\n'));
 }
 
 console.log(`Built ${count} pages -> ${DIST}/`);

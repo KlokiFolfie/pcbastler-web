@@ -45,7 +45,6 @@ export default {
     contact: 'Contact',
     write: 'Get in touch',
     whatsapp: 'WhatsApp',
-    more: 'More',
     country: { sk: 'Slovakia', cz: 'Czechia' },
     langName: 'English',
     form: {
@@ -92,7 +91,6 @@ export default {
       'A time that suits you',
       'We agree together when we come over or when you collect your PC, and we try not to keep you waiting longer than needed.',
     ],
-    whyTitle: 'Why choose us',
     why: [
       [
         'No surprises on price',

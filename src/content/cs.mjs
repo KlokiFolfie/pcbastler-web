@@ -40,7 +40,6 @@ export default {
     contact: 'Kontakt',
     write: 'Napište nám',
     whatsapp: 'WhatsApp',
-    more: 'Více',
     country: { sk: 'Slovensko', cz: 'Česko' },
     langName: 'Čeština',
     form: {
@@ -84,7 +83,6 @@ export default {
     lead: 'Počítače, Wi-Fi, firemní IT a chytrá domácnost pro domácnosti i malé firmy v Česku a na Slovensku. Techniku dodáme, nastavíme a staráme se o ni i potom.',
     servicesTitle: 'Co děláme',
     time: ['Termín podle vás', 'Kdy přijedeme nebo kdy si počítač převezmete, domluvíme spolu. Snažíme se, abyste nečekali zbytečně dlouho.'],
-    whyTitle: 'Proč právě my',
     why: [
       [
         'Bez překvapení v ceně',
