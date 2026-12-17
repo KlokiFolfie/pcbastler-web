@@ -187,7 +187,7 @@ function layout({ site, siteKey, lang, page, title, description, body }) {
   <link rel="icon" href="${rel(here, '/')}favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${rel(here, '/')}styles.css">
   ${page === 'home' ? structuredData(site, siteKey, lang, abs(site, lang)) : ''}
-  <script>document.documentElement.classList.add('js')</script>
+  <script>document.documentElement.classList.add('js');try{if(sessionStorage.pbNav){sessionStorage.removeItem('pbNav');document.documentElement.classList.add('is-arriving')}}catch(e){}</script>
   <script src="${rel(here, '/')}motion.js" defer></script>
 </head>
 <body>
@@ -195,15 +195,12 @@ function layout({ site, siteKey, lang, page, title, description, body }) {
 <header class="top on-dark">
   <nav class="float" aria-label="${esc(t.ui.menu)}">
     <a class="brand" href="${link('home')}">${logo()}</a>
-    <details class="menu">
-      <summary>${esc(t.ui.services)}</summary>
-      <ul>${SERVICES.map((p) => `<li><a href="${link(p)}"${cur(p)}>${esc(t.services[p].name)}</a></li>`).join('')}</ul>
-    </details>
-    <a class="navlink" href="${link('contact')}"${cur('contact')}>${esc(t.ui.contact)}</a>
+    <ul class="tiles" id="tiles">${[...SERVICES, 'contact'].map((p, i) => `<li style="--i:${i}"><a href="${link(p)}"${cur(p)}>${esc(p === 'contact' ? t.ui.contact : t.services[p].name)}</a></li>`).join('')}</ul>
     <span class="switch">
       <a class="flag" href="${abs(other, otherCountryLang)}" hreflang="${site.other === 'cz' ? 'cs' : 'sk'}" lang="${site.other === 'cz' ? 'cs' : 'sk'}" title="${esc(t.ui.country[site.other])}" aria-label="${esc(t.ui.country[site.other])} (${other.domain})">${FLAG[site.other]}</a>
       <a class="flag" href="${rel(here, pathOf(otherLang, page))}" hreflang="${ol.htmlLang}" lang="${ol.htmlLang}" title="${esc(ol.ui.langName)}" aria-label="${esc(ol.ui.langName)}">${FLAG[otherLang === 'en' ? 'en' : siteKey]}</a>
     </span>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="tiles" aria-label="${esc(t.ui.menu)}"><span></span><span></span><span></span></button>
   </nav>
 </header>
 <main id="main">
@@ -466,7 +463,7 @@ function servicePage(site, lang, siteKey, id) {
 </section>` : '';
   // one sentence of the story gets the yellow marker
   // "[text](it)" in a story paragraph links to that page in the same language
-  const mark = (x) => esc(x).replace(esc(s.mark), (m) => `<mark>${m}</mark>`)
+  const mark = (x, m0 = s.mark) => esc(x).replace(esc(m0), (m) => `<mark>${m}</mark>`)
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
@@ -479,12 +476,14 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-servis">${esc(r.name)}</h2>
     <p class="lead">${esc(r.lead)}</p>
+    <div class="servis-story"><p class="story-open">${mark(r.story[0], r.mark)}</p><div class="story-body">${r.story.slice(1).map((x) => `<p>${mark(x, r.mark)}</p>`).join('')}</div></div>
     <h3 class="repair-how">${esc(r.listTitle)}</h3>
     <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
     <p class="muted">${esc(r.note)}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
     ${stepsList(p ? r.steps.map((x, i) => (i === 2 ? [...x, `${pt.diag} ${p.diag} ${VAT[lang]}, ${pt.diagNote}`] : x)) : r.steps, 'h4', ' aria-labelledby="h-repair-how"')}
+    <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(r.cta)}</a></p>
   </div>
 </section>`;
   }
@@ -492,8 +491,8 @@ function servicePage(site, lang, siteKey, id) {
   const st = s.stats;
   const stats = st ? `<div class="stats" data-stats>
         <p class="visually-hidden">${esc(st.sr)}</p>
-        <p class="stat" aria-hidden="true"><span class="stat-num"><span class="stat-ghost">100+</span><span data-count="100">100+</span></span> ${esc(st.built)}</p>
-        <p class="stat" aria-hidden="true">${esc(st.warranty)} <span class="stat-num"><s>2</s><b>3</b></span> ${esc(st.years)}</p>
+        <p class="stat" aria-hidden="true"><span class="stat-num" data-odo="100">100+</span> ${esc(st.built)}</p>
+        <p class="stat" aria-hidden="true">${esc(st.warranty)} <span class="stat-num" data-odo="3" data-from="2">3</span> ${esc(st.years)}</p>
       </div>` : '';
   return {
     title: `${s.name}: PC Bastler`,
@@ -507,7 +506,7 @@ function servicePage(site, lang, siteKey, id) {
       <p class="lead">${esc(s.lead)}</p>
       ${s.stats ? '' : `<p class="perk"><span aria-hidden="true">&gt;</span> ${esc(s.perk)}</p>`}
       ${stats}
-      <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(t.services.repair.name)}</a>` : ''}</p>
+      <p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(s.cta)}</a>${id === 'pc' ? `<a class="textlink" href="#servis">${esc(s.repairLink)}</a>` : ''}</p>
     </div>
     <div class="hero-stage" aria-hidden="true"><div class="hero-icon">${icons[id]}</div></div>
   </div>

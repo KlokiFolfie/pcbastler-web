@@ -1,6 +1,6 @@
 // One reveal (Hallmark patterns): content is visible without script; html.js hides it until it scrolls in.
 (() => {
-  const els = document.querySelectorAll('[data-reveal], .story mark, main > .section + .section, .foot');
+  const els = document.querySelectorAll('[data-reveal], .story mark, .servis-story mark, main > .section + .section, .foot');
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
@@ -48,21 +48,53 @@
   addEventListener('scroll', light, { passive: true }); addEventListener('resize', light); light();
 })();
 
-// PC page hero: count up to 100+, then strike the 2-year warranty and pop the 3. Without this the final state shows.
-document.querySelectorAll('[data-stats]').forEach((s) => {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const n = s.querySelector('[data-count]'), to = Number(n.dataset.count);
-  let t0;
-  const tick = (t) => {
-    const p = Math.min(1, (t - (t0 ??= t)) / 1200);
-    n.textContent = p < 1 ? Math.round(to * (1 - (1 - p) ** 3)) : `${to}+`;
-    if (p < 1) requestAnimationFrame(tick);
+// PC page hero, one thing after the other: the sentence is read first, then the 100+ counter rolls like an odometer
+// (slow, fast, slow, the hundreds tick over last), then the warranty wheel winds from 2 to 3 and pops. Without this the final numbers show.
+(() => {
+  const nums = [...document.querySelectorAll('[data-odo]')];
+  if (!nums.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  // one wheel: the digits 0-9 repeated `laps` times, an optional blank on top so the number grows from nothing
+  const wheel = (digit, laps, blank) => {
+    const col = document.createElement('span'), strip = document.createElement('span');
+    col.className = 'od'; strip.className = 'od-strip';
+    const n = laps * 10 + digit;
+    strip.append(...Array.from({ length: n + 2 + !!blank }, (_, i) => Object.assign(document.createElement('span'), { textContent: blank && !i ? '' : (i - !!blank) % 10 })));
+    col.append(strip);
+    return { col, n, at: (d) => d + !!blank, strip };
   };
-  n.textContent = 0; requestAnimationFrame(tick);
-  s.classList.add('is-old');
-  setTimeout(() => s.classList.add('is-struck'), 900);
-  setTimeout(() => { s.classList.remove('is-old', 'is-struck'); s.classList.add('is-new'); }, 1400);
-});
+  const roll = (w, from, to, keys, duration, delay = 0) => w.strip.animate(keys(w.at(from), w.at(to)), { duration, delay, fill: 'both' }).finished;
+  const y = (d) => `translateY(${-d}em)`;
+  const smooth = (a, b) => [{ transform: y(a), easing: 'cubic-bezier(0.7, 0, 0.25, 1)' }, { transform: y(b) }];
+  const [count, warranty] = nums;
+  // 100 = three wheels with different laps; the hundreds start late, like a real counter
+  const wheels = [...String(count.dataset.odo)].map((d, i, all) => wheel(Number(d), [0, 2, 5][i + 3 - all.length], i < all.length - 1));
+  const plus = Object.assign(document.createElement('span'), { className: 'od-plus', textContent: '+' });
+  count.replaceChildren(...wheels.map((w) => w.col), plus);
+  const w3 = wheel(Number(warranty.dataset.odo), 1, false);
+  warranty.replaceChildren(w3.col);
+  roll(w3, Number(warranty.dataset.from), Number(warranty.dataset.from), (a) => [{ transform: y(a) }, { transform: y(a) }], 1);
+  wheels.forEach((w) => roll(w, 0, 0, (a) => [{ transform: y(a) }, { transform: y(a) }], 1));
+  const plain = () => { count.textContent = `${count.dataset.odo}+`; warranty.textContent = warranty.dataset.odo; }; // a failed animation must never leave 0 or 2 on the page
+  (async () => {
+    await wait(document.documentElement.classList.contains('is-arriving') ? 1900 : 1500);
+    const total = 3200;
+    await Promise.all(wheels.map((w, i) => {
+      const last = i === 0 && wheels.length > 1;
+      return roll(w, 0, w.n, smooth, last ? 1400 : total, last ? total - 1400 : 0);
+    }));
+    plus.classList.add('is-on');
+    await wait(900);
+    // the warranty wheel leans back first, then turns once round and settles on 3
+    const from = Number(warranty.dataset.from);
+    await roll(w3, from, w3.n, (a, b) => [
+      { transform: y(a), easing: 'ease-out' },
+      { transform: y(a - 0.4), offset: 0.12, easing: 'cubic-bezier(0.55, 0, 0.2, 1)' },
+      { transform: y(b) },
+    ], 1300);
+    warranty.animate([{ scale: 1 }, { scale: 1.45, offset: 0.4 }, { scale: 1 }], { duration: 620, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)' });
+  })().catch(plain);
+})();
 
 // Repair tiles, once: the icon alone and large in the middle, then it moves aside and the text appears
 document.querySelectorAll('.fixes').forEach((ul) => {
@@ -250,3 +282,31 @@ document.querySelectorAll('.tip').forEach((tip) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.add('is-closed'); });
   ['pointerenter', 'focusin'].forEach((n) => tip.addEventListener(n, () => tip.classList.remove('is-closed')));
 });
+
+// Burger: below 64rem the page tiles fold open as a panel
+(() => {
+  const b = document.querySelector('.burger'); if (!b) return;
+  const top = b.closest('.top');
+  const set = (on) => { top.classList.toggle('is-menu', on); b.setAttribute('aria-expanded', String(on)); };
+  b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  addEventListener('pointerdown', (e) => { if (!e.target.closest('.top')) set(false); });
+  matchMedia('(min-width: 64.01rem)').addEventListener('change', () => set(false));
+})();
+
+// Changing page: the sections leave to alternating sides, fading one after another, and the next page's sections come back the same way
+// (CSS does the moving, wide screens only; phones just fade). The next page learns about it through sessionStorage.
+(() => {
+  if (still) return;
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target || a.hasAttribute('download')) return;
+    const u = new URL(a.href, location.href);
+    if (u.protocol !== location.protocol || u.host !== location.host || u.pathname === location.pathname) return;
+    e.preventDefault();
+    try { sessionStorage.pbNav = 1; } catch {}
+    document.documentElement.classList.add('is-leaving');
+    setTimeout(() => { location.href = u.href; }, 340);
+  });
+  addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+})();
