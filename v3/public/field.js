@@ -2,7 +2,8 @@
 // Shapes are painted onto a small offscreen canvas (one pixel per 8 x 16 text cell); each pixel's coverage picks a character.
 // html.is-paused freezes the frame; reduced motion draws still frames. The panel announces the service with a 'svc' event.
 (() => {
-  const cv = document.querySelector('canvas.field'); if (!cv) return;
+  // shortcut: hidden on phones by CSS, so it stays off if a phone is turned to landscape after load
+  const cv = document.querySelector('canvas.field'); if (!cv || !cv.offsetParent) return;
   const ctx = cv.getContext('2d'), css = getComputedStyle(cv);
   const W = 8, H = 16, RAMP = ' .:-=+*#', tint = [1, 2, 3, 4].map((n) => css.getPropertyValue('--color-glyph-' + n).trim());
   const off = document.createElement('canvas'), o = off.getContext('2d', { willReadFrequently: true });

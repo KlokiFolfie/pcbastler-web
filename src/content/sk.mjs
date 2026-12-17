@@ -81,7 +81,7 @@ export default {
   home: {
     title: 'PC Bastler: PC na mieru, servis a Wi-Fi | Bratislava, Senec',
     description: 'PC na mieru s 3-ročnou zárukou, opravy, Wi-Fi a siete, IT pre malé firmy, chytrá domácnosť a 3D tlač. Bratislava, Senec, Praha a okolie.',
-    h1: 'IT od počítača až po chytrý dom.',
+    h1: 'IT od počítača až po chytrý dom',
     lead: 'Počítače, Wi-Fi, firemné IT a chytrá domácnosť pre domácnosti aj malé firmy na Slovensku a v Česku. Techniku dodáme, nastavíme a staráme sa o ňu aj potom.',
     servicesTitle: 'Čo robíme',
     time: ['Termín podľa vás', 'Kedy prídeme alebo kedy si počítač prevezmete, dohodneme spolu. Snažíme sa, aby ste nečakali zbytočne dlho.'],

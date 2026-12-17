@@ -85,7 +85,7 @@ export default {
   home: {
     title: 'PC Bastler: custom PCs, repair and Wi-Fi | Slovakia, Czechia',
     description: 'Custom PCs with a 3-year warranty, repairs, Wi-Fi and networks, IT for small businesses, smart homes and 3D printing. Bratislava, Senec, Prague.',
-    h1: 'IT from the PC to the smart home.',
+    h1: 'IT from the PC to the smart home',
     lead: 'Computers, Wi-Fi, business IT and smart homes for households and small businesses in Slovakia and Czechia. We supply the hardware, set it up and keep looking after it.',
     servicesTitle: 'What we do',
     time: [

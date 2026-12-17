@@ -80,7 +80,7 @@ export default {
   home: {
     title: 'PC Bastler: PC na míru, servis a Wi-Fi | Praha',
     description: 'PC na míru s 3letou zárukou, opravy, Wi-Fi a sítě, IT pro malé firmy, chytrá domácnost a 3D tisk. Praha, Bratislava a okolí.',
-    h1: 'IT od počítače až po chytrý dům.',
+    h1: 'IT od počítače až po chytrý dům',
     lead: 'Počítače, Wi-Fi, firemní IT a chytrá domácnost pro domácnosti i malé firmy v Česku a na Slovensku. Techniku dodáme, nastavíme a staráme se o ni i potom.',
     servicesTitle: 'Co děláme',
     time: ['Termín podle vás', 'Kdy přijedeme nebo kdy si počítač převezmete, domluvíme spolu. Snažíme se, abyste nečekali zbytečně dlouho.'],

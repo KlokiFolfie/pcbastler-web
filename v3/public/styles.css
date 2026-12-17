@@ -249,6 +249,8 @@ h3 { font-size: var(--text-title); }
 /* ASCII ground (field.js): static, drawn once per size */
 .field { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; mask-image: linear-gradient(to right, transparent 28%, var(--color-ink) 55%); }
 @media (max-width: 60rem) { .field { mask-image: none; opacity: 0.6; } }
+/* on phones the ASCII picture sat under the lead and the WhatsApp link; the typed panel carries the hero there */
+@media (max-width: 40rem) { .field { display: none; } }
 
 /* the typed hero: head left, the graphite service panel right */
 .hero--term { position: relative; isolation: isolate; overflow: hidden; min-height: calc(100svh - 64px); display: grid; align-items: center; padding-block: var(--space-2xl); }

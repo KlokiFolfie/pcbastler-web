@@ -121,7 +121,7 @@ function structuredData(site, siteKey, lang, url) {
   const m = /^(.+), (\d{3} ?\d{2}) (.+)$/.exec(site.address || '');
   const legal = val(site.company, `${siteKey}.company`);
   const data = { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'LocalBusiness', '@id': `${url}#business`, name: 'PC Bastler', ...(legal && { legalName: legal }), url,
+    { '@type': 'LocalBusiness', '@id': `${url}#business`, name: 'PC Bastler', ...(legal && { legalName: legal }), url, image: `https://${site.domain}/og.png`,
       description: t.home.lead, telephone: site.phones, email: site.email,
       ...(m && { address: { '@type': 'PostalAddress', streetAddress: m[1], postalCode: m[2], addressLocality: m[3], addressCountry: siteKey === 'sk' ? 'SK' : 'CZ' } }),
       areaServed: [{ '@type': 'Country', name: 'Slovakia' }, { '@type': 'Country', name: 'Czechia' }],
