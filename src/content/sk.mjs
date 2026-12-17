@@ -115,7 +115,7 @@ export default {
       steps: [
         ["Konzultácia", "Poviete nám, čo budete na počítači robiť. Podľa toho navrhneme zostavu s cenou a upravíme ju, kým vám nesedí."],
         ["Montáž", "Keď ponuku odsúhlasíte, diely objednáme, skontrolujeme a poskladáme. Na procesor dáme kvalitnú teplovodivú pastu a káble uložíme tak, aby neprekážali prúdeniu vzduchu."],
-        ["Nastavenie", "V poskladanom počítači aktualizujeme a nastavíme BIOS. Potom nainštalujeme systém (v cene), ovládače a aktualizácie."],
+        ["Nastavenie", "V poskladanom počítači aktualizujeme a nastavíme BIOS. Potom nainštalujeme systém, ovládače a aktualizácie. Systém nie je zahrnutý v cene zostavy."],
         ["Programy", "Do hotového systému na želanie pridáme prehliadač, Office, hry alebo iný softvér."],
         ["Záťažový test", "Nastavený počítač niekoľko hodín zaťažujeme viac než pri bežnom používaní, aby sa prípadná chyba ukázala ešte u nás."],
         ["Odovzdanie", "Otestovaný počítač si prevezmete osobne aj s ukážkou, alebo ho zabalíme a pošleme kuriérom."],

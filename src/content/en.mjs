@@ -122,7 +122,7 @@ export default {
       steps: [
         ["Consultation", "You tell us what you will do on the computer. We propose a build with a price and adjust it until it suits you."],
         ["Assembly", "Once you approve the offer, we order, check and assemble the parts. The processor gets quality thermal paste and the cables are routed out of the airflow."],
-        ["Setup", "On the assembled PC we update and configure the BIOS, then install the system (included), drivers and updates."],
+        ["Setup", "On the assembled PC we update and configure the BIOS, then install the system, drivers and updates. The operating system is not included in the build price."],
         ["Software", "On request we add a browser, Office, games or other software to the finished system."],
         ["Stress test", "We load the set-up PC for several hours, harder than in everyday use, so that any fault shows up while it is still with us."],
         ["Handover", "You collect the tested PC in person with a walkthrough, or we pack it and send it by courier."],
