@@ -1,7 +1,8 @@
 // PC Bastler v3 (Hallmark redesign, Cobalt): `node v3/build.mjs` from the project root.
 // shortcut: copies the v1 build's helpers; delete whichever version you don't keep
 // Output: dist/pcbastler.sk, dist/pcbastler.cz (each with /en/)
-import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join, relative, posix } from 'node:path';
 import { sites, social, charityUrl, ratings } from '../src/config.mjs';
 import sk from '../src/content/sk.mjs';
@@ -42,7 +43,10 @@ const SCENES = {
   contact: 'phone,wifi,router,pc',
 };
 const scene = (page, here) => `<canvas class="scene" data-models="${SCENES[page]}" aria-hidden="true"></canvas>`;
-const sceneScript = (here) => `<script src="${rel(here, '/')}scene.js" defer></script>`;
+const sceneScript = (here) => `<script src="${rel(here, '/')}${v('scene.js')}" defer></script>`;
+// ?v=<hash> on every script and stylesheet: Cloudflare and browsers cache them, so a new page must never meet an old file
+const hash = (...fs) => createHash('sha1').update(Buffer.concat(fs.map((f) => readFileSync(`v3/public/${f}`)))).digest('hex').slice(0, 8);
+const v = (f) => `${f}?v=${f === 'styles.css' ? hash('styles.css', 'tokens.css', 'base.css') : hash(f)}`;
 const todos = new Set();
 
 // "TODO: ..." values are treated as missing (hidden on the page, listed after build)
@@ -185,10 +189,10 @@ function layout({ site, siteKey, lang, page, title, description, body }) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="${rel(here, '/')}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${rel(here, '/')}styles.css">
+  <link rel="stylesheet" href="${rel(here, '/')}${v('styles.css')}">
   ${page === 'home' ? structuredData(site, siteKey, lang, abs(site, lang)) : ''}
   <script>document.documentElement.classList.add('js');try{if(sessionStorage.pbNav){sessionStorage.removeItem('pbNav');document.documentElement.classList.add('is-arriving')}}catch(e){}</script>
-  <script src="${rel(here, '/')}motion.js" defer></script>
+  <script src="${rel(here, '/')}${v('motion.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${lang === 'en' ? 'Skip to content' : lang === 'cs' ? 'Přeskočit na obsah' : 'Preskočiť na obsah'}</a>
@@ -243,7 +247,7 @@ ${body}
 </footer>
 ${body.includes('class="scene"') ? sceneScript(here) : ''}
 ${body.includes('class="h-captcha"') ? '<script src="https://web3forms.com/client/script.js" async defer></script>' : ''}
-${body.includes('class="field"') ? `<script src="${rel(here, '/')}field.js" defer></script>` : ''}
+${body.includes('class="field"') ? `<script src="${rel(here, '/')}${v('field.js')}" defer></script>` : ''}
 </body>
 </html>`;
 }
@@ -605,6 +609,9 @@ for (const [siteKey, site] of Object.entries(sites)) {
     .replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n  <link rel="canonical"'));
   ABS = false;
   cpSync('v3/public', join(DIST, site.domain), { recursive: true });
+  // styles.css @imports tokens.css and base.css: stamp those too, or they stay cached
+  const css = join(DIST, site.domain, 'styles.css');
+  writeFileSync(css, readFileSync(css, 'utf8').replace(/@import url\("\.\/(tokens|base)\.css"\)/g, (_, n) => `@import url("./${n}.css?v=${hash(n + '.css')}")`));
   const alt = (page) => [['sk-SK', sites.sk, 'sk'], ['en-SK', sites.sk, 'en'], ['cs-CZ', sites.cz, 'cs'], ['en-CZ', sites.cz, 'en']]
     .map(([h, st, l]) => `<xhtml:link rel="alternate" hreflang="${h}" href="https://${st.domain}${pathOf(l, page)}"/>`).join('');
   const entries = [site.lang, 'en'].flatMap((lang) => PAGES.map((page) => `  <url><loc>https://${site.domain}${pathOf(lang, page)}</loc>${alt(page)}</url>`));
