@@ -848,3 +848,61 @@ main > .story + .section::before { content: none; }
   .callbar .ic { width: 18px; height: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
+
+/* Feature icons (PC and networks pages): one small move when the card appears, a lighter one on hover.
+   Only transform and opacity, under 600 ms, all of it off under reduced motion. */
+.feat-ic { display: block; width: 36px; height: 36px; margin-bottom: var(--space-md); color: var(--color-accent-deep); }
+.feat-ic .ic { width: 100%; height: 100%; overflow: visible; }
+.feat-ic .ic * { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .feat-ic { --d: calc(var(--i, 0) * 60ms + 160ms); transform-origin: 50% 100%; transition: translate var(--dur-snap) var(--ease-spring); }
+  .features > div:hover > .feat-ic { translate: 0 -3px; }
+  .feat-ic .ic, .feat-ic .ic * { transition: rotate 600ms var(--ease-in-out), scale var(--dur-snap) var(--ease-spring); }
+  .is-in > .feat-ic { animation: icon-settle 320ms var(--ease-spring) var(--d) backwards; }
+  .is-in > .feat-ic .ic, .is-in > .feat-ic .ic * { animation-delay: calc(var(--d) + 200ms); animation-fill-mode: backwards; animation-duration: 600ms; animation-timing-function: var(--ease-spring); }
+
+  /* fan: one lap, and half a lap more under the pointer */
+  .is-in > .feat-ic--fan .ic { animation-name: ic-spin; animation-timing-function: var(--ease-in-out); animation-duration: 900ms; }
+  .features > div:hover .feat-ic--fan .ic { rotate: 180deg; }
+  /* gauge: the needle sweeps up from the left, overshoots, settles */
+  .feat-ic--gauge path:first-of-type { transform-origin: 12px 14px; }
+  .is-in > .feat-ic--gauge path:first-of-type { animation-name: ic-needle; }
+  .features > div:hover .feat-ic--gauge path:first-of-type { rotate: 14deg; }
+  /* network: the three nodes come on one after another */
+  .is-in > .feat-ic--network rect { animation-name: ic-pop; }
+  .is-in > .feat-ic--network rect:nth-of-type(2) { animation-delay: calc(var(--d) + 320ms); }
+  .is-in > .feat-ic--network rect:nth-of-type(1) { animation-delay: calc(var(--d) + 440ms); }
+  /* plus: turns in, quarter turn on hover */
+  .is-in > .feat-ic--circle-plus path { animation-name: ic-turn; }
+  .features > div:hover .feat-ic--circle-plus path { rotate: 90deg; }
+  /* phone: one buzz */
+  .is-in > .feat-ic--smartphone .ic { animation-name: ic-buzz; animation-duration: 520ms; animation-timing-function: var(--ease-in-out); }
+  /* chip: the die pulses */
+  .is-in > .feat-ic--cpu rect:last-of-type { animation-name: ic-beat; }
+  .features > div:hover .feat-ic--cpu rect:last-of-type { scale: 1.25; }
+  /* shield: the tick pops in after the shield */
+  .is-in > .feat-ic--shield-check path:last-of-type { animation-name: ic-pop; animation-delay: calc(var(--d) + 260ms); }
+  /* pulse line: squashes flat, springs up */
+  .is-in > .feat-ic--activity .ic { animation-name: ic-beat-y; }
+  .features > div:hover .feat-ic--activity .ic { scale: 1 1.18; }
+
+  @keyframes ic-spin { to { rotate: 360deg; } }
+  @keyframes ic-needle { from { rotate: -110deg; } 65% { rotate: 10deg; } }
+  @keyframes ic-pop { from { scale: 0; opacity: 0; } 70% { scale: 1.2; opacity: 1; } }
+  @keyframes ic-turn { from { rotate: -180deg; scale: 0.4; } }
+  @keyframes ic-buzz { 20% { rotate: -9deg; } 40% { rotate: 7deg; } 60% { rotate: -5deg; } 80% { rotate: 3deg; } }
+  @keyframes ic-beat { 40% { scale: 1.35; } 70% { scale: 0.92; } }
+  @keyframes ic-beat-y { from { scale: 1 0.2; } 60% { scale: 1 1.15; } }
+}
+
+/* Back to top: appears after the first screen, faint until pointed at */
+.to-top { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: var(--z-sticky); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; color: var(--color-accent-ink); background: var(--color-accent); border: 0; border-radius: var(--radius-card); box-shadow: var(--shadow-key-accent); cursor: pointer; opacity: 0; visibility: hidden; translate: 0 8px; transition: opacity var(--dur-short) var(--ease-out), translate var(--dur-short) var(--ease-out), visibility 0s var(--dur-short); }
+.to-top::after { content: ""; position: absolute; inset: -8px; } /* Fitts: a bigger hit area than the drawn button */
+.to-top .ic { width: 22px; height: 22px; stroke-width: 2; }
+.to-top.is-shown { opacity: 0.45; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.to-top.is-shown:hover, .to-top.is-shown:focus-visible { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .to-top.is-shown:hover { translate: 0 -2px; }
+  .to-top.is-shown:active { translate: 0 1px; scale: 1.04 0.94; transition-duration: 70ms; }
+}
+@media (max-width: 40rem) { .js .to-top { bottom: calc(var(--space-sm) + 76px); right: var(--space-md); } } /* above the call bar */

@@ -247,6 +247,7 @@ ${body}
 ${body.includes('class="scene"') ? sceneScript(here) : ''}
 ${body.includes('class="h-captcha"') ? '<script src="https://web3forms.com/client/script.js" async defer></script>' : ''}
 ${page === 'contact' ? '' : `<div class="callbar on-dark" data-callbar inert><a class="btn btn--primary" href="${tel(site.phones[0])}" data-evt="bar-call">${ico('phone')}${esc(t.ui.call)}</a><a class="btn btn--secondary" href="https://wa.me/${social.whatsapp}" data-evt="bar-whatsapp">${brand('whatsapp')}WhatsApp</a></div>`}
+<button class="to-top" type="button" data-top aria-label="${esc(t.ui.top)}" inert>${ico('arrow-up')}</button>
 ${body.includes('class="field"') ? `<script src="${rel(here, '/')}${v('field.js')}" defer></script>` : ''}
 </body>
 </html>`;
@@ -456,7 +457,8 @@ const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com
 // brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
 const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
-const featuresOf = (s) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}"><h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
+const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'circle-plus', 'smartphone'] };
+const featuresOf = (s, id) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}">${featureIcons[id] ? `<span class="feat-ic feat-ic--${featureIcons[id][i]}">${ico(featureIcons[id][i])}</span>` : ''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
@@ -526,7 +528,7 @@ function servicePage(site, lang, siteKey, id) {
 <section class="section${id === 'net' || id === 'smart' ? ' net-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
-    ${featuresOf(s)}
+    ${featuresOf(s, id)}
     ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>

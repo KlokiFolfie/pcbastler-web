@@ -324,3 +324,16 @@ document.querySelectorAll('.tip').forEach((tip) => {
   const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? near.add(e.target) : near.delete(e.target))); set(); });
   document.querySelectorAll('#kontakt, .foot').forEach((el) => io.observe(el));
 })();
+
+// Back to top: shown after the first screen
+(() => {
+  const btn = document.querySelector('[data-top]'); if (!btn) return;
+  let on = null;
+  const set = () => {
+    const next = scrollY > innerHeight * 0.8;
+    if (next === on) return;
+    on = next; btn.classList.toggle('is-shown', on); btn.inert = !on;
+  };
+  addEventListener('scroll', set, { passive: true }); set();
+  btn.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+})();
