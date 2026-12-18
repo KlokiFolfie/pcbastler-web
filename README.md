@@ -38,12 +38,12 @@ and the Ponytail audit (`/ponytail:ponytail-audit`). The first lines of `v3/publ
 
 ## TODO
 
-Stav po 15. 12. 2026.
+Stav po 18. 12. 2026. Starý `CHANGELOG.md` je zamrznutý archív, nové zmeny idú do `changelog/`.
 
 ### Stránky, po poradí
 - [x] PC na mieru a servis
 - [x] Siete a Wi-Fi
-- [ ] IT služby (doplniť vlastný cloud na NAS, servery, IT techniku)
+- [ ] IT služby: nové sekcie sú na vetve `it-sluzby-obsah` (nie v `main`), čakajú na majiteľa (zoznamy pri paneloch a audio, vety o bezpečnosti, že nejde o kamery ani poplach)
 - [ ] Chytrá domácnosť
 - [ ] 3D tlač
 - [ ] Domov
@@ -51,21 +51,33 @@ Stav po 15. 12. 2026.
 
 ### Rozhodnúť
 - [ ] Obrázok alebo video na pozadí na začiatku webu (vlastné fotky / videobanka)
-- [ ] PC, krok „Nastavenie“: je systém naozaj „v cene“, alebo len jeho inštalácia?
-- [ ] Diagnostika: uvádzať 20 € bez DPH, alebo cenu s DPH?
+- [ ] Digitálne panely v Sieťach: čo presne mali byť (zatiaľ nahradené textom „Jeden systém“)
+- [ ] Prechody medzi stránkami (každý klik +340 ms): nechať?
+- [ ] Diagnostika: 20 € bez DPH, alebo s DPH?
 - [ ] Stránka „Reklamácie a riešenie sporov“ (áno / nie)
+- [ ] Predplatné a balíčky pre IT služby (zatiaľ vynechané, kapacity)
 
 ### Doplniť údaje
 - [ ] CZ: meno OSVČ, IČO, adresa, ceny v Kč
 - [ ] Potvrdiť doménu pcbastler.cz a e-maily
-- [ ] Web3Forms kľúč pre info@pcbastler.cz (`formKey` v `src/config.mjs`)
+- [ ] Web3Forms kľúč pre info@pcbastler.cz (`formKey` v `src/config.mjs`), kým chýba, formulár na .cz otvára `mailto:`
 - [ ] Finálne logo (teraz koncept B v `logo()` v build.mjs + `v3/public/favicon.svg`)
+- [ ] `.agents/product-marketing.md`: doplniť všetky `[NEED]` (námietky, anti-persona, hodnoty značky, metriky)
 
 ### Nasadenie
-- [ ] Nahrať nový build na lokálny server (priečinok `test`, najprv záloha)
+- [ ] Nahrať nový build na lokálny server (priečinok `test`, najprv záloha); starý živý web nemá `robots.txt` ani `sitemap.xml`
+- [ ] `www.pcbastler.sk` presmerovať 301 na `pcbastler.sk`
 - [ ] Po nasadení otestovať formulár s hCaptcha na doméne
-- [ ] Search Console, Bing, Google Business Profile
+- [ ] Search Console, Bing, Google Business Profile (pridať Prahu)
 - [ ] Ručne obnovovať hodnotenia (`ratings` v `src/config.mjs`)
+
+### Automatizácia (agenti, plánované úlohy)
+Každá beží sama, mení len vlastnú vetvu a nikdy nezlučuje do `main`. Texty sa neprepisujú, len hlásia.
+- [ ] Týždenne: `/ponytail:ponytail-audit` celého repa (len správa)
+- [ ] Týždenne: SEO a živý web (`robots.txt`, `sitemap.xml`, presmerovanie `www`, meta, JSON-LD), len správa
+- [ ] Mesačne: bezpečnostný audit (citlivé údaje, formuláre, závislosti, hlavičky), len správa
+- [ ] Po audite: drobné isté opravy vo vlastnej vetve s riadkom v `changelog/`
+- [ ] Najprv pridať Hallmark lint do `v3/test.mjs`, aby sa dal strážiť automaticky
 
 ### Až keď bude web hotový
 - [ ] Ochrana údajov a cookies (12 mesiacov uchovávania, kontrola právnikom)

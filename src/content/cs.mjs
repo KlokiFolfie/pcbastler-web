@@ -102,7 +102,7 @@ export default {
       short: "Počítač složený na vaši práci nebo hry, s 3letou zárukou. Když se něco pokazí, opravíme to u nás.",
       title: "PC na míru s 3letou zárukou a servis | PC Bastler",
       meta: "PC na míru s 3letou zárukou, upgrady a opravy počítačů, notebooků a mobilů. Složíme a několik hodin testujeme. Slovensko a Česko.",
-      lead: "Řekněte nám, co na počítači děláte. Složíme ho, několik hodin ho zatěžujeme v testu a dáme na něj tři roky záruky. Pokažený počítač, notebook nebo mobil opravíme také.",
+      lead: "Řekněte nám, co od nového počítače očekáváte. Navrhneme ho z kvalitních a spolehlivých komponent, složíme ho a několik hodin ho zatěžujeme v náročných testech. A protože si za svou prací stojíme, na komponenty i práci dostanete 3letou záruku. Pokažený počítač, notebook nebo mobil opravíme také.",
       cta: "Navrhnout mi PC",
       repairLink: "Potřebuji opravu",
       features: [
@@ -114,7 +114,7 @@ export default {
       stepsTitle: "Jak to probíhá",
       steps: [
         ["Konzultace", "Řeknete nám, k čemu počítač budete používat a kolik chcete utratit. My navrhneme sestavu s cenou a upravujeme ji, dokud vám nesedne."],
-        ["Montáž", "S vaším souhlasem objednáme díly, zkontrolujeme je a poskládáme. Na procesor jde kvalitní teplovodivá pasta. Kabely uložíme tak, aby dobře vypadaly a nebránily proudění vzduchu."],
+        ["Montáž", "S vaším souhlasem objednáme díly, zkontrolujeme je a poskládáme. Na procesor jde kvalitní [[teplovodivá pasta|Tenká vrstva mezi procesorem a chladičem. Vyplní drobné nerovnosti kovu, aby teplo přecházelo do chladiče rychleji.]]. Kabely uložíme tak, aby dobře vypadaly a nebránily proudění vzduchu."],
         ["Nastavení", "Aktualizujeme a nastavíme BIOS, pak nainstalujeme systém, ovladače a aktualizace."],
         ["Programy", "Pokud chcete, přidáme prohlížeč, Office, hry nebo jiný software, abyste po zapnutí mohli hned začít."],
         ["Zátěžový test", "Hotový počítač několik hodin zatěžujeme víc, než ho zatížíte vy. Pokud se někde skrývá chyba, ať se ukáže u nás."],
@@ -129,9 +129,9 @@ export default {
       story: [
         "Nový počítač začínáme jednou otázkou: co na něm budete dělat? Hrát, pracovat, učit se, vést firmu?",
         "Podle odpovědi sestavu navrhneme, poskládáme, nastavíme a několik hodin testujeme v zátěži, aby se případný problém ukázal u nás, ne u vás. Na nový počítač dostanete tři roky záruky.",
-        "Chcete-li, uděláme i kabeláž na míru: oplétané kabely v délkách a barvách podle vašeho výběru. Používáme kvalitní materiály od německého výrobce.",
         "Počítačům se věnujeme deset let. Začalo to jako koníček a dnes máme za sebou víc než sto hotových počítačů.",
-        "Co je BIOS, vědět nemusíte, od toho tu jsme my. Napište, k čemu počítač potřebujete, a zbytek navrhneme. Nabídka je nezávazná.",
+        "Co je [[BIOS|Základní program počítače, který se spustí ještě před systémem. Rozhoduje například o tom, jak rychle běží paměti a odkud se počítač spouští.]], vědět nemusíte, od toho tu jsme my. Napište, k čemu počítač potřebujete, a zbytek navrhneme. Nabídka je nezávazná.",
+        "Chcete-li, uděláme i kabeláž na míru: [[oplétané kabely|Každá žíla má textilní obal. Kabel se hezky ohýbá, drží tvar a ve skříni vypadá upraveně.]] v délkách a barvách podle vašeho výběru. Používáme kvalitní materiály od německého výrobce.",
       ],
     },
     net: {
@@ -143,8 +143,8 @@ export default {
       cta: 'Chci nezávaznou nabídku',
       features: [
         ['Jeden systém', 'Wi-Fi i kabelovou síť vidíte a spravujete v jedné aplikaci. I přístupové body a připojená zařízení máte pohromadě.'],
-        ['Výkon', 'Rychlá Wi-Fi podle aktuálních standardů, i tam, kde se dnes signál ztrácí.'],
-        ['Jde rozšířit', 'Přibude pokoj, kancelář nebo altán? Další přístupový bod přidáme bez předělávání celé sítě.'],
+        ['Výkon', 'Rychlá Wi-Fi podle aktuálních [[standardů|Wi-Fi se vyvíjí po generacích (Wi-Fi 6, 6E, 7). Novější generace zvládne víc zařízení najednou.]], i tam, kde se dnes signál ztrácí.'],
+        ['Jde rozšířit', 'Přibude pokoj, kancelář nebo altán? Další [[přístupový bod|Zařízení, které vysílá Wi-Fi. Větší byt nebo penzion jich potřebuje víc, aby signál dosáhl všude.]] přidáme bez předělávání celé sítě.'],
         ['Správa na dálku', 'Na síť se podíváte z mobilu. S vaším souhlasem ji umíme opravit i my, bez cesty na místo.'],
       ],
       listTitle: 'Značky, se kterými pracujeme',
@@ -172,7 +172,7 @@ export default {
         'Na síti stojí víc, než si běžně všimnete. Děláme ji pro malé firmy, ordinace, restaurace, penziony a menší hotely bez vlastního IT člověka, pro domácnosti i pro majitele apartmánů, chat a chalup.',
         'Začínáme u vašeho prostoru, ne u katalogu: kde se pracuje, kde sedí hosté, kde se doma díváte na televizi a kde se signál ztrácí. Teprve potom vybíráme techniku.',
         'Wi-Fi rozmístíme tak, aby byla tam, kde ji potřebujete, i v ložnici, v pracovně nebo na terase.',
-        'Hostům uděláme vlastní síť, aby měli pohodlí a nedostali se k vašim zařízením. A samozřejmě nastavíme VPN, takže se domů či do firmy bezpečně dostanete odkudkoli.',
+        'Hostům uděláme [[vlastní síť|Samostatná Wi-Fi pro hosty. Dostanou se přes ni na internet, ale ne k vašim počítačům, tiskárně nebo souborům.]], aby měli pohodlí a nedostali se k vašim zařízením. A samozřejmě nastavíme [[VPN|Zabezpečený tunel přes internet do vaší sítě. Zvenku se k ní připojíte, jako byste seděli doma.]], takže se domů či do firmy bezpečně dostanete odkudkoli.',
         'Síť si můžete spravovat sami z mobilu. Pokud chcete, dohlédneme na ni i my. S vaším souhlasem se k ní umíme připojit na dálku a část problémů vyřešit bez návštěvy, což se hodí hlavně u chaty nebo apartmánu, kam nechcete jezdit kvůli každé drobnosti.',
         'Napište nám, jaký máte prostor a kde to padá. Ozveme se co nejdřív, nabídka je nezávazná.',
       ],
