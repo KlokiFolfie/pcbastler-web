@@ -385,3 +385,11 @@ document.querySelectorAll('.segs input').forEach((r) => r.addEventListener('chan
   io.observe(target);
   box.addEventListener('pointerdown', stop); box.addEventListener('focusin', stop);
 })();
+// IT page: clicking the open card again closes it (radios cannot untick themselves; without JS the card just stays open)
+(() => {
+  let last = null;
+  document.querySelectorAll('.segs input').forEach((r) => {
+    r.addEventListener('change', () => { last = r; });
+    r.addEventListener('click', () => { if (last === r && r.checked) { r.checked = false; last = null; } });
+  });
+})();
