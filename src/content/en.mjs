@@ -110,7 +110,7 @@ export default {
       short: "A PC built for your work or games, with a 3-year warranty. When something breaks, we fix it in-house.",
       title: "Custom PCs with a 3-year warranty and repair | PC Bastler",
       meta: "Custom PCs with a 3-year warranty, plus upgrades and repairs for computers, laptops and phones. Built and stress-tested for hours. Slovakia and Czechia.",
-      lead: "Tell us what you do on your computer. We build it, run it under load for hours and put three years of warranty on it. We repair broken computers, laptops and phones too.",
+      lead: "Tell us what you expect from your new computer. We design it from quality, reliable components, build it and stress-test it for several hours. And because we stand behind our work, you get a 3-year warranty on both the parts and the labour. We repair broken computers, laptops and phones too.",
       cta: "Design my PC",
       repairLink: "I need a repair",
       features: [

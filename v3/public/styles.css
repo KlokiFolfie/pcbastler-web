@@ -189,7 +189,7 @@ html:not(.js) .motion-toggle { display: none; }
 .fine { font-size: var(--text-sm); color: var(--color-muted); }
 
 /* ---------- one reveal ---------- */
-.js [data-reveal] { opacity: 0; transform: translateY(6px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 50ms); }
+.js [data-reveal] { opacity: 0; transform: translateY(6px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms); }
 .js [data-reveal].is-in { opacity: 1; transform: none; }
 
 /* ---------- narrow screens ---------- */
@@ -767,10 +767,10 @@ main > .story + .section::before { content: none; }
 }
 @media (max-width: 40rem) { .steps, .repair-how + .steps { grid-template-columns: minmax(0, 1fr); } .stair > span + span { padding-left: 0.5em; } }
 @media (prefers-reduced-motion: no-preference) {
-  .js .story mark, .js .servis-story mark { background-size: 0 100%; transition: background-size 280ms var(--ease-out); }
+  .js .story mark, .js .servis-story mark { background-size: 0 100%; transition: background-size 800ms var(--ease-out) 150ms; }
   .js .story mark.is-in, .js .servis-story mark.is-in { background-size: 100% 100%; }
-  .js .steps li span { transition: transform 280ms var(--ease-out); }
-  .js main > .section + .section::before, .js .foot::before { clip-path: inset(0 100% 0 0); transition: clip-path 280ms var(--ease-out); }
+  .js .steps li span { transition: transform 700ms var(--ease-out); }
+  .js main > .section + .section::before, .js .foot::before { clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--ease-out); }
   .js main > .section.is-in::before, .js .foot.is-in::before { clip-path: inset(0); }
   .stair > span { animation: stair-in 560ms var(--ease-out) both; }
   .stair > span + span { animation-delay: 240ms; }

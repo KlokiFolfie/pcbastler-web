@@ -4,7 +4,7 @@
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-  }), { rootMargin: '0px 0px -10% 0px' });
+  }), { rootMargin: '0px 0px -22% 0px' });
   els.forEach((el) => io.observe(el));
 })();
 
@@ -42,7 +42,7 @@
   const lists = [...document.querySelectorAll('.steps')]; if (!lists.length) return;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const light = () => lists.forEach((ol) => {
-    const p = (innerHeight * 0.95 - ol.getBoundingClientRect().top) / (innerHeight * 0.45);
+    const p = (innerHeight * 0.65 - ol.getBoundingClientRect().top) / (innerHeight * 0.4);
     [...ol.children].forEach((li, i, all) => li.classList.toggle('is-lit', still || p * all.length > i));
   });
   addEventListener('scroll', light, { passive: true }); addEventListener('resize', light); light();
