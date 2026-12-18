@@ -757,10 +757,10 @@ body { background: var(--color-paper-2); }
 /* v3.4: steps side by side, a yellow bar lights each one (all lit without script) */
 .steps, .repair-how + .steps { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--gap-columns); border-top: 0; }
 .steps li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding-block: var(--space-lg) 0; border: 0; }
-.steps li::after, .steps li span { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+.steps li::after, .steps li > span { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
 .steps li::after { background: var(--color-rule-2); }
-.steps li span { z-index: 1; background: var(--color-accent); transform-origin: left; }
-.js .steps li:not(.is-lit) span { transform: scaleX(0); }
+.steps li > span { z-index: 1; background: var(--color-accent); transform-origin: left; }
+.js .steps li:not(.is-lit) > span { transform: scaleX(0); }
 .js .steps li:not(.is-lit)::before { color: var(--color-muted); }
 
 #servis .steps .step-note { font-size: var(--text-sm); color: var(--color-muted); }
@@ -785,7 +785,7 @@ main > .story + .section::before { content: none; }
 @media (prefers-reduced-motion: no-preference) {
   .js .story mark, .js .servis-story mark { background-size: 0 100%; transition: background-size 800ms var(--ease-out) 150ms; }
   .js .story mark.is-in, .js .servis-story mark.is-in { background-size: 100% 100%; }
-  .js .steps li span { transition: transform 700ms var(--ease-out); }
+  .js .steps li > span { transition: transform 700ms var(--ease-out); }
   .js main > .section + .section::before, .js .foot::before { clip-path: inset(0 100% 0 0); transition: clip-path 700ms var(--ease-out); }
   .js main > .section.is-in::before, .js .foot.is-in::before { clip-path: inset(0); }
   .stair > span { animation: stair-in 560ms var(--ease-out) both; }
@@ -979,3 +979,4 @@ main > .story + .section::before { content: none; }
 .form-chips .chip span { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-rule-2); box-shadow: none; }
 .form-chips .chip:hover span { background: var(--color-plate); }
 .form-chips .chip input:checked + span { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-edge); box-shadow: none; translate: 0; }
+.on-dark .tip-bubble { outline: 1px solid rgba(255, 255, 255, 0.22); outline-offset: -1px; }
