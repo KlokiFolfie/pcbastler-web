@@ -486,7 +486,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-seg">${esc(sg.title)}</h2>
     <p class="lead">${esc(sg.lead)}</p>
-    <fieldset class="segs" aria-labelledby="h-seg">${[...sg.cards, sg.other].map((c, i) => `<label class="seg-card"><input type="radio" name="seg" value="${i}"${c.chips ? ` data-chips="${c.chips.join(',')}"` : ''}>${c.icon ? ico(c.icon) : ico('message-circle')}<strong>${esc(c.name)}</strong><span class="seg-ex">${esc(c.examples)}</span></label>`).join('')}</fieldset>
+    <fieldset class="segs" aria-labelledby="h-seg">${[...sg.cards, sg.other].map((c, i) => `<label class="seg-card"><input type="radio" name="seg" value="${i}"${c.chips ? ` data-chips="${c.chips.join(',')}"` : ''}>${c.icon ? ico(c.icon) : ico('message-circle')}<strong>${esc(c.name)}</strong><span class="seg-ex">${esc(c.examples)}</span>${ico('chevron-down').replace('class="ic"','class="ic seg-more"')}</label>`).join('')}</fieldset>
     <div class="seg-panels" aria-live="polite">${sg.cards.map((c, i) => `<div class="seg-panel plate" data-q="${i}"><h3>${esc(sg.panelTitle)}</h3><ul class="rows">${c.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.cta)}</a></p></div>`).join('')}<div class="seg-panel plate" data-q="${sg.cards.length}"><h3>${esc(sg.other.name)}</h3><p>${esc(sg.other.text)}</p><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.other.cta)}</a></p></div></div>
     <p class="seg-know">${esc(sg.know[0])} <a class="textlink" href="#kontakt">${esc(sg.know[1])}</a></p>
   </div>

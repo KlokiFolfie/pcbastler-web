@@ -308,7 +308,7 @@ export default {
       ],
       seg: {
         "title": "What do you run?",
-        "lead": "Pick the closest fit. We show what usually matters most for that kind of business.",
+        "lead": "Click the closest fit. We show what usually matters most for that kind of business.",
         "panelTitle": "What usually matters most",
         "cta": "Advise me",
         "know": [
@@ -319,7 +319,7 @@ export default {
           {
             "name": "Accommodation and food service",
             "examples": "guesthouses, hotels, hostels, restaurants, cafés and bars",
-            "icon": "calendar-check",
+            "icon": "bed-double",
             "chips": [
               0,
               3,
@@ -385,7 +385,7 @@ export default {
           {
             "name": "Offices and firms",
             "examples": "offices, accountants, law firms, design practices and trades",
-            "icon": "laptop-minimal",
+            "icon": "office-chair",
             "chips": [
               0,
               1,
@@ -443,7 +443,7 @@ export default {
           {
             "name": "Home and self-employed",
             "examples": "family homes, home offices and small businesses run from home",
-            "icon": "house-wifi",
+            "icon": "house",
             "chips": [
               1,
               2,

@@ -351,3 +351,37 @@ document.querySelectorAll('.segs input').forEach((r) => r.addEventListener('chan
   const p = document.querySelector(`.seg-panel[data-q="${r.value}"]`);
   if (p) p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
+
+// IT page: once, when the cards come into view, a cursor fades in, glides along an arc and presses a card (it selects nothing)
+(() => {
+  const box = document.querySelector('.segs');
+  if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cards = box.querySelectorAll('.seg-card');
+  const target = cards[matchMedia('(max-width: 40rem)').matches ? 0 : 1];
+  let anim, cur;
+  const stop = () => { anim && anim.cancel(); cur && cur.remove(); target.classList.remove('is-demo'); };
+  const run = () => {
+    if (box.querySelector('input:checked')) return;
+    const b = box.getBoundingClientRect(), r = target.getBoundingClientRect();
+    const x = r.left - b.left + r.width * 0.7, y = r.top - b.top + r.height * 0.6;
+    cur = document.createElement('span'); cur.className = 'seg-cursor'; cur.setAttribute('aria-hidden', 'true');
+    cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></svg>';
+    box.append(cur);
+    const at = (dx, dy, s, o) => ({ transform: `translate(${x + dx}px, ${y + dy}px) scale(${s})`, opacity: o });
+    anim = cur.animate([
+      { ...at(120, 90, 1, 0), offset: 0, easing: 'ease-out' },
+      { ...at(80, 40, 1, 1), offset: 0.2, easing: 'ease-in-out' },
+      { ...at(25, 22, 1, 1), offset: 0.55, easing: 'ease-in-out' },
+      { ...at(0, 0, 1, 1), offset: 0.72 },
+      { ...at(0, 0, 0.8, 1), offset: 0.8, easing: 'ease-out' },
+      { ...at(0, 0, 1, 1), offset: 0.88 },
+      { ...at(0, 0, 1, 0), offset: 1 },
+    ], { duration: 2400, fill: 'forwards' });
+    setTimeout(() => target.classList.add('is-demo'), 1900);
+    setTimeout(() => target.classList.remove('is-demo'), 2250);
+    anim.onfinish = stop;
+  };
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(run, 600); } }, { threshold: 0.9 });
+  io.observe(target);
+  box.addEventListener('pointerdown', stop); box.addEventListener('focusin', stop);
+})();

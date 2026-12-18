@@ -301,7 +301,7 @@ export default {
       ],
       seg: {
         "title": "Čo prevádzkujete?",
-        "lead": "Vyberte, čo najviac sedí. Ukážeme, čo býva pre takú prevádzku najdôležitejšie.",
+        "lead": "Kliknite na to, čo najviac sedí. Ukážeme, čo býva pre takú prevádzku najdôležitejšie.",
         "panelTitle": "Čo býva najdôležitejšie",
         "cta": "Poraďte mi",
         "know": [
@@ -312,7 +312,7 @@ export default {
           {
             "name": "Ubytovanie a gastro",
             "examples": "penzióny, hotely, ubytovne, reštaurácie, kaviarne a bary",
-            "icon": "calendar-check",
+            "icon": "bed-double",
             "chips": [
               0,
               3,
@@ -378,7 +378,7 @@ export default {
           {
             "name": "Kancelárie a firmy",
             "examples": "kancelárie, účtovníctvo, advokátske, projekčné a remeselné firmy",
-            "icon": "laptop-minimal",
+            "icon": "office-chair",
             "chips": [
               0,
               1,
@@ -436,7 +436,7 @@ export default {
           {
             "name": "Domácnosť a živnostníci",
             "examples": "rodinné domy, home office a malé podnikanie z domu",
-            "icon": "house-wifi",
+            "icon": "house",
             "chips": [
               1,
               2,
