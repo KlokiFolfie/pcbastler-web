@@ -339,3 +339,9 @@ document.querySelectorAll('.tip').forEach((tip) => {
   addEventListener('scroll', set, { passive: true }); set();
   btn.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
 })();
+
+// IT page: choosing a kind of business ticks the services it usually needs in the form (the person can change them)
+document.querySelectorAll('.segs input[data-chips]').forEach((r) => r.addEventListener('change', () => {
+  const picked = r.dataset.chips.split(',');
+  document.querySelectorAll('.form-chips input').forEach((c, i) => { c.checked = picked.includes(String(i)); });
+}));

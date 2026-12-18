@@ -295,6 +295,180 @@ export default {
         ['Technika a vybavení', 'Počítače, notebooky, monitory i sítě: dodáme, nastavíme a předáme hotové.'],
         ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit.'],
       ],
+      seg: {
+        "title": "Co provozujete?",
+        "lead": "Vyberte, co nejvíc sedí. Ukážeme, co bývá pro takový provoz nejdůležitější.",
+        "panelTitle": "Co bývá nejdůležitější",
+        "cta": "Poraďte mi",
+        "know": [
+          "Už víte, co potřebujete?",
+          "Naklikejte to ve formuláři"
+        ],
+        "cards": [
+          {
+            "name": "Ubytování a gastro",
+            "examples": "penziony, hotely, ubytovny, restaurace, kavárny a bary",
+            "icon": "calendar-check",
+            "chips": [
+              0,
+              3,
+              5,
+              6
+            ],
+            "items": [
+              [
+                "Wi-Fi pro hosty",
+                "oddělená od vaší sítě"
+              ],
+              [
+                "Panely a menu",
+                "v lobby, na recepci nebo u vchodu"
+              ],
+              [
+                "Hudba",
+                "po zónách, ovládání z mobilu"
+              ],
+              [
+                "Před sezónou",
+                "kontrola všeho, co přes zimu stálo"
+              ]
+            ]
+          },
+          {
+            "name": "Zdravotnictví a služby",
+            "examples": "ordinace, ambulance, kliniky, kadeřnictví, salony a fitness",
+            "icon": "hand-heart",
+            "chips": [
+              0,
+              1,
+              3,
+              5
+            ],
+            "items": [
+              [
+                "Zálohy dat",
+                "klientů, objednávek a dokladů"
+              ],
+              [
+                "Wi-Fi v čekárně",
+                "oddělená od ordinačních počítačů"
+              ],
+              [
+                "Hlášení a panel",
+                "v čekárně nebo na recepci"
+              ],
+              [
+                "Účty a přístupy",
+                "když přijde nebo odejde kolega"
+              ]
+            ]
+          },
+          {
+            "name": "Kanceláře a firmy",
+            "examples": "kanceláře, účetnictví, advokátní, projekční a řemeslné firmy",
+            "icon": "laptop-minimal",
+            "chips": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "items": [
+              [
+                "Správa počítačů",
+                "aktualizace, e-maily, Microsoft 365"
+              ],
+              [
+                "Zálohy",
+                "lokálně, do cloudu i vlastní cloud na NAS"
+              ],
+              [
+                "Zasedačka",
+                "kamera, mikrofony, displej"
+              ],
+              [
+                "Nová technika",
+                "vybereme, nastavíme, předáme hotovou"
+              ]
+            ]
+          },
+          {
+            "name": "Obchod a provozovny",
+            "examples": "prodejny, showroomy, dílny, sklady a malé výrobní provozy",
+            "icon": "store",
+            "chips": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "items": [
+              [
+                "Síť v celém provozu",
+                "i tam, kam dnes signál nedosáhne"
+              ],
+              [
+                "Panely s nabídkou",
+                "měníte z mobilu nebo počítače"
+              ],
+              [
+                "Technika na prodejně",
+                "počítače a tiskárny"
+              ],
+              [
+                "Zálohy",
+                "aby se neztratily objednávky a doklady"
+              ]
+            ]
+          },
+          {
+            "name": "Domácnost a živnostníci",
+            "examples": "rodinné domy, home office a malé podnikání z domu",
+            "icon": "house-wifi",
+            "chips": [
+              1,
+              2,
+              3
+            ],
+            "items": [
+              [
+                "Zálohy fotek a dokladů",
+                "aby se nic neztratilo"
+              ],
+              [
+                "Nový notebook",
+                "přeneseme data a vše nastavíme"
+              ],
+              [
+                "Wi-Fi doma",
+                "pokryjeme celý dům"
+              ],
+              [
+                "Pomoc, když se něco pokazí",
+                "rychle a srozumitelně"
+              ]
+            ]
+          }
+        ],
+        "other": {
+          "name": "Něco jiného",
+          "examples": "Nenašli jste se? Napište nám, co provozujete a co vás zdržuje.",
+          "text": "Řekněte nám, co provozujete a co vás zdržuje. Navrhneme, čím začít.",
+          "cta": "Popište nám situaci"
+        }
+      },
+      formChips: {
+        "legend": "Co vás zajímá (nepovinné)",
+        "list": [
+          "Správa a podpora",
+          "Zálohy",
+          "Technika",
+          "Síť a Wi-Fi",
+          "Videokonference",
+          "Digitální panely",
+          "Audio technika"
+        ]
+      },
       casesTitle: "Kdy se nám ozvat",
       casesLead: "Většinou to začne jednou z těchto situací.",
       cases: [

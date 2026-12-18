@@ -316,7 +316,7 @@ function areaBlock(lang, slim = false) {
 }
 
 // The close: contact details and the enquiry form
-function contactBlock(site, lang, siteKey, { details = true, dark = false, here = '/' } = {}) {
+function contactBlock(site, lang, siteKey, { details = true, dark = false, here = '/', chips = null } = {}) {
   const t = content[lang], f = t.ui.form, c = t.contact;
   const api = !!site.formKey; // Web3Forms (web3forms.com): the key is public by design, it only routes mail to the owner's address
   const action = api ? 'https://api.web3forms.com/submit' : `mailto:${site.email}`;
@@ -344,6 +344,7 @@ function contactBlock(site, lang, siteKey, { details = true, dark = false, here 
         <label>${esc(f.phone)}<input name="phone" type="tel" autocomplete="tel" required></label>
         <label>${esc(f.email)}<input name="email" type="email" autocomplete="email"></label>
       </div>
+      ${chips ? `<fieldset class="chips form-chips"><legend>${esc(chips.legend)}</legend>${chips.list.map((x, i) => `<label class="chip"><input type="checkbox" name="sluzba-${i + 1}" value="${esc(x)}"><span>${esc(x)}</span></label>`).join('')}</fieldset>` : ''}
       <label>${esc(f.message)}<textarea name="message" rows="3" required></textarea></label>
       <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       ${api ? `<div class="h-captcha" data-captcha="true" data-lang="${lang}" data-theme="${dark ? 'dark' : 'light'}"></div>` : ''}
@@ -477,9 +478,19 @@ function servicePage(site, lang, siteKey, id) {
   const mark = (x, m0 = s.mark) => rich([].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x)))
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // IT services: situations, one supplier, security, signage and sound (texts in src/content, the `it` block)
-  let it = '';
+  let it = '', seg = '';
   if (s.cases) {
-    const { together: tg, trust: tr, av } = s;
+    const { together: tg, trust: tr, av, seg: sg } = s;
+    // pick the kind of business (radios + :has, no script needed); the answer opens below, motion.js only ticks the matching form chips
+    seg = `<section class="section" id="typ" aria-labelledby="h-seg">
+  <div class="container">
+    <h2 id="h-seg">${esc(sg.title)}</h2>
+    <p class="lead">${esc(sg.lead)}</p>
+    <fieldset class="segs" aria-labelledby="h-seg">${[...sg.cards, sg.other].map((c, i) => `<label class="seg-card"><input type="radio" name="seg" value="${i}"${c.chips ? ` data-chips="${c.chips.join(',')}"` : ''}>${c.icon ? ico(c.icon) : ico('message-circle')}<strong>${esc(c.name)}</strong><span class="seg-ex">${esc(c.examples)}</span></label>`).join('')}</fieldset>
+    <div class="seg-panels" aria-live="polite">${sg.cards.map((c, i) => `<div class="seg-panel plate" data-q="${i}"><h3>${esc(sg.panelTitle)}</h3><ul class="rows">${c.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.cta)}</a></p></div>`).join('')}<div class="seg-panel plate" data-q="${sg.cards.length}"><h3>${esc(sg.other.name)}</h3><p>${esc(sg.other.text)}</p><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.other.cta)}</a></p></div></div>
+    <p class="seg-know">${esc(sg.know[0])} <a class="textlink" href="#kontakt">${esc(sg.know[1])}</a></p>
+  </div>
+</section>`;
     it = `<section class="section" aria-labelledby="h-cases">
   <div class="container">
     <h2 id="h-cases">${esc(s.casesTitle)}</h2>
@@ -556,6 +567,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
+${seg}
 <section class="section story${id === 'net' ? ' story--flow' : ''}">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
@@ -573,7 +585,7 @@ ${it}
 ${steps}
 ${servis}
 ${reviewsSection(t, lang, lang === 'en', false)}
-${contactBlock(site, lang, siteKey, { dark: true, here })}
+${contactBlock(site, lang, siteKey, { dark: true, here, chips: s.formChips })}
 ${serviceData(site, lang, id, s.name, s.meta || `${s.lead} ${s.short}`)}`,
   };
 }

@@ -306,6 +306,180 @@ export default {
           'A meeting room with camera, microphones and display. Switch on and start talking.',
         ],
       ],
+      seg: {
+        "title": "What do you run?",
+        "lead": "Pick the closest fit. We show what usually matters most for that kind of business.",
+        "panelTitle": "What usually matters most",
+        "cta": "Advise me",
+        "know": [
+          "Already know what you need?",
+          "Tick it in the form"
+        ],
+        "cards": [
+          {
+            "name": "Accommodation and food service",
+            "examples": "guesthouses, hotels, hostels, restaurants, cafés and bars",
+            "icon": "calendar-check",
+            "chips": [
+              0,
+              3,
+              5,
+              6
+            ],
+            "items": [
+              [
+                "Guest Wi-Fi",
+                "separate from your own network"
+              ],
+              [
+                "Signage and menus",
+                "in the lobby, at reception or by the entrance"
+              ],
+              [
+                "Music",
+                "by zone, controlled from a phone"
+              ],
+              [
+                "Before the season",
+                "a check of everything that sat idle over the winter"
+              ]
+            ]
+          },
+          {
+            "name": "Health and services",
+            "examples": "clinics, surgeries, hairdressers, salons and fitness studios",
+            "icon": "hand-heart",
+            "chips": [
+              0,
+              1,
+              3,
+              5
+            ],
+            "items": [
+              [
+                "Data backups",
+                "clients, bookings and documents"
+              ],
+              [
+                "Waiting-room Wi-Fi",
+                "separate from the surgery computers"
+              ],
+              [
+                "Announcements and a screen",
+                "in the waiting room or at reception"
+              ],
+              [
+                "Accounts and access",
+                "when a colleague joins or leaves"
+              ]
+            ]
+          },
+          {
+            "name": "Offices and firms",
+            "examples": "offices, accountants, law firms, design practices and trades",
+            "icon": "laptop-minimal",
+            "chips": [
+              0,
+              1,
+              2,
+              4
+            ],
+            "items": [
+              [
+                "Computer care",
+                "updates, e-mail, Microsoft 365"
+              ],
+              [
+                "Backups",
+                "local, in the cloud, and your own cloud on a NAS"
+              ],
+              [
+                "Meeting room",
+                "camera, microphones, display"
+              ],
+              [
+                "New equipment",
+                "we choose it, set it up and hand it over ready"
+              ]
+            ]
+          },
+          {
+            "name": "Shops and premises",
+            "examples": "shops, showrooms, workshops, warehouses and small production sites",
+            "icon": "store",
+            "chips": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "items": [
+              [
+                "Network across the premises",
+                "even where the signal falls short today"
+              ],
+              [
+                "Signage with your offer",
+                "you change it from a phone or computer"
+              ],
+              [
+                "Equipment in the shop",
+                "computers and printers"
+              ],
+              [
+                "Backups",
+                "so orders and documents are not lost"
+              ]
+            ]
+          },
+          {
+            "name": "Home and self-employed",
+            "examples": "family homes, home offices and small businesses run from home",
+            "icon": "house-wifi",
+            "chips": [
+              1,
+              2,
+              3
+            ],
+            "items": [
+              [
+                "Photo and document backups",
+                "so nothing gets lost"
+              ],
+              [
+                "A new laptop",
+                "we move your data and set everything up"
+              ],
+              [
+                "Wi-Fi at home",
+                "covering the whole house"
+              ],
+              [
+                "Help when something breaks",
+                "quick and in plain language"
+              ]
+            ]
+          }
+        ],
+        "other": {
+          "name": "Something else",
+          "examples": "Not a match? Tell us what you run and what slows you down.",
+          "text": "Tell us what you run and what slows you down. We will suggest where to start.",
+          "cta": "Describe your situation"
+        }
+      },
+      formChips: {
+        "legend": "What interests you (optional)",
+        "list": [
+          "Care and support",
+          "Backups",
+          "Hardware",
+          "Network and Wi-Fi",
+          "Video conferencing",
+          "Digital signage",
+          "Audio"
+        ]
+      },
       casesTitle: "When to get in touch",
       casesLead: "It usually starts with one of these situations.",
       cases: [

@@ -926,3 +926,30 @@ main > .story + .section::before { content: none; }
   .to-top.is-shown:active { translate: 0 1px; scale: 1.04 0.94; transition-duration: var(--dur-press); }
 }
 @media (max-width: 40rem) { .js .to-top { bottom: calc(var(--space-sm) + 76px); right: var(--space-md); } } /* above the call bar */
+
+/* IT page: pick the kind of business, the answer opens below; the form has service chips */
+#h-seg + .lead { max-width: 60ch; margin-top: var(--space-md); }
+.segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; border: 0; }
+.seg-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding: var(--space-lg); cursor: pointer; background: var(--color-key-face); border: var(--rule-hair) solid var(--color-key-edge); border-radius: var(--radius-input); box-shadow: var(--shadow-key); transition: translate var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.seg-card input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.seg-card .ic { width: 32px; height: 32px; color: var(--color-accent-deep); }
+.seg-card strong { font: var(--display-weight) var(--text-xl)/1.2 var(--font-display); letter-spacing: var(--tracking-display); color: var(--color-ink); }
+.seg-ex { color: var(--color-ink-2); }
+.seg-card:hover { translate: 0 -1px; }
+.seg-card:has(input:checked) { background: var(--color-paper-3); border-color: var(--color-accent-edge); box-shadow: var(--shadow-key-press); translate: 0 2px; }
+.seg-card:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.seg-panels { margin-top: var(--space-lg); }
+.seg-panel { display: none; padding: var(--space-xl); }
+.seg-panel h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
+.seg-panel .rows { max-width: 48rem; }
+.seg-panel p:not(.actions) { max-width: 60ch; color: var(--color-ink-2); }
+.segs:has(input[value="0"]:checked) ~ .seg-panels [data-q="0"], .segs:has(input[value="1"]:checked) ~ .seg-panels [data-q="1"], .segs:has(input[value="2"]:checked) ~ .seg-panels [data-q="2"],
+.segs:has(input[value="3"]:checked) ~ .seg-panels [data-q="3"], .segs:has(input[value="4"]:checked) ~ .seg-panels [data-q="4"], .segs:has(input[value="5"]:checked) ~ .seg-panels [data-q="5"] { display: block; }
+.seg-know { margin-top: var(--space-lg); }
+@media (max-width: 60rem) { .segs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .segs { grid-template-columns: minmax(0, 1fr); } .seg-panel { padding: var(--space-lg); } }
+.form-chips legend { font-weight: 500; }
+.form .chip { display: inline-flex; font-size: var(--text-md); font-weight: 400; }
+.form .chip input { min-height: 0; padding: 0; border: 0; }
+@media (prefers-reduced-motion: no-preference) { .seg-panel { animation: seg-in var(--dur-short) var(--ease-out); } @keyframes seg-in { from { opacity: 0; translate: 0 8px; } } }
+@media (prefers-reduced-motion: reduce) { .seg-card { transition: none; } }
