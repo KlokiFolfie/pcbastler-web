@@ -43,7 +43,8 @@ Stav po 18. 12. 2026. Starý `CHANGELOG.md` je zamrznutý archív, nové zmeny i
 ### Stránky, po poradí
 - [x] PC na mieru a servis
 - [x] Siete a Wi-Fi
-- [ ] IT služby: nové sekcie sú na vetve `it-sluzby-obsah` (nie v `main`), čakajú na majiteľa (zoznamy pri paneloch a audio, vety o bezpečnosti, že nejde o kamery ani poplach)
+- [x] IT služby: nové sekcie, karty podľa typu prevádzky a chipy vo formulári sú v `main`. Čaká na majiteľa: potvrdiť zoznamy pri kartách typov, paneloch a audio a vety o bezpečnosti (VPN, hosťovská Wi-Fi, skúška obnovy záloh); kamery ani poplach sa neuvádzajú
+- [ ] Pozadia sekcií na stránkach služieb zjednotiť až keď bude obsah na všetkých stránkach (IT stránka má dlhý svetlý úsek)
 - [ ] Chytrá domácnosť
 - [ ] 3D tlač
 - [ ] Domov
