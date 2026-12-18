@@ -470,7 +470,7 @@ function servicePage(site, lang, siteKey, id) {
 </section>` : '';
   // one sentence of the story gets the yellow marker
   // "[text](it)" in a story paragraph links to that page in the same language
-  const mark = (x, m0 = s.mark) => esc(x).replace(esc(m0), (m) => `<mark>${m}</mark>`)
+  const mark = (x, m0 = s.mark) => [].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x))
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
@@ -482,7 +482,6 @@ function servicePage(site, lang, siteKey, id) {
     servis = `<section class="section section--well" id="servis" aria-labelledby="h-servis">
   <div class="container">
     <h2 id="h-servis">${esc(r.name)}</h2>
-    <p class="lead">${esc(r.lead)}</p>
     <div class="servis-story"><p class="story-open">${mark(r.story[0], r.mark)}</p><div class="story-body">${r.story.slice(1).map((x) => `<p>${mark(x, r.mark)}</p>`).join('')}</div></div>
     <h3 class="repair-how">${esc(r.listTitle)}</h3>
     <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
