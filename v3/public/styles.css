@@ -854,6 +854,7 @@ main > .story + .section::before { content: none; }
 .feat-ic { display: block; width: 36px; height: 36px; margin-bottom: var(--space-md); color: var(--color-accent-deep); }
 .feat-ic .ic { width: 100%; height: 100%; overflow: visible; }
 .feat-ic .ic * { transform-box: fill-box; transform-origin: center; }
+.feat-ic--share-nodes .x { opacity: 0; scale: 0; }
 @media (prefers-reduced-motion: no-preference) {
   .feat-ic { --d: calc(var(--i, 0) * 60ms + 160ms); transform-origin: 50% 100%; transition: translate var(--dur-snap) var(--ease-spring); }
   .features > div:hover > .feat-ic { translate: 0 -3px; }
@@ -864,17 +865,20 @@ main > .story + .section::before { content: none; }
   /* fan: one lap, and half a lap more under the pointer */
   .is-in > .feat-ic--fan .ic { animation-name: ic-spin; animation-timing-function: var(--ease-in-out); animation-duration: 900ms; }
   .features > div:hover .feat-ic--fan .ic { rotate: 180deg; }
-  /* gauge: the needle sweeps up from the left, overshoots, settles */
-  .feat-ic--gauge path:first-of-type { transform-origin: 12px 14px; }
-  .is-in > .feat-ic--gauge path:first-of-type { animation-name: ic-needle; }
-  .features > div:hover .feat-ic--gauge path:first-of-type { rotate: 14deg; }
+  /* gauge: like a car dash at start-up, the needle sweeps to the stop, falls back and settles at rest */
+  .feat-ic--gauge path:first-of-type { transform-box: view-box; transform-origin: 12px 14px; }
+  .is-in > .feat-ic--gauge path:first-of-type { animation-name: ic-needle; animation-duration: 1300ms; animation-timing-function: var(--ease-in-out); }
+  .features > div:hover .feat-ic--gauge path:first-of-type { rotate: 50deg; transition-duration: 500ms; }
   /* network: the three nodes come on one after another */
   .is-in > .feat-ic--network rect { animation-name: ic-pop; }
   .is-in > .feat-ic--network rect:nth-of-type(2) { animation-delay: calc(var(--d) + 320ms); }
   .is-in > .feat-ic--network rect:nth-of-type(1) { animation-delay: calc(var(--d) + 440ms); }
-  /* plus: turns in, quarter turn on hover */
-  .is-in > .feat-ic--circle-plus path { animation-name: ic-turn; }
-  .features > div:hover .feat-ic--circle-plus path { rotate: 90deg; }
+  /* share: the icon shrinks and more nodes join it one after another */
+  .feat-ic--share-nodes .core { transform-box: view-box; transform-origin: 12px 12px; transition: scale 420ms var(--ease-spring) calc(var(--d) + 300ms), stroke-width 420ms var(--ease-out) calc(var(--d) + 300ms); }
+  .feat-ic--share-nodes .x { transition: opacity 120ms var(--ease-out), scale 320ms var(--ease-spring); transition-delay: calc(var(--d) + 650ms + var(--n, 0) * 110ms); }
+  .is-in > .feat-ic--share-nodes .core { scale: 0.62; stroke-width: 2.42; } /* 1.5 / 0.62: the shrunk lines keep the weight of the new ones */
+  .is-in > .feat-ic--share-nodes .x { opacity: 1; scale: 1; }
+  .feat-ic--share-nodes .x2 { --n: 1; } .feat-ic--share-nodes .x3 { --n: 2; } .feat-ic--share-nodes .x4 { --n: 3; }
   /* phone: one buzz */
   .is-in > .feat-ic--smartphone .ic { animation-name: ic-buzz; animation-duration: 520ms; animation-timing-function: var(--ease-in-out); }
   /* chip: the die pulses */
@@ -887,9 +891,8 @@ main > .story + .section::before { content: none; }
   .features > div:hover .feat-ic--activity .ic { scale: 1 1.18; }
 
   @keyframes ic-spin { to { rotate: 360deg; } }
-  @keyframes ic-needle { from { rotate: -110deg; } 65% { rotate: 10deg; } }
+  @keyframes ic-needle { 0% { rotate: -165deg; animation-timing-function: var(--ease-in-out); } 45% { rotate: 75deg; animation-timing-function: var(--ease-out); } 100% { rotate: 0deg; } }
   @keyframes ic-pop { from { scale: 0; opacity: 0; } 70% { scale: 1.2; opacity: 1; } }
-  @keyframes ic-turn { from { rotate: -180deg; scale: 0.4; } }
   @keyframes ic-buzz { 20% { rotate: -9deg; } 40% { rotate: 7deg; } 60% { rotate: -5deg; } 80% { rotate: 3deg; } }
   @keyframes ic-beat { 40% { scale: 1.35; } 70% { scale: 0.92; } }
   @keyframes ic-beat-y { from { scale: 1 0.2; } 60% { scale: 1 1.15; } }
