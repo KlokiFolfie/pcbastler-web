@@ -286,12 +286,12 @@ export default {
       ],
     },
     it: {
-      perk: 'servers, backups, cloud, Microsoft 365, video conferencing, hardware',
+      perk: "hardware, network, backups, care, signage and sound",
       name: 'IT services',
       short: 'Support, backups, cloud and Microsoft 365. We also supply hardware and a meeting room with video conferencing.',
       title: 'IT services for small businesses and clinics | PC Bastler',
-      meta: 'IT for small businesses, clinics and guesthouses: hardware, local and cloud backups, Microsoft 365, video-conferencing meeting rooms and ongoing care.',
-      lead: 'Hardware, backups and Microsoft 365 for small businesses, clinics and guesthouses. We set them up and look after them, so you can get on with your work.',
+      meta: "IT for small businesses, clinics and guesthouses: hardware, a secured network, backups, ongoing care, digital signage and sound from one supplier.",
+      lead: "Hardware, network, backups and care for small businesses, clinics and guesthouses. All from us, set up so that it works together.",
       cta: 'Advise me',
       rot: 'manage, back up, secure',
       features: [
@@ -306,6 +306,121 @@ export default {
           'A meeting room with camera, microphones and display. Switch on and start talking.',
         ],
       ],
+      casesTitle: "When to get in touch",
+      cases: [
+        [
+          "You are opening a new site",
+          "We set up computers and printers, guest Wi-Fi and backups before you open. On opening day you just open the door."
+        ],
+        [
+          "The equipment is a mix and nobody knows what is where",
+          "We go through what you have, what needs replacing and what only needs updating. You get an overview and an order of steps, not a shopping list drawn up blind."
+        ],
+        [
+          "Nobody has ever tested the backups",
+          "We set up backups locally and to the cloud and show that you can restore from them. A clinic’s or an accountant’s data cannot be written again."
+        ],
+        [
+          "The person who handled IT is leaving",
+          "We collect the access details, accounts and settings and take over the care. The business stops depending on one person."
+        ],
+        [
+          "A new branch opens or the season is close",
+          "We prepare the new space the same way as the first. Before the season, guesthouses go through everything that sat idle over the winter."
+        ],
+        [
+          "Meetings keep breaking up on video calls",
+          "A meeting room with a camera, microphones and a display, where you switch on and talk. Everyone around the table can hear everyone."
+        ]
+      ],
+      together: {
+        "title": "Everything from one supplier",
+        "open": "Hardware, network, backups and care should work as one whole.",
+        "mark": "work as one whole",
+        "body": [
+          "Buy the computers in one shop, leave the Wi-Fi to another company and the backups to a third, and each solves its own part. Nobody owns what sits between them. The printer cannot see the network, a new laptop never makes it into the backup, and when something breaks the suppliers point at each other.",
+          "When we set it up, we choose things that fit together and configure them in one go. You do not assemble or reconcile anything. When something fails, you call one number.",
+          "It saves time and budget. You do not buy a device that does not suit the rest, and you do not pay several firms for failing to agree."
+        ],
+        "points": [
+          "Everything works together",
+          "One number to call",
+          "Time and budget"
+        ]
+      },
+      trust: {
+        "title": "IT security is part of a good reputation",
+        "lead": "A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When a company’s computers get locked or a fraudulent message goes out from its e-mail, customers and the owner both remember.",
+        "layers": [
+          [
+            "Up-to-date hardware and software",
+            "A computer without updates is the easiest way in. We replace what no longer gets patches and keep the rest current."
+          ],
+          [
+            "A secured network",
+            "Guests get their own Wi-Fi, separate from your devices, and you reach the company from outside through a VPN."
+          ],
+          [
+            "Backups that work",
+            "Local and in the cloud, with a demonstration that restoring works."
+          ],
+          [
+            "Regular care",
+            "Updates, accounts and access do not pile up. When an employee leaves, their access ends."
+          ]
+        ],
+        "note": "Total security does not exist. We do what lowers the risk and shortens the time when something breaks."
+      },
+      av: {
+        "title": "Digital signage and sound",
+        "lead": "Guests notice right away that someone looks after the place. We set up digital signage and sound and connect them to your network.",
+        "blocks": [
+          {
+            "name": "Digital signage",
+            "rows": [
+              [
+                "Reception",
+                "notices, opening hours, who is where"
+              ],
+              [
+                "Lobby",
+                "welcome, programme, tips for trips"
+              ],
+              [
+                "Restaurant and bar",
+                "daily menu and specials"
+              ],
+              [
+                "Shop or venue",
+                "an offer you change by the day"
+              ]
+            ],
+            "note": "You change the content yourself from a phone or computer. We choose the display, mount, wiring and the content software."
+          },
+          {
+            "name": "Audio",
+            "rows": [
+              [
+                "Music",
+                "in the lobby, restaurant and on the terrace, each zone separately"
+              ],
+              [
+                "Meeting room",
+                "microphones and speakers for video calls"
+              ],
+              [
+                "Announcements",
+                "in a waiting room or at reception"
+              ],
+              [
+                "Control",
+                "from a phone or a wall controller"
+              ]
+            ],
+            "note": "We place the speakers to suit the room so the sound is even and does not drown out conversation."
+          }
+        ]
+      },
       stepsTitle: 'How it goes',
       steps: [
         ['Advice', 'You tell us what slows you down and what you use today. We suggest where to start.'],

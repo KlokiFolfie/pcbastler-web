@@ -278,12 +278,12 @@ export default {
       ],
     },
     it: {
-      perk: 'servery, zálohy, cloud, Microsoft 365, videokonference, technika',
+      perk: "technika, síť, zálohy, správa, panely a zvuk",
       name: 'IT služby',
       short: 'Správa, zálohy, cloud a Microsoft 365. Dodáme i techniku a zasedačku s videokonferencí.',
       title: 'IT služby pro malé firmy a ordinace | PC Bastler',
-      meta: 'IT pro malé firmy, ordinace a penziony: technika, zálohy lokálně i do cloudu, Microsoft 365, zasedačky s videokonferencí a správa.',
-      lead: 'Technika, zálohy a Microsoft 365 pro malé firmy, ordinace a penziony. Nastavíme je a staráme se o ně, abyste se mohli věnovat své práci.',
+      meta: "IT pro malé firmy, ordinace a penziony: technika, bezpečná síť, zálohy, správa, digitální panely a ozvučení od jednoho dodavatele.",
+      lead: "Technika, síť, zálohy a správa pro malé firmy, ordinace a penziony. Všechno od nás, nastavené tak, aby to spolu fungovalo.",
       cta: 'Poraďte mi',
       rot: 'spravíme, zálohujeme, zabezpečíme',
       features: [
@@ -295,6 +295,121 @@ export default {
         ['Technika a vybavení', 'Počítače, notebooky, monitory i sítě: dodáme, nastavíme a předáme hotové.'],
         ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit.'],
       ],
+      casesTitle: "Kdy se nám ozvat",
+      cases: [
+        [
+          "Otevíráte novou provozovnu",
+          "Zařídíme počítače a tiskárny, Wi-Fi pro hosty i zálohy ještě před otevřením. V den otevření stačí odemknout."
+        ],
+        [
+          "Technika je promíchaná a nikdo neví, co kde je",
+          "Projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, ne nákupní seznam naslepo."
+        ],
+        [
+          "Zálohy nikdo nikdy nezkoušel",
+          "Nastavíme zálohy lokálně i do cloudu a ukážeme, že se z nich dá obnovit. Data ordinace nebo účetnictví se znovu napsat nedají."
+        ],
+        [
+          "Odchází člověk, který řešil IT",
+          "Posbíráme přístupy, účty a nastavení a převezmeme péči. Firma přestane záviset na jednom člověku."
+        ],
+        [
+          "Přibývá pobočka nebo se blíží sezóna",
+          "Nový prostor připravíme stejně jako ten první. Penziony před sezónou projdou všechno, co přes zimu stálo."
+        ],
+        [
+          "Porady se na videohovoru trhají",
+          "Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit. Slyší se všichni kolem stolu."
+        ]
+      ],
+      together: {
+        "title": "Všechno od jednoho dodavatele",
+        "open": "Technika, síť, zálohy a správa mají fungovat jako jeden celek.",
+        "mark": "fungovat jako jeden celek",
+        "body": [
+          "Když počítače koupíte v jednom obchodě, Wi-Fi nechá dělat jiná firma a zálohy ještě další, každý vyřeší svou část. To, co je mezi nimi, nikdo nevlastní. Tiskárna nevidí síť, nový notebook se do zálohy nedostane a při poruše si dodavatelé ukazují jeden na druhého.",
+          "Když to zařídíme my, vybereme věci tak, aby k sobě seděly, a nastavíme je v jednom kroku. Nemusíte nic skládat ani slaďovat. Při poruše zavoláte na jedno číslo.",
+          "Šetří to čas i rozpočet. Nekoupíte zařízení, které se nehodí ke zbytku, a neplatíte více firem za to, že se neuměly domluvit."
+        ],
+        "points": [
+          "Věci spolu fungují",
+          "Jedno číslo na zavolání",
+          "Čas i rozpočet"
+        ]
+      },
+      trust: {
+        "title": "IT bezpečnost patří k dobré pověsti",
+        "lead": "Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě zamknou počítače nebo z jejího e-mailu odejde podvodná zpráva, zapamatuje si to zákazník i majitel.",
+        "layers": [
+          [
+            "Aktuální technika a software",
+            "Počítač bez aktualizací je nejsnazší cesta dovnitř. Měníme to, co už nedostává záplaty, a ostatní držíme aktuální."
+          ],
+          [
+            "Zabezpečená síť",
+            "Hosté mají vlastní Wi-Fi oddělenou od vašich zařízení a do firmy se zvenčí dostanete přes VPN."
+          ],
+          [
+            "Zálohy, které fungují",
+            "Lokálně i do cloudu, s ukázkou, že se dají obnovit."
+          ],
+          [
+            "Pravidelná správa",
+            "Aktualizace, účty a přístupy se nehromadí. Když odejde zaměstnanec, jeho přístupy zaniknou."
+          ]
+        ],
+        "note": "Stoprocentní bezpečnost neexistuje. Děláme to, co snižuje riziko a zkracuje čas, když se něco pokazí."
+      },
+      av: {
+        "title": "Digitální panely a zvuk",
+        "lead": "Host hned pozná, že se o provoz někdo stará. Připravíme digitální panely i ozvučení a připojíme je do vaší sítě.",
+        "blocks": [
+          {
+            "name": "Digitální panely",
+            "rows": [
+              [
+                "Recepce",
+                "oznámení, ordinační hodiny, kdo kam"
+              ],
+              [
+                "Lobby",
+                "vítejte, program, tipy na výlety"
+              ],
+              [
+                "Restaurace a bar",
+                "denní menu a akce"
+              ],
+              [
+                "Provozovna",
+                "nabídka, kterou měníte podle dne"
+              ]
+            ],
+            "note": "Obsah měníte sami z mobilu nebo počítače. My vybereme displej, držák, zapojení a program na správu obsahu."
+          },
+          {
+            "name": "Audio technika",
+            "rows": [
+              [
+                "Hudba",
+                "v lobby, restauraci i na terase, v každé zóně zvlášť"
+              ],
+              [
+                "Zasedačka",
+                "mikrofony a reproduktory pro videohovory"
+              ],
+              [
+                "Hlášení",
+                "v čekárně nebo na recepci"
+              ],
+              [
+                "Ovládání",
+                "z mobilu nebo ovladačem na zdi"
+              ]
+            ],
+            "note": "Reproduktory rozmístíme podle prostoru, aby hrály rovnoměrně a nerušily rozhovor."
+          }
+        ]
+      },
       stepsTitle: 'Jak to probíhá',
       steps: [
         ['Porada', 'Řeknete nám, co vás zdržuje a co ve firmě používáte. Navrhneme, čím začít.'],

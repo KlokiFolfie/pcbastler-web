@@ -457,8 +457,9 @@ const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com
 // brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
 const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
-const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'] };
-const featuresOf = (s, id) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}">${featureIcons[id] ? `<span class="feat-ic feat-ic--${featureIcons[id][i]}">${ico(featureIcons[id][i])}</span>` : ''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
+const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'] };
+// a row of cards with a line icon, a heading and a sentence; the IT page reuses it for its six situations (3 per row)
+const featuresOf = (s, id, list = s.features, icons = featureIcons[id], cls = '') => `<div class="features${cls}">${list.map(([a, b], i) => `<div data-reveal style="--i:${i}">${icons ? `<span class="feat-ic feat-ic--${icons[i]}">${ico(icons[i])}</span>` : ''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
@@ -472,6 +473,39 @@ function servicePage(site, lang, siteKey, id) {
   // "[text](it)" in a story paragraph links to that page in the same language
   const mark = (x, m0 = s.mark) => [].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x))
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
+  // IT services: situations, one supplier, security, signage and sound (texts in src/content, the `it` block)
+  let it = '';
+  if (s.cases) {
+    const { together: tg, trust: tr, av } = s;
+    it = `<section class="section" aria-labelledby="h-cases">
+  <div class="container">
+    <h2 id="h-cases">${esc(s.casesTitle)}</h2>
+    ${featuresOf(s, id, s.cases, ['store', 'cpu', 'database-backup', 'lock-keyhole', 'calendar-check', 'users'], ' features--3')}
+  </div>
+</section>
+<section class="section" aria-labelledby="h-together">
+  <div class="container">
+    <h2 id="h-together">${esc(tg.title)}</h2>
+    <div class="servis-story"><p class="story-open">${mark(tg.open, tg.mark)}</p><div class="story-body">${tg.body.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
+    <ul class="fixes">${tg.points.map((x, i) => `<li class="plate">${ico(['network', 'phone', 'clock'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="section on-dark" aria-labelledby="h-trust">
+  <div class="container">
+    <h2 id="h-trust">${esc(tr.title)}</h2>
+    <p class="lead trust-lead">${esc(tr.lead)}</p>
+    ${stepsList(tr.layers, 'h3')}
+    <p class="muted trust-note">${esc(tr.note)}</p>
+  </div>
+</section>
+<section class="section" aria-labelledby="h-av">
+  <div class="container">
+    <h2 id="h-av">${esc(av.title)}</h2>
+    <p class="lead">${esc(av.lead)}</p>
+    <div class="sheets">${av.blocks.map((b, i) => `<div class="sheet"><div class="sheet-head">${ico(['tv-minimal', 'speaker'][i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="muted">${esc(b.note)}</p></div>`).join('')}</div>
+  </div>
+</section>`;
+  }
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
@@ -531,6 +565,7 @@ function servicePage(site, lang, siteKey, id) {
     ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>
+${it}
 ${steps}
 ${servis}
 ${reviewsSection(t, lang, lang === 'en', false)}
