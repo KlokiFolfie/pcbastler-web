@@ -390,7 +390,7 @@ const reviewsSection = (t, lang, showEn, dark = true) => `
     <h2 id="h-reviews">${esc(t.ui.reviews)}</h2>
     ${ratingLine(lang)}
     <div class="rv">
-      <ol class="rv-list">${reviews.map((r) => `<li><figure><blockquote lang="${showEn ? 'en' : r.lang}"><p><span class="rv-full">${esc(showEn ? r.en : r.text)}</span><span class="rv-typed" aria-hidden="true"><span class="t-done"></span><span class="rv-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(showEn ? r.en : r.text)}</span></span></p></blockquote><figcaption class="cite">${esc(r.author)}${showEn ? ` <span class="muted">(${esc(t.ui.translated[r.lang])})</span>` : ''}</figcaption></figure></li>`).join('')}</ol>
+      <ol class="rv-list">${reviews.map((r) => `<li><figure><blockquote lang="${showEn ? 'en' : r.lang}"><p><span class="rv-full">${esc(showEn ? r.en : r.text)}</span><span class="rv-typed" aria-hidden="true"><span class="t-done"></span><span class="rv-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(showEn ? r.en : r.text)}</span></span></p></blockquote><figcaption class="cite">${esc(r.author)}${showEn && r.lang !== 'en' ? ` <span class="muted">(${esc(t.ui.translated[r.lang])})</span>` : ''}</figcaption></figure></li>`).join('')}</ol>
       <div class="dots">${reviews.map((r, i) => `<button class="dot" type="button" data-go="${i}" aria-label="${esc(r.author)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
     </div>
   </div>

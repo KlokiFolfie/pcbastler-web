@@ -56,4 +56,29 @@ export const reviews = [
     text: 'Mohu jen doporučit, tento člověk si umí vážit zákazníků vše s vámi probere pomůže vám, zaveze a napojí pc až k vám domů, komunikace v pohodě nemohu si stěžovat',
     en: 'I can only recommend him. He knows how to value customers, goes through everything with you, helps, delivers and sets the PC up right at your home. Communication is great, no complaints.',
   },
+  {
+    author: 'Ondřej B.', lang: 'cs',
+    text: 'Potřeboval jsem poštelovat počítač, jelikož profesionální servis to nedokázal za 3 dny a vráceno bez opravy. Tak jsem vyzkoušel PC BASTLER. Lepší služby jsem ještě neviděl! Ochotný si pro PC přijel, počítač byl opraven za velmi krátkou dobu a vše funguje naprosto bez problému a v pořádku. Tento servis pouze a jenom doporučuji, seriozní jednání a velice super přístup!',
+    en: 'I needed my PC tuned because a professional service couldn’t do it in 3 days and returned it unfixed. So I tried PC BASTLER. I have never seen better service! He came to pick up the PC himself, it was repaired very quickly and everything works perfectly. I only and entirely recommend this service: serious dealing and a really great approach!',
+  },
+  {
+    author: 'Lukáš V.', lang: 'cs',
+    text: 'Zdravím, můžu jen a jen doporučit, jak komunikace ohledně PC, tak komunikace ohledně komponentů a dokonce skvělá domluva i doručení. PC byl k vánocům a vše se stihlo, syn je velice spokojený, takže za mě super a vše bez problémů. DOPORUČUJI',
+    en: 'Hello, I can only recommend them: communication about the PC, communication about components, and even great arrangement and delivery. The PC was for Christmas and everything was on time, my son is very happy, so great from my side and no problems at all. RECOMMENDED',
+  },
+  {
+    author: 'Anna G.', lang: 'en',
+    text: 'I needed a charger for an older Mac, and I was desperate. Then a friend who has a friend has another friend who knows someone from PC Bastler sent me a text, suddenly I got an offer and within days I had the product at home. The gentlemen on the phone was a pro and surely knows how to handle customers with difficult asks. He got the product from somewhere and now we get to use the older Mac instead of throwing it away. Prompt, very professional. Customer service as it should be. Thanks again!',
+    en: 'I needed a charger for an older Mac, and I was desperate. Then a friend who has a friend has another friend who knows someone from PC Bastler sent me a text, suddenly I got an offer and within days I had the product at home. The gentlemen on the phone was a pro and surely knows how to handle customers with difficult asks. He got the product from somewhere and now we get to use the older Mac instead of throwing it away. Prompt, very professional. Customer service as it should be. Thanks again!',
+  },
+  {
+    author: 'Sébastien S.', lang: 'en',
+    text: 'Great and fast service! I do recommend to anybody who will face whatever issue with their computer, this is the right place! Thank you so much for solving my broken display in such short time and efficiency. AMAZING',
+    en: 'Great and fast service! I do recommend to anybody who will face whatever issue with their computer, this is the right place! Thank you so much for solving my broken display in such short time and efficiency. AMAZING',
+  },
+  {
+    author: 'Jakub T.', lang: 'sk',
+    text: 'Pri delide teploty klesli z maximalnych 85° na 70°, vetrak nehuci, odporucam',
+    en: 'After the delid, temperatures dropped from a maximum of 85° to 70°, and the fan is quiet. Recommended.',
+  },
 ];
