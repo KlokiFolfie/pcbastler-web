@@ -307,6 +307,7 @@ export default {
         ],
       ],
       casesTitle: "When to get in touch",
+      casesLead: "It usually starts with one of these situations.",
       cases: [
         [
           "You are opening a new site",
@@ -317,8 +318,8 @@ export default {
           "We go through what you have, what needs replacing and what only needs updating. You get an overview and an order of steps, not a shopping list drawn up blind."
         ],
         [
-          "Nobody has ever tested the backups",
-          "We set up backups locally and to the cloud and show that you can restore from them. A clinic’s or an accountant’s data cannot be written again."
+          "Guests complain about the Wi-Fi",
+          "We cover the whole building and keep the guest network apart from yours. In season it holds up with a full house."
         ],
         [
           "The person who handled IT is leaving",
@@ -335,7 +336,7 @@ export default {
       ],
       together: {
         "title": "Everything from one supplier",
-        "open": "Hardware, network, backups and care should work as one whole.",
+        "open": "Behind most of these situations sits the same thing: hardware, network and backups from different people that nobody tied together. They should work as one whole.",
         "mark": "work as one whole",
         "body": [
           "Buy the computers in one shop, leave the Wi-Fi to another company and the backups to a third, and each solves its own part. Nobody owns what sits between them. The printer cannot see the network, a new laptop never makes it into the backup, and when something breaks the suppliers point at each other.",
@@ -350,7 +351,7 @@ export default {
       },
       trust: {
         "title": "IT security is part of a good reputation",
-        "lead": "A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When a company’s computers get locked or a fraudulent message goes out from its e-mail, customers and the owner both remember.",
+        "lead": "When things work together, they can also be protected properly. And customers and patients now expect it of you. A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When a company’s computers get locked or a fraudulent message goes out from its e-mail, customers and the owner both remember.",
         "layers": [
           [
             "Up-to-date hardware and software",
@@ -373,7 +374,7 @@ export default {
       },
       av: {
         "title": "Digital signage and sound",
-        "lead": "Guests notice right away that someone looks after the place. We set up digital signage and sound and connect them to your network.",
+        "lead": "With the basics in order, you can add what guests see and hear. They notice right away that someone looks after the place. We set up digital signage and sound and connect them to your network.",
         "blocks": [
           {
             "name": "Digital signage",

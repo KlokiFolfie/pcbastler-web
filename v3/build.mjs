@@ -483,7 +483,8 @@ function servicePage(site, lang, siteKey, id) {
     it = `<section class="section" aria-labelledby="h-cases">
   <div class="container">
     <h2 id="h-cases">${esc(s.casesTitle)}</h2>
-    ${featuresOf(s, id, s.cases, ['store', 'cpu', 'database-backup', 'lock-keyhole', 'calendar-check', 'users'], ' features--3')}
+    <p class="lead">${esc(s.casesLead)}</p>
+    ${featuresOf(s, id, s.cases, ['store', 'cpu', 'router', 'lock-keyhole', 'calendar-check', 'users'], ' features--3')}
   </div>
 </section>
 <section class="section" aria-labelledby="h-together">
@@ -493,7 +494,7 @@ function servicePage(site, lang, siteKey, id) {
     <ul class="fixes">${tg.points.map((x, i) => `<li class="plate">${ico(['network', 'phone', 'clock'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
   </div>
 </section>
-<section class="section on-dark" aria-labelledby="h-trust">
+<section class="section" aria-labelledby="h-trust">
   <div class="container">
     <h2 id="h-trust">${esc(tr.title)}</h2>
     <p class="lead trust-lead">${esc(tr.lead)}</p>

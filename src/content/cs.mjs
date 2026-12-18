@@ -296,6 +296,7 @@ export default {
         ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit.'],
       ],
       casesTitle: "Kdy se nám ozvat",
+      casesLead: "Většinou to začne jednou z těchto situací.",
       cases: [
         [
           "Otevíráte novou provozovnu",
@@ -306,8 +307,8 @@ export default {
           "Projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, ne nákupní seznam naslepo."
         ],
         [
-          "Zálohy nikdo nikdy nezkoušel",
-          "Nastavíme zálohy lokálně i do cloudu a ukážeme, že se z nich dá obnovit. Data ordinace nebo účetnictví se znovu napsat nedají."
+          "Hosté si stěžují na Wi-Fi",
+          "Pokryjeme celý objekt a hostovskou síť oddělíme od vaší. V sezóně to vydrží i plný dům."
         ],
         [
           "Odchází člověk, který řešil IT",
@@ -324,7 +325,7 @@ export default {
       ],
       together: {
         "title": "Všechno od jednoho dodavatele",
-        "open": "Technika, síť, zálohy a správa mají fungovat jako jeden celek.",
+        "open": "Za většinou těchto situací stojí totéž: technika, síť a zálohy od různých lidí, které nikdo nesladil. Mají fungovat jako jeden celek.",
         "mark": "fungovat jako jeden celek",
         "body": [
           "Když počítače koupíte v jednom obchodě, Wi-Fi nechá dělat jiná firma a zálohy ještě další, každý vyřeší svou část. To, co je mezi nimi, nikdo nevlastní. Tiskárna nevidí síť, nový notebook se do zálohy nedostane a při poruše si dodavatelé ukazují jeden na druhého.",
@@ -339,7 +340,7 @@ export default {
       },
       trust: {
         "title": "IT bezpečnost patří k dobré pověsti",
-        "lead": "Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě zamknou počítače nebo z jejího e-mailu odejde podvodná zpráva, zapamatuje si to zákazník i majitel.",
+        "lead": "Když věci fungují spolu, dají se i pořádně chránit. A dnes to od vás čekají zákazníci i pacienti. Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě zamknou počítače nebo z jejího e-mailu odejde podvodná zpráva, zapamatuje si to zákazník i majitel.",
         "layers": [
           [
             "Aktuální technika a software",
@@ -362,7 +363,7 @@ export default {
       },
       av: {
         "title": "Digitální panely a zvuk",
-        "lead": "Host hned pozná, že se o provoz někdo stará. Připravíme digitální panely i ozvučení a připojíme je do vaší sítě.",
+        "lead": "Když je základ v pořádku, dá se přidat i to, co host vidí a slyší. Host hned pozná, že se o provoz někdo stará. Připravíme digitální panely i ozvučení a připojíme je do vaší sítě.",
         "blocks": [
           {
             "name": "Digitální panely",

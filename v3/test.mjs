@@ -13,7 +13,12 @@ for (const domain of ['pcbastler.sk', 'pcbastler.cz']) {
   for (const page of pages) {
     const file = join(root, page), html = readFileSync(file, 'utf8');
     if (/undefined|\[object Object\]/.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) bad.push(`${file}: "undefined" in the page`);
-    if (html.includes('<mark>')) marked++;
+    if (html.includes('<mark>')) {
+      marked++;
+      // background rhythm of a service page: one dark band in the body ("how it goes"), the rest light (web-pravidla.md)
+      const bands = (html.match(/class="section on-dark"/g) || []).length;
+      if (bands !== 1) bad.push(`${file}: ${bands} dark bands in the body, expected exactly 1`);
+    }
     // the SK form must post to Web3Forms; without the key it silently falls back to mailto:
     if (domain === 'pcbastler.sk' && html.includes('<form class="form"') && !html.includes('action="https://api.web3forms.com/submit"')) bad.push(`${file}: form does not post to Web3Forms`);
     const links = [...html.matchAll(/(?:href|src)="([^"#?]+)/g)].map((m) => m[1]).filter((u) => !/^[a-z]+:/.test(u));
