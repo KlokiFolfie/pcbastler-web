@@ -345,3 +345,9 @@ document.querySelectorAll('.segs input[data-chips]').forEach((r) => r.addEventLi
   const picked = r.dataset.chips.split(',');
   document.querySelectorAll('.form-chips input').forEach((c, i) => { c.checked = picked.includes(String(i)); });
 }));
+// small screens: the answer opens below all cards, so bring it into view (instant when motion is reduced)
+document.querySelectorAll('.segs input').forEach((r) => r.addEventListener('change', () => {
+  if (!matchMedia('(max-width: 60rem)').matches) return;
+  const p = document.querySelector(`.seg-panel[data-q="${r.value}"]`);
+  if (p) p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+}));

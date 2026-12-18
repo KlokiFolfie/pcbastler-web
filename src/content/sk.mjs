@@ -603,7 +603,6 @@ export default {
         'Pre malé firmy, ambulancie, reštaurácie, penzióny a menšie hotely dodáme a nastavíme techniku, zavedieme zálohy lokálne aj do cloudu, pripravíme Microsoft 365 či zasadačku s videokonferenciou. Potom sa staráme o údržbu, aktualizácie a prístupy a pomôžeme, keď sa niečo pokazí.',
         'Poctivá starostlivosť nie je veľmi vidieť. Jedného dňa si len všimnete, že sa vás už nikto nepýta na tlačiareň.',
         'Pomáhame aj domácnostiam, so zálohou fotiek či novým notebookom pre rodičov.',
-        'Opíšte nám vo formulári jednu vec, ktorá vás zdržiava najviac. Od nej začneme, nezáväzne.',
       ],
     },
   },

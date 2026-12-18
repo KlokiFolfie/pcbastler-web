@@ -610,7 +610,6 @@ export default {
         'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and cloud backups in place, and prepare Microsoft 365 or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
         'Good care is not very visible. One day you simply notice that nobody asks you about the printer any more.',
         'We help households too, with photo backups or a new laptop for your parents.',
-        'Use the form to describe the one thing that slows you down most. We will start there, with no obligation.',
       ],
     },
   },

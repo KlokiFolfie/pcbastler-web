@@ -939,6 +939,7 @@ main > .story + .section::before { content: none; }
 .seg-card:has(input:checked) { background: var(--color-paper-3); border-color: var(--color-accent-edge); box-shadow: var(--shadow-key-press); translate: 0 2px; }
 .seg-card:has(input:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .seg-panels { margin-top: var(--space-lg); }
+.seg-panel { scroll-margin-top: 5rem; }
 .seg-panel { display: none; padding: var(--space-xl); }
 .seg-panel h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
 .seg-panel .rows { max-width: 48rem; }

@@ -599,7 +599,6 @@ export default {
         'Pro malé firmy, ordinace, restaurace, penziony a menší hotely dodáme a nastavíme techniku, zavedeme zálohy lokálně i do cloudu, připravíme Microsoft 365 nebo zasedačku s videokonferencí. Potom se staráme o údržbu, aktualizace a přístupy a pomůžeme, když se něco pokazí.',
         'Poctivá péče není moc vidět. Jednoho dne si jen všimnete, že se vás už nikdo neptá na tiskárnu.',
         'Pomáháme i domácnostem, se zálohou fotek nebo novým notebookem pro rodiče.',
-        'Popište nám ve formuláři jednu věc, která vás zdržuje nejvíc. Od ní začneme, nezávazně.',
       ],
     },
   },
