@@ -360,6 +360,14 @@ export default {
               [
                 "Účty a přístupy",
                 "když přijde nebo odejde kolega"
+              ],
+              [
+                "IT technika a vybavení",
+                "počítače, tiskárny a čtečky pro ordinaci nebo salon"
+              ],
+              [
+                "Zasedačka s videokonferencí",
+                "kamera, mikrofony a displej na porady a školení"
               ]
             ]
           },

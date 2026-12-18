@@ -371,6 +371,14 @@ export default {
               [
                 "Accounts and access",
                 "when a colleague joins or leaves"
+              ],
+              [
+                "IT equipment",
+                "computers, printers and readers for a surgery or salon"
+              ],
+              [
+                "Meeting room with video calls",
+                "camera, microphones and a display for meetings and training"
               ]
             ]
           },
