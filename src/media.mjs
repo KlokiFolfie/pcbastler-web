@@ -81,4 +81,44 @@ export const reviews = [
     text: 'Pri delide teploty klesli z maximalnych 85° na 70°, vetrak nehuci, odporucam',
     en: 'After the delid, temperatures dropped from a maximum of 85° to 70°, and the fan is quiet. Recommended.',
   },
+  {
+    author: 'Martin Š.', lang: 'sk',
+    text: 'Dal by som aj viac hviezdičiek ako 5, ale nedá sa. Ďakujem za rýchlu komunikáciu, super prístup a splnenie všetkých požiadaviek. A hlavne za vyriešenie RTX 3060ti v dobe, keď sú grafiky totálne nedostupné. Odporúčam všetkými desiatimi.',
+    en: 'I’d give more than 5 stars if I could. Thank you for the fast communication, great approach and meeting all my requirements. Above all, for getting me an RTX 3060 Ti when graphics cards were completely unavailable. I recommend them wholeheartedly.',
+  },
+  {
+    author: 'Mikuláš J.', lang: 'cs',
+    text: 'Dlouho jsem měl problém s grafikou. Po několika neúspěšných pokusech o softwarovou opravu mi došly nápady. Po vysvětlení mého problému mi bylo obratem doporučeno flashnout VBIOS grafiky. PC Bastler dodal detailní návod včetně odpovědí na nejasnosti. A asi po půl roce mám konečně grafiku 100% funkční. Moc díky za profesionální přístup a za rychlé vyřešení mého problému.',
+    en: 'I had a problem with my graphics card for a long time. After several failed software fixes I ran out of ideas. Once I explained the problem, they immediately advised flashing the card’s VBIOS. PC Bastler supplied detailed instructions and answered my questions. After about half a year the card finally works 100%. Many thanks for the professional approach and the quick solution.',
+  },
+  {
+    author: 'Martin T.', lang: 'sk',
+    text: 'Vyborny pristup, komunikacia a excelentny delid! Stary dedusko Core i7-3770 si tika na 4.7 GHz stabilne pri teplote 65°C v Prime95. Odporucam.',
+    en: 'Excellent approach, communication and an excellent delid! My old Core i7-3770 now runs stable at 4.7 GHz at 65 °C in Prime95. Recommended.',
+  },
+  {
+    author: 'Janyck P.', lang: 'sk',
+    text: 'Ochota, odbornosť, trpezlivosť, čas komunikovať a vysvetľovať veci a otázky, snaha naozaj pomôcť zákazníkovi a snaha vybrať/zostaviť PC na mieru pre zákazníka a jeho potreby. Môžem len odporučiť.',
+    en: 'Willingness, expertise, patience, time to communicate and explain things and answer questions, a real effort to help the customer and to choose and build a PC tailored to their needs. I can only recommend.',
+  },
+  {
+    author: 'Adam V.', lang: 'sk',
+    text: 'Vrelo odporúčam firmu PC Bastler, každému kto uvažuje o zložení PC na mieru. Veľmi ochotne poradili s výberom komponentov, konzultovali všetky moje požiadavky a zahrnuli ich do finálnej zostavy. Zostava bola presne podľa mojich očakávaní, veľmi pekne ďakujem za zostavu a profesionálny prístup.',
+    en: 'I warmly recommend PC Bastler to anyone thinking about a custom PC. They happily advised on the choice of components, discussed all my requirements and built them into the final build. The PC was exactly what I expected. Thank you very much for the build and the professional approach.',
+  },
+  {
+    author: 'Ivan H.', lang: 'sk',
+    text: '[…] Jednali so mnou maximalne profesionalne a hlavne promptne. Vysledok je ten, ze teploty processora sa znizili o 40c a pocitac teraz slape ako hodiny. Tento servis a poradenstvo mozem len odporucit. Faktura za sluzbu ako zaruka je samozrejmostou.',
+    en: '[…] They dealt with me extremely professionally and, above all, promptly. The result is that CPU temperatures dropped by 40 °C and the computer now runs like clockwork. I can only recommend this service and advice. An invoice for the work as a guarantee goes without saying.',
+  },
+  {
+    author: 'Rastislav M.', lang: 'sk',
+    text: 'Skvely pristup, servis, ochota, poradentstvo a samozrejme nakoniec vyborne odvedena praca. Urcite doporucujem kazdemu, kto zvazuje kupu novej PC zostavy.',
+    en: 'Great approach, service, willingness, advice and, of course, excellent work in the end. I definitely recommend it to anyone considering a new PC build.',
+  },
+  {
+    author: 'Matúš B.', lang: 'sk',
+    text: 'Odporúčam. Nenatrafil som na žiadne negatíva. Prístup, služby, ceny a komunikácia na jednotku. 10/10',
+    en: 'Recommended. I came across no negatives. Approach, services, prices and communication are all top. 10/10',
+  },
 ];

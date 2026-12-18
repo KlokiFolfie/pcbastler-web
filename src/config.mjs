@@ -50,6 +50,6 @@ export const sites = {
 
 // Facebook and Google summary (checked 6 Dec 2026; refresh by hand from the profiles)
 export const ratings = {
-  facebook: { url: 'https://www.facebook.com/PCBastlerSK/reviews', pct: 100, count: 40 },
+  facebook: { url: 'https://www.facebook.com/PCBastlerSK/reviews', pct: 100, count: 42 },
   google: { url: 'https://www.google.com/maps/search/PC+Bastler+Hrub%C3%A1+Bor%C5%A1a', score: '5,0', count: 13 },
 };
