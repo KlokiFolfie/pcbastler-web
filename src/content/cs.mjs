@@ -101,7 +101,7 @@ export default {
       short: "Počítač složený na vaši práci nebo hry, s 3letou zárukou. Když se něco pokazí, opravíme to u nás.",
       title: "PC na míru s 3letou zárukou a servis | PC Bastler",
       meta: "PC na míru s 3letou zárukou, upgrady a opravy počítačů, notebooků a mobilů. Složíme a několik hodin testujeme. Slovensko a Česko.",
-      lead: "Řekněte nám, co na počítači děláte. Složíme ho, několik hodin ho zatěžujeme v testu a dáme na něj tři roky záruky. Pokažený počítač, notebook nebo mobil opravíme také.",
+      lead: "Řekněte nám, co od nového počítače očekáváte. Navrhneme ho z kvalitních a spolehlivých komponent, složíme ho a několik hodin ho zatěžujeme v náročných testech. A protože si za svou prací stojíme, na komponenty i práci dostanete 3letou záruku. Pokažený počítač, notebook nebo mobil opravíme také.",
       cta: "Navrhnout mi PC",
       repairLink: "Potřebuji opravu",
       features: [
