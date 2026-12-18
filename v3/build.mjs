@@ -510,14 +510,14 @@ function servicePage(site, lang, siteKey, id) {
     <h2 id="h-trust">${esc(tr.title)}</h2>
     <p class="lead trust-lead">${esc(tr.lead)}</p>
     ${stepsList(tr.layers, 'h3')}
-    <p class="muted trust-note">${esc(tr.note)}</p>
+    <p class="trust-note">${esc(tr.note)}</p>
   </div>
 </section>
 <section class="section" aria-labelledby="h-av">
   <div class="container">
     <h2 id="h-av">${esc(av.title)}</h2>
     <p class="lead">${esc(av.lead)}</p>
-    <div class="sheets">${av.blocks.map((b, i) => `<div class="sheet"><div class="sheet-head">${ico(['tv-minimal', 'speaker'][i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="muted">${esc(b.note)}</p></div>`).join('')}</div>
+    <div class="sheets sheets--av">${av.blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(['tv-minimal', 'speaker'][i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="muted">${esc(b.note)}</p></div>`).join('')}</div>
   </div>
 </section>`;
   }
