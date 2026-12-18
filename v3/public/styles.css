@@ -980,3 +980,6 @@ main > .story + .section::before { content: none; }
 .form-chips .chip:hover span { background: var(--color-plate); }
 .form-chips .chip input:checked + span { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent-edge); box-shadow: none; translate: 0; }
 .on-dark .tip-bubble { outline: 1px solid rgba(255, 255, 255, 0.22); outline-offset: -1px; }
+/* IT page cases: icon, title and text sit on shared rows, so texts start on one line even when a title wraps */
+.features--3 > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; align-content: start; }
+.features--3 > div > p { margin-top: var(--space-sm); }
