@@ -65,7 +65,10 @@ const stair = (text) => {
   return cut(best).map((x) => `<span>${esc(x)}</span>`).join(' ');
 };
 // numbered steps: up to four in a row, longer lists in threes; <span> is the yellow bar
-const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b, note]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${esc(b)}</p>${note ? `<p class="step-note">${esc(note)}</p>` : ''}</li>`).join('')}</ol>`;
+// [[word|explanation]] in a text becomes a word with a bubble (the same one as Delid)
+let tipN = 0;
+const rich = (s) => String(s).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, w, t) => `<span class="tip"><dfn tabindex="0" aria-describedby="tip-${++tipN}">${w}</dfn><span class="tip-bubble" role="tooltip" id="tip-${tipN}">${t}</span></span>`);
+const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b, note]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${rich(esc(b))}</p>${note ? `<p class="step-note">${esc(note)}</p>` : ''}</li>`).join('')}</ol>`;
 
 // URL path of a page, e.g. "/en/networks/"
 const pathOf = (lang, page) => {
@@ -458,7 +461,7 @@ const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
 const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
 const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'] };
-const featuresOf = (s, id) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}">${featureIcons[id] ? `<span class="feat-ic feat-ic--${featureIcons[id][i]}">${ico(featureIcons[id][i])}</span>` : ''}<h3>${esc(a)}</h3><p>${esc(b)}</p></div>`).join('')}</div>`;
+const featuresOf = (s, id) => `<div class="features">${s.features.map(([a, b], i) => `<div data-reveal style="--i:${i}">${featureIcons[id] ? `<span class="feat-ic feat-ic--${featureIcons[id][i]}">${ico(featureIcons[id][i])}</span>` : ''}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></div>`).join('')}</div>`;
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
@@ -470,7 +473,7 @@ function servicePage(site, lang, siteKey, id) {
 </section>` : '';
   // one sentence of the story gets the yellow marker
   // "[text](it)" in a story paragraph links to that page in the same language
-  const mark = (x, m0 = s.mark) => [].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x))
+  const mark = (x, m0 = s.mark) => rich([].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x)))
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;

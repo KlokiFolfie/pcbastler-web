@@ -283,7 +283,9 @@ document.addEventListener('click', (e) => { const n = e.target.closest?.('[data-
 // Escape closes the delid bubble; leaving the word arms it again
 document.querySelectorAll('.tip').forEach((tip) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') tip.classList.add('is-closed'); });
-  ['pointerenter', 'focusin'].forEach((n) => tip.addEventListener(n, () => tip.classList.remove('is-closed')));
+  // inline words can sit anywhere in a line: slide the bubble back inside the screen
+  const place = () => { const b = tip.querySelector('.tip-bubble'), r = tip.getClientRects()[0]; if (!b || !r) return; b.style.setProperty('--dx', '0px'); const left = Math.min(Math.max(r.left, 8), document.documentElement.clientWidth - 8 - b.offsetWidth); b.style.setProperty('--dx', `${left - r.left}px`); };
+  ['pointerenter', 'focusin'].forEach((n) => tip.addEventListener(n, () => { tip.classList.remove('is-closed'); place(); }));
 });
 
 // Burger: below 64rem the page tiles fold open as a panel

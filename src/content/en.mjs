@@ -122,7 +122,7 @@ export default {
       stepsTitle: "How a build works",
       steps: [
         ["Consultation", "You tell us what the PC is for and what you want to spend. We propose a build with a price and adjust it until it feels right."],
-        ["Assembly", "With your approval we order the parts, check them and assemble. The processor gets good thermal paste. We route the cables so they look good and don’t block the airflow."],
+        ["Assembly", "With your approval we order the parts, check them and assemble. The processor gets good [[thermal paste|A thin layer between the processor and the cooler. It fills tiny unevenness in the metal so heat passes to the cooler faster.]]. We route the cables so they look good and don’t block the airflow."],
         ["Setup", "We update and configure the BIOS, then install the system, drivers and updates."],
         ["Software", "If you like, we add a browser, Office, games or other software, so you can start the moment you switch on."],
         ["Stress test", "We run the finished PC harder than you will, for several hours. If a fault is hiding somewhere, we want it to show up here."],
@@ -137,9 +137,9 @@ export default {
       story: [
         "With a new PC we start with one question: what will you do on it? Play, work, study, run a business?",
         "Based on the answer we design the build, assemble it, set it up and stress-test it for several hours, so that any problem shows up with us, not with you. A new computer comes with a three-year warranty.",
-        "If you like, we also make custom cabling: sleeved cables in the lengths and colours you choose. We use quality materials from a German manufacturer.",
         "We have worked with computers for ten years. It began as a hobby, and today we have built more than a hundred PCs.",
-        "You don’t need to know what a BIOS is, that’s our job. Tell us what the PC is for and we will design the rest. No obligation.",
+        "You don’t need to know what a [[BIOS|The basic program of a computer, which starts before the operating system. Among other things it decides how fast the memory runs and what the computer boots from.]] is, that’s our job. Tell us what the PC is for and we will design the rest. No obligation.",
+        "If you like, we also make custom cabling: [[sleeved cables|Every wire has a textile sleeve. The cable bends nicely, holds its shape and looks tidy inside the case.]] in the lengths and colours you choose. We use quality materials from a German manufacturer.",
       ],
     },
     net: {
@@ -151,8 +151,8 @@ export default {
       cta: 'Get a no-obligation quote',
       features: [
         ['One system', 'You see and manage the Wi-Fi and the wired network in one app. Access points and connected devices are in the same place.'],
-        ['Performance', 'Fast Wi-Fi on current standards, including the spots where the signal drops today.'],
-        ['Easy to extend', 'A new room, office or garden house? We add another access point without redoing the network.'],
+        ['Performance', 'Fast Wi-Fi on current [[standards|Wi-Fi develops in generations (Wi-Fi 6, 6E, 7). A newer generation handles more devices at once.]], including the spots where the signal drops today.'],
+        ['Easy to extend', 'A new room, office or garden house? We add another [[access point|A device that broadcasts the Wi-Fi. A bigger flat or guesthouse needs more of them for the signal to reach everywhere.]] without redoing the network.'],
         ['Remote management', 'You can check the network on your phone. With your permission we can fix it remotely, without a trip out.'],
       ],
       listTitle: 'Brands we work with',
@@ -180,7 +180,7 @@ export default {
         'More depends on your network than you usually notice. We build it for small businesses, doctor’s offices, restaurants, guesthouses and small hotels with no IT person of their own, for households, and for owners of holiday apartments and cottages.',
         'We start with your space, not with a catalogue: where people work, where guests sit, where you watch TV at home and where the signal drops. Only then do we choose the hardware.',
         'We place the Wi-Fi so it is where you need it, including the bedroom, the study and the terrace.',
-        'Guests get their own network, so they are comfortable and cannot reach your devices. And of course we set up VPN, so you can safely reach home or the office from anywhere.',
+        'Guests get [[their own network|A separate Wi-Fi for guests. It gets them onto the internet but not to your computers, printer or files.]], so they are comfortable and cannot reach your devices. And of course we set up a [[VPN|A secured tunnel over the internet into your network. From outside you connect as if you were sitting at home.]], so you can safely reach home or the office from anywhere.',
         'You can manage the network yourself from your phone. If you prefer, we can keep an eye on it too. With your permission we can connect remotely and fix some problems without a visit, which helps most with a cottage or an apartment you do not want to travel to for every small thing.',
         'Tell us what kind of space you have and where it drops. We will get back to you as soon as we can, with no obligation.',
       ],

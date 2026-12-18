@@ -701,9 +701,10 @@ body { background: var(--color-paper-2); }
 
 /* delid bubble: the word opens its line, so a left-aligned bubble stays on screen */
 .tip { position: relative; }
-.tip dfn { font-style: normal; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 0.2em; cursor: help; padding-block: 0.6em; }
+.tip dfn { font-style: normal; font-weight: 700; text-decoration: underline dotted; text-underline-offset: 0.2em; cursor: help; padding-block: 0.6em; white-space: nowrap; }
+.on-dark .tip dfn:hover, .on-dark .tip dfn:focus { color: var(--color-accent); }
 .tip dfn:hover, .tip dfn:focus { color: var(--color-accent-deep); }
-.tip-bubble { position: absolute; z-index: 20; left: 0; top: calc(100% + 8px); width: min(20rem, 80vw); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-input); background: var(--color-graphite); color: var(--color-graphite-ink); box-shadow: var(--shadow-card); font-size: var(--text-sm); line-height: 1.5; opacity: 0; visibility: hidden; translate: 0 4px; transition: opacity 160ms var(--ease-out), translate 160ms var(--ease-out), visibility 160ms; }
+.tip-bubble { position: absolute; z-index: 20; left: 0; margin-left: var(--dx, 0px); top: calc(100% + 8px); white-space: normal; font-weight: 400; text-align: left; width: min(20rem, 80vw); padding: var(--space-sm) var(--space-md); border-radius: var(--radius-input); background: var(--color-graphite); color: var(--color-graphite-ink); box-shadow: var(--shadow-card); font-size: var(--text-sm); line-height: 1.5; opacity: 0; visibility: hidden; translate: 0 4px; transition: opacity 160ms var(--ease-out), translate 160ms var(--ease-out), visibility 160ms; }
 .tip-bubble::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 10px; } /* bridge, so the pointer can reach the bubble */
 .tip:hover .tip-bubble, .tip:focus-within .tip-bubble { opacity: 1; visibility: visible; translate: 0 0; }
 .tip.is-closed .tip-bubble { opacity: 0; visibility: hidden; }
@@ -873,11 +874,11 @@ main > .story + .section::before { content: none; }
   .is-in > .feat-ic--network rect { animation-name: ic-pop; }
   .is-in > .feat-ic--network rect:nth-of-type(2) { animation-delay: calc(var(--d) + 320ms); }
   .is-in > .feat-ic--network rect:nth-of-type(1) { animation-delay: calc(var(--d) + 440ms); }
-  /* share: the icon shrinks and more nodes join it one after another */
-  .feat-ic--share-nodes .core { transform-box: view-box; transform-origin: 12px 12px; transition: scale 420ms var(--ease-spring) calc(var(--d) + 300ms), stroke-width 420ms var(--ease-out) calc(var(--d) + 300ms); }
-  .feat-ic--share-nodes .x { transition: opacity 120ms var(--ease-out), scale 320ms var(--ease-spring); transition-delay: calc(var(--d) + 650ms + var(--n, 0) * 110ms); }
-  .is-in > .feat-ic--share-nodes .core { scale: 0.62; stroke-width: 2.42; } /* 1.5 / 0.62: the shrunk lines keep the weight of the new ones */
-  .is-in > .feat-ic--share-nodes .x { opacity: 1; scale: 1; }
+  /* share: three nodes at rest; under the pointer the icon shrinks and four more nodes join one after another, and it folds back when the pointer leaves */
+  .feat-ic--share-nodes .core { transform-box: view-box; transform-origin: 12px 12px; transition: scale 260ms var(--ease-in-out) 80ms, stroke-width 260ms var(--ease-in-out) 80ms; }
+  .feat-ic--share-nodes .x { transition: opacity 100ms var(--ease-in), scale 140ms var(--ease-in); }
+  .features > div:hover .feat-ic--share-nodes .core { scale: 0.62; stroke-width: 2.42; transition: scale 380ms var(--ease-spring), stroke-width 380ms var(--ease-out); } /* 1.5 / 0.62: the shrunk lines keep the weight of the new ones */
+  .features > div:hover .feat-ic--share-nodes .x { opacity: 1; scale: 1; transition: opacity 120ms var(--ease-out), scale 320ms var(--ease-spring); transition-delay: calc(180ms + var(--n, 0) * 90ms); }
   .feat-ic--share-nodes .x2 { --n: 1; } .feat-ic--share-nodes .x3 { --n: 2; } .feat-ic--share-nodes .x4 { --n: 3; }
   /* phone: one buzz */
   .is-in > .feat-ic--smartphone .ic { animation-name: ic-buzz; animation-duration: 520ms; animation-timing-function: var(--ease-in-out); }
