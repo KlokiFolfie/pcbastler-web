@@ -435,7 +435,7 @@ function homePage(site, lang, siteKey) {
       <h2 id="h-why">${esc(h.why[2][0])}</h2>
       <p class="lead">${esc(h.why[2][1])}</p>
     </div>
-    <ul class="claims">${[h.why[0], h.why[1], h.time].map(([a, b], i) => `<li data-reveal style="--i:${i}"><span class="claim-icon draw" aria-hidden="true">${icons.why[[2, 1, 3][i]]}</span><div><h3>${esc(a)}</h3><p>${esc(b)}</p></div></li>`).join('')}</ul>
+    <ul class="claims">${[h.why[0], h.why[1], h.time].map(([a, b], i) => `<li data-reveal style="--i:${i}"><span class="claim-icon draw" aria-hidden="true">${icons.why[[2, 1, 3][i]]}</span><div><h3>${esc(a)}</h3><p>${rich(esc(b))}</p></div></li>`).join('')}</ul>
   </div>
 </section>
 ${areaBlock(lang, true)}
@@ -490,7 +490,7 @@ function servicePage(site, lang, siteKey, id) {
     <h2 id="h-seg">${esc(sg.title)}</h2>
     <p class="lead">${esc(sg.lead)}</p>
     <fieldset class="segs" aria-labelledby="h-seg">${[...sg.cards, sg.other].map((c, i) => `<label class="seg-card"><input type="radio" name="seg" value="${i}"${c.chips ? ` data-chips="${c.chips.join(',')}"` : ''}>${c.icon ? ico(c.icon) : ico('message-circle')}<strong>${esc(c.name)}</strong><span class="seg-ex">${esc(c.examples)}</span>${ico('chevron-down').replace('class="ic"','class="ic seg-more"')}</label>`).join('')}</fieldset>
-    <div class="seg-panels" aria-live="polite">${sg.cards.map((c, i) => `<div class="seg-panel plate" data-q="${i}"><h3>${esc(sg.panelTitle)}</h3><ul class="rows">${c.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${esc(v)}</span></li>`).join('')}</ul><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.cta)}</a></p></div>`).join('')}<div class="seg-panel plate" data-q="${sg.cards.length}"><h3>${esc(sg.other.name)}</h3><p>${esc(sg.other.text)}</p><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.other.cta)}</a></p></div></div>
+    <div class="seg-panels" aria-live="polite">${sg.cards.map((c, i) => `<div class="seg-panel plate" data-q="${i}"><h3>${esc(sg.panelTitle)}</h3><ul class="rows">${c.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.cta)}</a></p></div>`).join('')}<div class="seg-panel plate" data-q="${sg.cards.length}"><h3>${esc(sg.other.name)}</h3><p>${esc(sg.other.text)}</p><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.other.cta)}</a></p></div></div>
     <p class="seg-know">${esc(sg.know[0])} <a class="textlink" href="#kontakt">${esc(sg.know[1])}</a></p>
   </div>
 </section>`;
@@ -537,7 +537,7 @@ function servicePage(site, lang, siteKey, id) {
     <div class="servis-story"><p class="story-open">${mark(r.story[0], r.mark)}</p><div class="story-body">${r.story.slice(1).map((x) => `<p>${mark(x, r.mark)}</p>`).join('')}</div></div>
     <h3 class="repair-how">${esc(r.listTitle)}</h3>
     <ul class="fixes">${r.list.map((x, i) => `<li class="plate">${ico(['laptop-minimal', 'smartphone', 'gamepad-2'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
-    <p class="muted">${esc(r.note)}</p>
+    <p class="muted">${rich(esc(r.note))}</p>
     ${featuresOf(r)}
     <h3 class="repair-how" id="h-repair-how">${esc(r.stepsTitle)}</h3>
     ${stepsList(p ? r.steps.map((x, i) => (i === 2 ? [...x, `${pt.diag} ${p.diag} ${VAT[lang]}, ${pt.diagNote}`] : x)) : r.steps, 'h4', ' aria-labelledby="h-repair-how"')}

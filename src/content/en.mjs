@@ -99,7 +99,7 @@ export default {
       ],
       [
         'Careful work',
-        'Tidy cabling, every build stress-tested. We do it the way we would want it at home.',
+        'Tidy cabling, every build [[stress-tested|A program pushes the processor, graphics and memory to the limit for longer than you ever will. A weak part shows itself here, not at your desk.]]. We do it the way we would want it at home.',
       ],
       ['Repair or buy new?', "We’ll tell you straight. If a repair will do, we won’t sell you anything new."],
     ],
@@ -123,7 +123,7 @@ export default {
       steps: [
         ["Consultation", "You tell us what the PC is for and what you want to spend. We propose a build with a price and adjust it until it feels right."],
         ["Assembly", "With your approval we order the parts, check them and assemble. The processor gets good [[thermal paste|A thin layer between the processor and the cooler. It fills tiny unevenness in the metal so heat passes to the cooler faster.]]. We route the cables so they look good and don’t block the airflow."],
-        ["Setup", "We update and configure the BIOS, then install the system, drivers and updates."],
+        ["Setup", "We update and configure the BIOS, then install the system, [[drivers|Small programs the system uses to run the graphics, sound or network. Current drivers mean fewer bugs and better performance.]] and updates."],
         ["Software", "If you like, we add a browser, Office, games or other software, so you can start the moment you switch on."],
         ["Stress test", "We run the finished PC harder than you will, for several hours. If a fault is hiding somewhere, we want it to show up here."],
         ["Handover", "You collect the tested PC in person with a walkthrough, or we pack it and send it by courier."],
@@ -136,7 +136,7 @@ export default {
       delid: ["Delidding","is our option for the most demanding customers. A delidded processor runs cooler, so it holds higher performance for longer. The warranty does not cover the delidding itself.","Delidding means taking the metal lid off the processor and replacing the material under it. Heat then moves to the cooler better."],
       story: [
         "With a new PC we start with one question: what will you do on it? Play, work, study, run a business?",
-        "Based on the answer we design the build, assemble it, set it up and stress-test it for several hours, so that any problem shows up with us, not with you. A new computer comes with a three-year warranty.",
+        "Based on the answer we design the build, assemble it, set it up and [[stress-test|A program pushes the processor, graphics and memory to the limit for longer than you ever will. A weak part shows itself here, not at your desk.]] it for several hours, so that any problem shows up with us, not with you. A new computer comes with a three-year warranty.",
         "We have worked with computers for ten years. It began as a hobby, and today we have built more than a hundred PCs.",
         "You don’t need to know what a [[BIOS|The basic program of a computer, which starts before the operating system. Among other things it decides how fast the memory runs and what the computer boots from.]] is, that’s our job. Tell us what the PC is for and we will design the rest. No obligation.",
         "If you like, we also make custom cabling: [[sleeved cables|Every wire has a textile sleeve. The cable bends nicely, holds its shape and looks tidy inside the case.]] in the lengths and colours you choose. We use quality materials from a German manufacturer.",
@@ -170,7 +170,7 @@ export default {
         ['Design and quote', 'We work out where the Wi-Fi goes, which cables are needed and what hardware to use. You approve the price up front.'],
         ['Cabling and mounting', 'We run the cables and mount the hardware. You give us access to the rooms and tell us in advance where we must not drill and when work would disrupt your business or household.'],
         ['Setup and test', 'We set up the network and passwords and connect your devices. Then we check the signal together in the places you showed us.'],
-        ['Handover and training', 'You get the login details and of course we show you how it all works. By agreement we monitor the network passively or keep remote access, so any problem can be solved faster.'],
+        ['Handover and training', 'You get the login details and of course we show you how it all works. By agreement we [[monitor the network passively|The network reports outages and problems to us. We change nothing, we just see when something is wrong and get in touch.]] or keep [[remote access|A connection to your network over the internet, only with your consent. We can then fix settings without travelling.]], so any problem can be solved faster.'],
       ],
       perk: 'Ubiquiti, TP-Link and MikroTik, cabling and remote management',
       rot: 'design, configure, connect',
@@ -208,8 +208,8 @@ export default {
       stepsTitle: 'How it goes',
       steps: [
         ['Plan', 'We walk through the house or flat and agree where to start: heating, lights or garden.'],
-        ['Install', 'We fit the [[radiator valves|A smart thermostatic head on the radiator. It opens and closes the valve to match the temperature you set on your phone.]], switches and sensors and connect them in one app.'],
-        ['Automate', 'We set the rules, for example heating around when you get up, or watering in the evening.'],
+        ['Install', 'We fit the [[radiator valves|A smart thermostatic head on the radiator. It opens and closes the valve to match the temperature you set on your phone.]], switches and [[sensors|Small sensors for temperature, movement or an open window. They tell the house when to heat or switch on the lights.]] and connect them in one app.'],
+        ['Automate', 'We set the [[rules|Instructions of the "when, then" kind: when you get up, the bathroom heats; when it gets dark, the outside lights come on.]], for example heating around when you get up, or watering in the evening.'],
         ['Handover', 'We show you how to control it all from your phone and adjust the rules until they suit you.'],
       ],
       perk: 'heating, lights and irrigation, wireless with no cutting into walls',
@@ -228,7 +228,7 @@ export default {
       lead: "Computer, laptop, phone, tablet or console, Apple too. First we find out what is wrong, then we tell you the price, and we only repair once you agree.",
       cta: "Fix it",
       features: [
-        ["Hardware", "We replace a faulty part or connector, USB, power or proprietary. An older computer can be upgraded too."],
+        ["Hardware", "We replace a faulty part or connector, USB, power or proprietary. An older computer can be [[upgraded|Swapping or adding a part, such as a faster drive or more memory, so an older computer keeps serving well.]] too."],
         ["Software", "We reinstall the system and programs and remove malware. We can also supply the software, with original or [[second-hand licences|Legal licences the first owner no longer uses. They work just like new ones and cost less.]]."],
         ["Cleaning and care", "We clear the dust and replace the thermal paste, so the device runs cooler and lasts longer."],
         ["Liquid damage", "Tea on the keyboard, water on the board. We remove the corrosion and preserve the board."],
@@ -239,7 +239,7 @@ export default {
         "Phones and tablets",
         "Game consoles",
       ],
-      note: "We also sell spare parts if you want to do the repair yourself: displays, keyboards, batteries, adapters, drives and RAM. Write to us and we will send you a no-obligation quote.",
+      note: "We also sell spare parts if you want to do the repair yourself: displays, keyboards, batteries, adapters, drives and [[RAM|The working memory where the computer keeps whatever it is doing right now. When it runs short, the computer slows down.]]. Write to us and we will send you a no-obligation quote.",
       mark: "We diagnose the fault first and then tell you the price",
       story: [
         "You press the button, the fans spin up, but the screen stays black. And you are already counting what is on that drive: photos, unfinished work, saved games.",
@@ -280,7 +280,7 @@ export default {
       mark: 'we will tell you straight',
       story: [
         'A small piece of plastic breaks, a handle or a catch, and suddenly a drawer will not close or a whole appliance is out of use. You either cannot find the spare part, or it is only sold as a whole assembly.',
-        'A part you cannot buy can often be made. You do not need a drawing or modelling skills. The broken piece, a photo with dimensions or a sketch on paper is enough. We design the model, print the part and check that it fits. The same way we make a custom holder, a case for electronics or a prototype of an idea.',
+        'A part you cannot buy can often be made. You do not need a drawing or modelling skills. The broken piece, a photo with dimensions or a sketch on paper is enough. We design the model, print the part and check that it fits. The same way we make a custom holder, a case for electronics or a [[prototype|The first trial piece of a product. You check its shape and size before you go into production.]] of an idea.',
         'Not everything is worth printing. If that is the case, we will tell you straight.',
         'Tell us what broke or what you need made, with rough dimensions.',
       ],
@@ -400,7 +400,7 @@ export default {
               ],
               [
                 "Backups",
-                "local, in the cloud, and your own cloud on a NAS"
+                "local, in the cloud, and your own cloud on a [[NAS|A small home or office server full of drives. It holds backups and shared files, and you can reach them from outside too.]]"
               ],
               [
                 "Wi-Fi and network",
@@ -506,7 +506,7 @@ export default {
         ],
         [
           "Guests complain about the Wi-Fi",
-          "We cover the whole building and keep the guest network apart from yours. In season it holds up with a full house."
+          "We cover the whole building and keep the [[guest network|A separate Wi-Fi for guests. It gets them onto the internet but not to your computers, till or files.]] apart from yours. In season it holds up with a full house."
         ],
         [
           "The person who handled IT is leaving",
@@ -542,7 +542,7 @@ export default {
         "layers": [
           [
             "Up-to-date hardware and software",
-            "A computer without updates is the easiest way in. We replace what no longer gets patches and keep the rest current."
+            "A computer without updates is the easiest way in. We replace what no longer gets [[patches|Fixes for security flaws that the maker ships in updates. An old system no longer gets them, which leaves it open.]] and keep the rest current."
           ],
           [
             "A secured network",
@@ -620,7 +620,7 @@ export default {
       story: [
         'Monday morning, the printer will not print, someone has lost their e-mail password, and everyone looks at the one person who “knows a bit about this”. In a small business it is often the owner. At a doctor’s office the nurse, at a guesthouse whoever is at reception.',
         'Your work is the patient, the guest or the customer. Leave the IT to us.',
-        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and cloud backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
+        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and [[cloud|Storage on the internet, in a data centre outside your business. A backup there survives a fire or a stolen computer.]] backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
         'You never notice IT that works, because it works without trouble.',
         'We help households and people who work from home too. We back up photos and documents, move your data to a new laptop, for your parents say, and set everything up. We repair a slow or broken computer and get Wi-Fi working across the whole house.',
       ],

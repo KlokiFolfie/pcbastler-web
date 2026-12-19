@@ -93,7 +93,7 @@ export default {
       ],
       [
         'Poriadna práca',
-        'Káble vedieme poriadne, každú zostavu záťažovo testujeme. Robíme to tak, ako by sme to chceli doma.',
+        'Káble vedieme poriadne, každú zostavu [[záťažovo testujeme|Program vyťaží procesor, grafiku aj pamäte naplno a dlhšie, než ich vyťažíte vy. Slabý diel sa tak prezradí hneď u nás.]]. Robíme to tak, ako by sme to chceli doma.',
       ],
       ['Opraviť, alebo kúpiť nové?', 'Povieme vám to na rovinu. Ak stačí oprava, nepredáme vám nič nové.'],
     ],
@@ -117,7 +117,7 @@ export default {
       steps: [
         ["Konzultácia", "Poviete nám, na čo počítač budete používať a koľko chcete minúť. My navrhneme zostavu s cenou a upravujeme ju, kým vám nesadne."],
         ["Montáž", "S vaším súhlasom objednáme diely, skontrolujeme ich a poskladáme. Na procesor ide kvalitná [[teplovodivá pasta|Tenká vrstva medzi procesorom a chladičom. Vyplní drobné nerovnosti kovu, aby teplo prechádzalo do chladiča rýchlejšie.]]. Káble uložíme tak, aby vyzerali dobre a nebránili prúdeniu vzduchu."],
-        ["Nastavenie", "Aktualizujeme a nastavíme BIOS, potom nainštalujeme systém, ovládače a aktualizácie."],
+        ["Nastavenie", "Aktualizujeme a nastavíme BIOS, potom nainštalujeme systém, [[ovládače|Malé programy, cez ktoré systém riadi grafiku, zvuk či sieť. Aktuálne ovládače znamenajú menej chýb a vyšší výkon.]] a aktualizácie."],
         ["Programy", "Ak chcete, pridáme prehliadač, Office, hry alebo iný softvér, aby ste po zapnutí mohli hneď začať."],
         ["Záťažový test", "Hotový počítač niekoľko hodín zaťažujeme viac, než ho zaťažíte vy. Ak sa niekde skrýva chyba, nech sa ukáže u nás."],
         ["Odovzdanie", "Otestovaný počítač si prevezmete osobne aj s ukážkou, alebo ho zabalíme a pošleme kuriérom."],
@@ -130,7 +130,7 @@ export default {
       delid: ["Delid","procesora ponúkame tým najnáročnejším. Upravený procesor sa lepšie chladí, takže drží vyšší výkon dlhšie. Na samotný delid sa záruka nevzťahuje.","Delid je zloženie kovového krytu procesora a výmena materiálu pod ním. Teplo potom lepšie prechádza do chladiča."],
       story: [
         "Nový počítač začíname jednou otázkou: čo na ňom budete robiť? Hrať, pracovať, učiť sa, viesť firmu?",
-        "Podľa odpovede zostavu navrhneme, poskladáme, nastavíme a niekoľko hodín testujeme v záťaži, aby sa prípadný problém ukázal u nás, nie u vás. Na nový počítač dostanete tri roky záruky.",
+        "Podľa odpovede zostavu navrhneme, poskladáme, nastavíme a niekoľko hodín testujeme [[v záťaži|Program vyťaží procesor, grafiku aj pamäte naplno a dlhšie, než ich vyťažíte vy. Slabý diel sa tak prezradí hneď u nás.]], aby sa prípadný problém ukázal u nás, nie u vás. Na nový počítač dostanete tri roky záruky.",
         "Počítačom sa venujeme desať rokov. Začalo to ako koníček a dnes máme za sebou viac než sto hotových počítačov.",
         "Čo je [[BIOS|Základný program počítača, ktorý sa spustí ešte pred systémom. Rozhoduje napríklad o tom, ako rýchlo bežia pamäte a z čoho sa počítač spúšťa.]], vedieť nemusíte, od toho tu sme my. Napíšte, na čo počítač potrebujete, a zvyšok navrhneme. Ponuka je nezáväzná.",
         "Ak si to želáte, urobíme aj kabeláž na mieru: [[opletené káble|Každá žila má textilný obal. Kábel sa pekne ohýba, drží tvar a v skrinke vyzerá upravene.]] v dĺžkach a farbách podľa vášho výberu. Používame kvalitné materiály od nemeckého výrobcu.",
@@ -164,7 +164,7 @@ export default {
         ['Návrh a ponuka', 'Navrhneme, kde bude Wi-Fi, ktoré káble treba a akú techniku použiť. Cenu odsúhlasíte vopred.'],
         ['Kabeláž a montáž', 'Natiahneme káble a osadíme techniku. Vy zabezpečíte prístup do miestností a vopred poviete, kam sa nesmie vŕtať a kedy by práca rušila prevádzku.'],
         ['Nastavenie a skúška', 'Nastavíme sieť a heslá a pripojíme vaše zariadenia. Potom spolu overíme signál na miestach, ktoré ste ukázali.'],
-        ['Odovzdanie a zaškolenie', 'Dostanete prístupové údaje a samozrejme vás zaškolíme. Po dohode sieť pasívne monitorujeme alebo si necháme vzdialený prístup, aby sme prípadný problém vyriešili rýchlejšie.'],
+        ['Odovzdanie a zaškolenie', 'Dostanete prístupové údaje a samozrejme vás zaškolíme. Po dohode sieť [[pasívne monitorujeme|Sieť nám sama hlási výpadky a problémy. Nič v nej nemeníme, len vidíme, keď sa niečo deje, a ozveme sa.]] alebo si necháme [[vzdialený prístup|Pripojenie k vašej sieti cez internet, len s vaším súhlasom. Nastavenie tak opravíme bez cesty na miesto.]], aby sme prípadný problém vyriešili rýchlejšie.'],
       ],
       perk: 'Ubiquiti, TP-Link aj MikroTik, kabeláž a správa na diaľku',
       rot: 'navrhneme, nastavíme, pripojíme',
@@ -202,8 +202,8 @@ export default {
       stepsTitle: 'Ako to prebieha',
       steps: [
         ['Plán', 'Prejdeme dom alebo byt a dohodneme, čím začať: kúrenie, svetlá alebo záhrada.'],
-        ['Montáž', 'Namontujeme [[hlavice|Termostatická hlavica na radiátor. Sama otvára a priviera ventil podľa teploty, ktorú nastavíte v mobile.]], spínače a senzory a prepojíme ich do jednej aplikácie.'],
-        ['Automatizácia', 'Nastavíme pravidlá, napríklad kúrenie podľa toho, kedy vstávate, alebo polievanie večer.'],
+        ['Montáž', 'Namontujeme [[hlavice|Termostatická hlavica na radiátor. Sama otvára a priviera ventil podľa teploty, ktorú nastavíte v mobile.]], spínače a [[senzory|Malé čidlá teploty, pohybu alebo otvorenia okna. Podľa nich dom vie, kedy zakúriť alebo rozsvietiť.]] a prepojíme ich do jednej aplikácie.'],
+        ['Automatizácia', 'Nastavíme [[pravidlá|Pokyny typu „keď, tak“: keď vstávate, zakúri sa v kúpeľni, keď sa zotmie, rozsvieti sa vonku.]], napríklad kúrenie podľa toho, kedy vstávate, alebo polievanie večer.'],
         ['Odovzdanie', 'Ukážeme vám, ako všetko ovládať z mobilu, a pravidlá upravíme, kým vám nesadnú.'],
       ],
       perk: 'kúrenie, svetlá a zavlažovanie, bezdrôtovo a bez sekania do stien',
@@ -222,7 +222,7 @@ export default {
       lead: "Počítač, notebook, mobil, tablet alebo konzola, aj od Apple. Najprv zistíme, čo mu je, potom povieme cenu a opravujeme až po vašom súhlase.",
       cta: "Opravte mi to",
       features: [
-        ["Hardvér", "Vymeníme chybný diel alebo konektor, USB, napájací aj špeciálny. Starší počítač vieme aj upgradovať."],
+        ["Hardvér", "Vymeníme chybný diel alebo konektor, USB, napájací aj špeciálny. Starší počítač vieme aj [[upgradovať|Vymeniť alebo pridať diel, napríklad rýchlejší disk alebo viac pamäte, aby starší počítač ešte dobre poslúžil.]]."],
         ["Softvér", "Preinštalujeme systém a programy a odstránime vírusy. Softvér vám vieme dodať aj my, originálne aj [[druhotné licencie|Legálne licencie, ktoré pôvodný majiteľ už nepoužíva. Fungujú rovnako ako nové a sú lacnejšie.]]."],
         ["Čistenie a údržba", "Vyčistíme prach a vymeníme teplovodivú pastu, aby sa zariadenie menej prehrievalo a dlhšie vydržalo."],
         ["Po zaliatí", "Čaj na klávesnici, voda na doske. Odstránime koróziu a dosky konzervujeme."],
@@ -233,7 +233,7 @@ export default {
         "Mobily a tablety",
         "Herné konzoly",
       ],
-      note: "Predávame aj náhradné diely, ak chcete opravu zvládnuť sami: displeje, klávesnice, batérie, adaptéry, disky a pamäte RAM. Napíšte nám a pošleme vám nezáväznú cenovú ponuku.",
+      note: "Predávame aj náhradné diely, ak chcete opravu zvládnuť sami: displeje, klávesnice, batérie, adaptéry, disky a [[pamäte RAM|Operačná pamäť, v ktorej počítač drží to, s čím práve pracuje. Keď jej je málo, počítač sa spomalí.]]. Napíšte nám a pošleme vám nezáväznú cenovú ponuku.",
       mark: "Najprv závadu zdiagnostikujeme, potom povieme cenu",
       story: [
         "Stlačíte tlačidlo, ventilátory sa roztočia, ale obrazovka ostane čierna. A v hlave už počítate, čo všetko na tom disku máte: fotky, rozrobenú prácu, uložené hry.",
@@ -274,7 +274,7 @@ export default {
       mark: 'povieme vám to rovno',
       story: [
         'Zlomí sa malý kus plastu, úchytka či západka, a zrazu nejde zavrieť zásuvka alebo stojí celý spotrebič. Náhradný diel buď nenájdete, alebo sa predáva len celá zostava.',
-        'Diel, ktorý sa nedá kúpiť, sa často dá vyrobiť. Nemusíte mať výkres ani vedieť modelovať. Stačí zlomený kus, fotka s rozmermi alebo náčrt na papieri. Model navrhneme, diel vytlačíme a vyskúšame, či sedí. Rovnako vzniká držiak na mieru, kryt na elektroniku či prototyp nápadu.',
+        'Diel, ktorý sa nedá kúpiť, sa často dá vyrobiť. Nemusíte mať výkres ani vedieť modelovať. Stačí zlomený kus, fotka s rozmermi alebo náčrt na papieri. Model navrhneme, diel vytlačíme a vyskúšame, či sedí. Rovnako vzniká držiak na mieru, kryt na elektroniku či [[prototyp|Prvý skúšobný kus výrobku. Overíte si tvar a rozmery skôr, než sa pustíte do výroby.]] nápadu.',
         'Nie všetko sa oplatí tlačiť. Ak to tak bude, povieme vám to rovno.',
         'Napíšte nám, čo sa zlomilo alebo čo potrebujete vyrobiť, a približné rozmery.',
       ],
@@ -394,7 +394,7 @@ export default {
               ],
               [
                 "Zálohy",
-                "lokálne, do cloudu aj vlastný cloud na NAS"
+                "lokálne, do cloudu aj vlastný cloud na [[NAS|Malý domáci alebo firemný server na disky. Drží zálohy a spoločné súbory a dostanete sa k nim aj zvonku.]]"
               ],
               [
                 "Wi-Fi a sieť",
@@ -500,7 +500,7 @@ export default {
         ],
         [
           "Hostia sa sťažujú na Wi-Fi",
-          "Pokryjeme celý objekt a hosťovskú sieť oddelíme od vašej. V sezóne to vydrží aj plný dom."
+          "Pokryjeme celý objekt a [[hosťovskú sieť|Samostatná Wi-Fi pre hostí. Dostanú sa cez ňu na internet, ale nie k vašim počítačom, pokladni či súborom.]] oddelíme od vašej. V sezóne to vydrží aj plný dom."
         ],
         [
           "Odchádza človek, ktorý riešil IT",
@@ -536,7 +536,7 @@ export default {
         "layers": [
           [
             "Aktuálna technika a softvér",
-            "Počítač bez aktualizácií je najľahšia cesta dnu. Vymieňame to, čo už nedostáva záplaty, a ostatné držíme aktuálne."
+            "Počítač bez aktualizácií je najľahšia cesta dnu. Vymieňame to, čo už nedostáva [[záplaty|Opravy bezpečnostných chýb, ktoré výrobca posiela v aktualizáciách. Starý systém ich už nedostáva, a preto je zraniteľný.]], a ostatné držíme aktuálne."
           ],
           [
             "Zabezpečená sieť",
@@ -614,7 +614,7 @@ export default {
       story: [
         'Pondelok ráno, tlačiareň netlačí, niekto nevie heslo k e-mailu a všetci sa pozrú na jediného človeka, ktorý „tomu trochu rozumie“. V malej firme to býva majiteľ. V ambulancii sestra, v penzióne ten, kto je práve na recepcii.',
         'Vaša práca je pacient, hosť alebo zákazník. IT nechajte vybaviť nám.',
-        'Pre malé firmy, ambulancie, reštaurácie, penzióny a menšie hotely dodáme a nastavíme techniku, zavedieme zálohy lokálne aj do cloudu, pripravíme [[Microsoft 365|Kancelárske programy od Microsoftu v predplatnom: firemný e-mail, Word, Excel, Teams a úložisko OneDrive.]] či zasadačku s videokonferenciou. Potom sa staráme o údržbu, aktualizácie a prístupy a pomôžeme, keď sa niečo pokazí.',
+        'Pre malé firmy, ambulancie, reštaurácie, penzióny a menšie hotely dodáme a nastavíme techniku, zavedieme zálohy lokálne aj do [[cloudu|Úložisko na internete, v dátovom centre mimo vašej firmy. Záloha tam prežije aj požiar alebo krádež počítača.]], pripravíme [[Microsoft 365|Kancelárske programy od Microsoftu v predplatnom: firemný e-mail, Word, Excel, Teams a úložisko OneDrive.]] či zasadačku s videokonferenciou. Potom sa staráme o údržbu, aktualizácie a prístupy a pomôžeme, keď sa niečo pokazí.',
         'O funkčnom IT neviete, lebo funguje bez starostí.',
         'Pomáhame aj domácnostiam a ľuďom, ktorí pracujú z domu. Zálohujeme fotky a doklady, prenesieme dáta na nový notebook, napríklad pre rodičov, a všetko nastavíme. Opravíme pomalý alebo pokazený počítač a rozbehneme Wi-Fi v celom dome.',
       ],
