@@ -71,6 +71,8 @@ const stair = (text) => {
 // [[word|explanation]] in a text becomes a word with a bubble (the same one as Delid)
 let tipN = 0;
 const rich = (s) => String(s).replace(/\[\[(.+?)\|(.+?)\]\]/g, (_, w, t) => `<span class="tip"><dfn tabindex="0" aria-describedby="tip-${++tipN}">${w}</dfn><span class="tip-bubble" role="tooltip" id="tip-${tipN}">${t}</span></span>`);
+// round "continue down" button at the bottom of a hero
+const heroNext = (lang, href) => `<a class="hero-next" href="${href}" aria-label="${{ sk: 'Pokračovať nižšie', cs: 'Pokračovat dál', en: 'Continue down' }[lang]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>`;
 const stepsList = (steps, h, attr = '') => `<ol class="steps"${attr} style="--cols:${steps.length > 4 ? 3 : 4}">${steps.map(([a, b, note]) => `<li><span aria-hidden="true"></span><${h}>${esc(a)}</${h}><p>${rich(esc(b))}</p>${note ? `<p class="step-note">${esc(note)}</p>` : ''}</li>`).join('')}</ol>`;
 
 // URL path of a page, e.g. "/en/networks/"
@@ -420,7 +422,7 @@ function homePage(site, lang, siteKey) {
       ${motionToggle(t)}
     </div>
   </div>
-  <a class="hero-next" href="#vyber" aria-label="${{ sk: 'Pokračovať nižšie', cs: 'Pokračovat dál', en: 'Continue down' }[lang]}"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+  ${heroNext(lang, '#vyber')}
 </section>
 <section class="section band--cast" id="vyber" aria-labelledby="h-pick">
   <div class="container pick">
@@ -569,8 +571,9 @@ function servicePage(site, lang, siteKey, id) {
     <div class="hero-stage" aria-hidden="true"><div class="hero-icon">${icons[id]}</div></div>
   </div>
   ${motionToggle(t)}
+  ${heroNext(lang, '#pribeh')}
 </section>
-<section class="section story${id === 'net' ? ' story--flow' : ''}">
+<section class="section story${id === 'net' ? ' story--flow' : ''}" id="pribeh">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
     <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>`).join('')}${s.delid ? tipLine(s.delid) : ''}</div>
