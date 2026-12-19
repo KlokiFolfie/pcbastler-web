@@ -541,7 +541,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-calc">${esc(k.title)}</h2>
     <p class="lead">${esc(k.lead)}</p>
-    <div class="calc plate" data-calc data-cfg="${esc(JSON.stringify({ ...printCalc, prices: site.print, currency: site.currency, locale: lang === 'en' ? 'en-GB' : site.locale, vat: VAT[lang], text: k }))}">
+    <div class="calc plate" data-calc data-cfg="${esc(JSON.stringify({ ...printCalc, bed: printCalc.printers.filter((x) => x.active).map((x) => x.bed).reduce((a, b) => (a[0] * a[1] * a[2] >= b[0] * b[1] * b[2] ? a : b)), vatRate: site.vat, prices: site.print, currency: site.currency, locale: lang === 'en' ? 'en-GB' : site.locale, vat: VAT[lang], text: k }))}">
       <div class="calc-model">
         <label class="calc-drop">${ico('upload')}<strong>${esc(k.drop[0])}</strong><span class="muted">${esc(k.drop[1])}</span><input type="file" accept=".stl,.3mf,.obj,.step,.stp"></label>
         <div class="calc-view"><canvas aria-hidden="true"></canvas><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
@@ -557,7 +557,8 @@ function servicePage(site, lang, siteKey, id) {
           <p class="calc-empty muted">${esc(k.empty)}</p>
           <dl class="calc-facts"><div><dt>${esc(k.size)}</dt><dd data-out="size"></dd></div><div><dt>${esc(k.weight)}</dt><dd data-out="weight"></dd></div><div><dt>${esc(k.time)}</dt><dd data-out="time"></dd></div></dl>
           <p class="calc-price-label">${esc(k.result)}${printCalc.draft ? ` <span class="calc-draft">${esc(k.draft)}</span>` : ''}</p>
-          <p class="calc-price"><strong data-out="price"></strong> <span class="muted">${esc(VAT[lang])}</span></p>
+          <p class="calc-price"><strong data-out="price"></strong> <span class="muted" data-out="vat"></span></p>
+          ${site.vat ? `<fieldset class="calc-vat"><legend class="visually-hidden">${esc(k.vatLegend)}</legend><div class="chips">${k.vatSwitch.map((x, i) => `<label class="chip"><input type="radio" name="calc-vat" value="${i ? 0 : 1}"${i ? '' : ' checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>` : ''}
           <p class="calc-off muted" data-out="off"></p>
           <p class="calc-note">${esc(k.note)}</p>
           <p class="actions"><button class="btn btn--primary" type="button" data-send>${esc(k.send)}</button></p>

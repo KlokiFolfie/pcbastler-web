@@ -1088,3 +1088,5 @@ main > .story + .section::before { content: none; }
   .calc.has-model .calc-res > :nth-child(3) { animation-delay: 40ms; } .calc.has-model .calc-res > :nth-child(4) { animation-delay: 80ms; } .calc.has-model .calc-res > :nth-child(n+5) { animation-delay: 120ms; }
 }
 @media (prefers-reduced-motion: reduce) { .calc-drop { transition: none; } }
+.calc-vat { margin: var(--space-sm) 0 0; padding: 0; border: 0; }
+.calc-vat .chip span { min-height: 40px; font-size: var(--text-sm); }

@@ -128,6 +128,11 @@
     $('[data-out=size]').textContent = `${size.map((x) => num.format(x)).join(' × ')} mm`;
     $('[data-out=weight]').textContent = `${num.format(e.grams)} g`;
     $('[data-out=time]').textContent = e.hours < 1 ? `${Math.max(1, Math.round(e.hours * 60))} min` : `${num.format(e.hours)} h`;
+    // SK shows the price with or without VAT; a non-payer (CZ) shows the final price with a note instead of a switch
+    const withVat = C.vatRate > 0 && $('[name=calc-vat]:checked').value === '1', k = withVat ? 1 + C.vatRate : 1;
+    e.low *= k; e.high *= k;
+    const vatText = !C.vatRate ? T.vatNone : withVat ? T.vatIn.replace('{n}', Math.round(C.vatRate * 100)) : T.vatOut;
+    $('[data-out=vat]').textContent = vatText;
     const lo = round(e.low, false), hi = Math.max(round(e.high, true), lo + step);
     const price = $('[data-out=price]');
     price.textContent = `${money.format(lo)} – ${money.format(hi)}`;
@@ -137,7 +142,7 @@
     const bed = [...C.bed].sort((a, b) => a - b), fits = [...size].sort((a, b) => a - b).every((x, i) => x <= bed[i]);
     show(!fits ? T.big.replace('{bed}', C.bed.join(' × ') + ' mm') : Math.max(...size) < 3 ? T.small : '');
     res.dataset.summary = [`${T.mail[0]}`, `${T.mail[1]}: ${name}`, `${T.size}: ${$('[data-out=size]').textContent}`,
-      `${T.material}: ${o.material}, ${$('[name=calc-fill]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, `${T.result}: ${price.textContent} ${C.vat}`].join('\n');
+      `${T.material}: ${o.material}, ${$('[name=calc-fill]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, `${T.result}: ${price.textContent} ${vatText}`].join('\n');
   }
 
   // a flat-shaded view from above and to the side, so the person sees it is the right file

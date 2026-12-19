@@ -27,6 +27,7 @@ export const sites = {
     prices: { diag: '20 €' }, // diagnostics fee, paid if the repair is declined
     // 3D print estimate in EUR. PROPOSAL until the owner confirms (printCalc.draft marks it on the page):
     // spool cost Bambu Lab EU store 12/2026, PLA Basic 22.99, ASA 31.99, TPU 95A HF 34.99 €/kg incl. VAT, about 2.5x for waste, supports and margin
+    vat: 0.23, // SK standard rate 2026 and 2027; 3D printing has no reduced rate. The print prices below are without VAT
     print: { perGram: { PLA: 0.06, PETG: 0.07, ASA: 0.09, TPU: 0.1 }, perHour: 1.5, setup: 3, min: 10 },
     formKey: '13d21a88-60e1-40b2-8237-57c4dd02a96f', // Web3Forms access key for info@pcbastler.sk (6. 12. 2026)
     formProvider: 'Web3Forms',
@@ -45,6 +46,7 @@ export const sites = {
     currency: 'CZK',
     prices: null, // TODO: diagnostika v Kč
     // 3D print estimate in CZK. PROPOSAL until the owner confirms: the SK numbers at about 25 Kč/€
+    vat: 0, // the CZ business is not a VAT payer: the price is final, no VAT switch on the page
     print: { perGram: { PLA: 1.5, PETG: 1.75, ASA: 2.25, TPU: 2.5 }, perHour: 40, setup: 75, min: 250 },
     formKey: '', // TODO: Web3Forms access key for info@pcbastler.cz
     formProvider: 'Web3Forms',
@@ -63,7 +65,13 @@ export const ratings = {
 // Runs only in the visitor's browser: the model is never uploaded or stored.
 export const printCalc = {
   draft: true, // TODO: proposed prices, the page says so; set false once the owner confirms the numbers
-  bed: [250, 250, 250], // TODO: printable size in mm (any rotation)
+  // Bambu Lab print volumes in mm (W × D × H). The size check uses the biggest printer marked `active`;
+  // mark A2L or P2S active once it is in the workshop
+  printers: [
+    { name: 'A1 mini', bed: [180, 180, 180], active: true },
+    { name: 'P2S', bed: [256, 256, 256], active: false },
+    { name: 'A2L', bed: [330, 320, 325], active: false },
+  ],
   wall: 1.2, // mm of solid shell counted at full weight (about 3 perimeters, top and bottom)
   infill: [0.15, 0.3, 1], // inside fill for Light / Standard / Solid
   materials: { PLA: 1.24, PETG: 1.27, ASA: 1.07, TPU: 1.21 }, // g/cm³, the same four materials the page lists
