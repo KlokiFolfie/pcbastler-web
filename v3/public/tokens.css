@@ -16,7 +16,7 @@
   --color-paper: oklch(98.6% 0.005 250); --color-paper-2: oklch(96.2% 0.008 252); --color-paper-3: oklch(93% 0.011 252);
   --color-ink: oklch(21% 0.028 262); --color-ink-2: oklch(36% 0.022 260); --color-muted: oklch(50% 0.018 258);
   --color-rule: oklch(90% 0.009 252); --color-rule-2: oklch(83% 0.012 252);
-  --color-graphite: oklch(21% 0.024 262); --color-graphite-2: oklch(26.5% 0.026 262); --color-graphite-ink: oklch(93% 0.010 250); --color-graphite-muted: oklch(69% 0.022 256);
+  --color-graphite-edge: rgba(255, 255, 255, 0.22); --color-graphite: oklch(21% 0.024 262); --color-graphite-2: oklch(26.5% 0.026 262); --color-graphite-ink: oklch(93% 0.010 250); --color-graphite-muted: oklch(69% 0.022 256);
   --color-accent: oklch(84.6% 0.172 82); --color-accent-2: oklch(84.6% 0.172 82); --color-accent-wash: oklch(96% 0.05 90); --color-accent-ink: oklch(21% 0.028 262); --color-focus: oklch(52% 0.13 75);
   --color-accent-deep: oklch(52% 0.13 75); --color-accent-edge: oklch(62% 0.14 78);
   --color-flow-red: oklch(52% 0.2 27); --color-flow-red-wash: oklch(94% 0.05 25); --color-flow-green: oklch(50% 0.14 150); --color-flow-green-wash: oklch(94% 0.06 150); --color-flow-pink: oklch(68% 0.14 355); --color-flow-pink-wash: oklch(95% 0.04 355);
