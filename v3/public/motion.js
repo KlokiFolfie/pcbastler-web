@@ -352,36 +352,31 @@ document.querySelectorAll('.segs input').forEach((r) => r.addEventListener('chan
   if (p) p.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }));
 
-// IT page: once, when the cards come into view, a cursor fades in, glides along an arc and presses a card (it selects nothing)
+// IT page: once, when the cards come into view, a plain arrow cursor glides in on one smooth arc and clicks a card (it selects nothing)
+// x and y run on two nested elements with different easings, so the path curves and the move eases in and out without stops
 (() => {
   const box = document.querySelector('.segs');
   if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const cards = box.querySelectorAll('.seg-card');
   const target = cards[matchMedia('(max-width: 40rem)').matches ? 0 : 1];
-  let anim, cur;
-  const stop = () => { anim && anim.cancel(); cur && cur.remove(); target.classList.remove('is-demo'); };
+  let cur, timers = [];
+  const stop = () => { timers.forEach(clearTimeout); cur && cur.remove(); cur = null; target.classList.remove('is-demo'); };
   const run = () => {
     if (box.querySelector('input:checked')) return;
     const b = box.getBoundingClientRect(), r = target.getBoundingClientRect();
     const x = r.left - b.left + r.width * 0.7, y = r.top - b.top + r.height * 0.6;
     cur = document.createElement('span'); cur.className = 'seg-cursor'; cur.setAttribute('aria-hidden', 'true');
-    cur.innerHTML = '<svg viewBox="0 0 24 24"><path d="M13.97 15.76a3 3 0 0 1 1.8-1.8l5.71-2.08a1 1 0 0 0-.1-1.8l-17-7a1 1 0 0 0-1.3 1.3l7 17a1 1 0 0 0 1.86-.04z"/></svg>';
+    cur.innerHTML = '<span class="seg-cursor-y"><svg viewBox="0 0 24 24"><path d="M4 2v17l4.5-4.2 3.1 6.8 2.7-1.2-3.1-6.7 6.3-.2z"/></svg></span>';
     box.append(cur);
-    const at = (dx, dy, s, o) => ({ transform: `translate(${x + dx}px, ${y + dy}px) scale(${s})`, opacity: o });
-    anim = cur.animate([
-      { ...at(120, 90, 1, 0), offset: 0, easing: 'ease-out' },
-      { ...at(80, 40, 1, 1), offset: 0.2, easing: 'ease-in-out' },
-      { ...at(25, 22, 1, 1), offset: 0.55, easing: 'ease-in-out' },
-      { ...at(0, 0, 1, 1), offset: 0.72 },
-      { ...at(0, 0, 0.8, 1), offset: 0.8, easing: 'ease-out' },
-      { ...at(0, 0, 1, 1), offset: 0.88 },
-      { ...at(0, 0, 1, 0), offset: 1 },
-    ], { duration: 2400, fill: 'forwards' });
-    setTimeout(() => target.classList.add('is-demo'), 1900);
-    setTimeout(() => target.classList.remove('is-demo'), 2250);
-    anim.onfinish = stop;
+    const fly = 900, press = fly + 150, total = press + 750;
+    cur.animate([{ transform: `translateX(${x + 150}px)` }, { transform: `translateX(${x}px)` }], { duration: fly, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', fill: 'both' });
+    cur.firstChild.animate([{ transform: `translateY(${y + 110}px)` }, { transform: `translateY(${y}px)` }], { duration: fly, easing: 'cubic-bezier(0.6, 0, 0.35, 1)', fill: 'both' });
+    cur.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.85 }, { opacity: 0 }], { duration: total, fill: 'both' });
+    // the click: a short squash, a small rebound, then rest
+    cur.querySelector('svg').animate([{ transform: 'scale(1)' }, { transform: 'scale(0.82)', offset: 0.35 }, { transform: 'scale(1.05)', offset: 0.7 }, { transform: 'scale(1)' }], { delay: press, duration: 280, easing: 'ease-in-out' });
+    timers = [setTimeout(() => target.classList.add('is-demo'), press + 100), setTimeout(() => target.classList.remove('is-demo'), press + 420), setTimeout(stop, total)];
   };
-  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); setTimeout(run, 600); } }, { threshold: 0.9 });
+  const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { io.disconnect(); timers.push(setTimeout(run, 600)); } }, { threshold: 0.9 });
   io.observe(target);
   box.addEventListener('pointerdown', stop); box.addEventListener('focusin', stop);
 })();

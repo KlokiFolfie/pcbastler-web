@@ -974,8 +974,10 @@ main > .story + .section::before { content: none; }
 .seg-card .seg-more { position: absolute; top: var(--space-md); right: var(--space-md); width: 20px; height: 20px; color: var(--color-muted); transition: rotate var(--dur-short) var(--ease-out); }
 .seg-card:has(input:checked) .seg-more { rotate: 180deg; color: var(--color-accent-deep); }
 .seg-card.is-demo { background: var(--color-paper-3); border-color: var(--color-accent-edge); box-shadow: var(--shadow-key-press); translate: 0 2px; }
-.seg-cursor { position: absolute; left: 0; top: 0; z-index: 2; width: 28px; height: 28px; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 3px var(--color-ink-2)); }
-.seg-cursor svg { width: 100%; height: 100%; fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 1.5; }
+/* a plain light arrow like the system pointer: no dark blob that reads as a crawling bug */
+.seg-cursor { position: absolute; left: 0; top: 0; z-index: 2; width: 24px; height: 24px; opacity: 0; pointer-events: none; }
+.seg-cursor-y { display: block; width: 100%; height: 100%; }
+.seg-cursor svg { display: block; width: 100%; height: 100%; fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.5; stroke-linejoin: round; transform-origin: 4px 2px; filter: drop-shadow(0 1px 1px var(--color-rule-2)); }
 @media (prefers-reduced-motion: reduce) { .seg-card .seg-more { transition: none; } }
 
 /* IT page: the safety note is a centred speech bubble (tail points up at the four layers); the audio/signage sheets are two equal plates with aligned label and detail columns */
