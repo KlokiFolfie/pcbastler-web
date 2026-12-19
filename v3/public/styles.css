@@ -86,6 +86,8 @@ html:not(.js) .motion-toggle { display: none; }
 .hero--stage { min-height: calc(100svh - 88px); display: grid; align-items: center; padding-block: var(--space-3xl); }
 .stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: center; }
 .stage h1 { max-width: 14ch; }
+/* the text column is narrow between tablet and wide desktop: the headline shrinks with it, so a long word (domácnosť) never breaks */
+@media (min-width: 60rem) and (max-width: 80rem) { .stage-text { container-type: inline-size; } .stage h1 { font-size: min(var(--text-display), 15cqi); } }
 .stage .lead { margin-top: var(--space-lg); color: var(--color-muted); }
 .crumb { margin-bottom: var(--space-md); font-size: var(--text-sm); }
 .crumb a { color: var(--color-muted); }
@@ -879,7 +881,7 @@ main > .story + .section::before { content: none; }
 }
 @media (prefers-reduced-motion: reduce) { .callbar { transition: none; } }
 
-/* Feature icons (PC and networks pages): one small move when the card appears, a lighter one on hover.
+/* Feature icons (PC, networks and smart home pages): one small move when the card appears, a lighter one on hover.
    Only transform and opacity, under 600 ms, all of it off under reduced motion. */
 .feat-ic { display: block; width: 36px; height: 36px; margin-bottom: var(--space-md); color: var(--color-accent-deep); }
 .feat-ic .ic { width: 100%; height: 100%; overflow: visible; }
@@ -920,12 +922,35 @@ main > .story + .section::before { content: none; }
   .is-in > .feat-ic--activity .ic { animation-name: ic-beat-y; }
   .features > div:hover .feat-ic--activity .ic { scale: 1 1.18; }
 
+  /* thermometer (smart home): the mercury rises, a little higher under the pointer */
+  .feat-ic--thermometer .m { transform-origin: 50% 100%; }
+  .is-in > .feat-ic--thermometer .m { animation-name: ic-grow; animation-duration: 700ms; }
+  .features > div:hover .feat-ic--thermometer .m { scale: 1 1.3; }
+  /* bulb: the rays switch on one after another, and flare under the pointer */
+  .feat-ic--lightbulb .x { transform-origin: 50% 50%; }
+  .is-in > .feat-ic--lightbulb .x { animation-name: ic-pop; }
+  .is-in > .feat-ic--lightbulb .x:nth-of-type(5) { animation-delay: calc(var(--d) + 280ms); }
+  .is-in > .feat-ic--lightbulb .x:nth-of-type(6) { animation-delay: calc(var(--d) + 360ms); }
+  .is-in > .feat-ic--lightbulb .x:nth-of-type(7) { animation-delay: calc(var(--d) + 440ms); }
+  .features > div:hover .feat-ic--lightbulb .x { scale: 1.6; }
+  /* chart: the bars grow from the axis, left to right */
+  .feat-ic--chart-column path:not(:first-of-type) { transform-origin: 50% 100%; }
+  .is-in > .feat-ic--chart-column path:not(:first-of-type) { animation-name: ic-grow; }
+  .is-in > .feat-ic--chart-column path:nth-of-type(3) { animation-delay: calc(var(--d) + 300ms); }
+  .is-in > .feat-ic--chart-column path:nth-of-type(2) { animation-delay: calc(var(--d) + 400ms); }
+  .features > div:hover .feat-ic--chart-column path:not(:first-of-type) { scale: 1 1.15; }
+  /* sprout: the leaves grow out of the ground and sway under the pointer */
+  .feat-ic--sprout path:not(:last-of-type) { transform-box: view-box; transform-origin: 12px 21px; }
+  .is-in > .feat-ic--sprout path:not(:last-of-type) { animation-name: ic-grow; animation-duration: 700ms; }
+  .features > div:hover .feat-ic--sprout path:not(:last-of-type) { rotate: -6deg; }
+
   @keyframes ic-spin { to { rotate: 360deg; } }
   @keyframes ic-needle { 0% { rotate: -165deg; animation-timing-function: var(--ease-in-out); } 45% { rotate: 75deg; animation-timing-function: var(--ease-out); } 100% { rotate: 0deg; } }
   @keyframes ic-pop { from { scale: 0; opacity: 0; } 70% { scale: 1.2; opacity: 1; } }
   @keyframes ic-buzz { 20% { rotate: -9deg; } 40% { rotate: 7deg; } 60% { rotate: -5deg; } 80% { rotate: 3deg; } }
   @keyframes ic-beat { 40% { scale: 1.35; } 70% { scale: 0.92; } }
   @keyframes ic-beat-y { from { scale: 1 0.2; } 60% { scale: 1 1.15; } }
+  @keyframes ic-grow { from { scale: 1 0; } 65% { scale: 1 1.12; } }
 }
 
 /* Back to top: appears after the first screen, faint until pointed at */

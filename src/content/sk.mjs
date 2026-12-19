@@ -192,13 +192,58 @@ export default {
         ['Prehľad', 'Spotrebu a teploty máte v mobile, takže viete, kde sa dá ušetriť.'],
         ['Záhrada', 'Polievanie beží podľa rozvrhu a z mobilu ho kedykoľvek zapnete alebo vypnete.'],
       ],
-      listTitle: 'Pre koho',
-      list: [
-        'Rodinný dom',
-        'Byt aj prenájom',
-        'Firmy a prevádzky',
-        'Hotové bývanie: bezdrôtovo, bez sekania do stien',
+      formChips: {
+        legend: 'Čo vás zaujíma (nepovinné)',
+        list: ['Kúrenie', 'Osvetlenie', 'Žalúzie a rolety', 'Záhrada a zavlažovanie', 'Spotreba energie', 'Prepojenie aplikácií'],
+      },
+      casesTitle: 'Kedy sa nám ozvať',
+      casesLead: 'Chytrá domácnosť sa väčšinou začína jednou z týchto situácií.',
+      cases: [
+        ['Sťahujete sa alebo prerábate', 'Kým sú steny otvorené, pripravíme vedenie aj pre veci, ktoré pridáte až neskôr. Potom už netreba nič sekať.'],
+        ['Bývate v hotovom a sekať nechcete', 'Hlavice, spínače aj senzory pripojíme bezdrôtovo. Namontujeme ich bez búrania a bez prachu.'],
+        ['Prenajímate byt alebo chatu', 'Pred príchodom hostí zakúrite z mobilu a po ich odchode kúrenie stiahnete. Kvôli tomu nemusíte nikam cestovať.'],
+        ['Máte prevádzku alebo kanceláriu', 'Svetlá a kúrenie idú podľa otváracích hodín. Večer nikto nemusí obchádzať miestnosti a kontrolovať, či všetko zhaslo.'],
+        ['Odchádzate na dovolenku', 'Kúrenie stiahnete z mobilu a deň pred návratom ho zase zapnete. Záhrada medzitým dostáva vodu podľa rozvrhu.'],
+        ['Máte viac aplikácií než izieb', 'Žiarovky v jednej aplikácii, termostat v druhej, zásuvky v tretej. Prepojíme ich do jednej.'],
       ],
+      together: {
+        title: 'Jeden systém namiesto piatich aplikácií',
+        open: 'Posledná situácia je najčastejšia. Chytrá domácnosť sa kupuje po kúskoch a veci, ktoré majú spolupracovať, o sebe navzájom nevedia.',
+        mark: 'o sebe navzájom nevedia',
+        body: [
+          'Žiarovka z jedného obchodu, termostat z druhého, zásuvka z akcie. Každá vec funguje, ale len sama za seba. Svetlá nevedia, že ste odišli, kúrenie nevie, že je otvorené okno, a vy prepínate medzi aplikáciami.',
+          'Keď to zariadime my, vyberieme zariadenia, ktoré sa spolu dorozumejú, a prepojíme ich do jednej aplikácie. Potom môže otvorené okno stiahnuť kúrenie a odchod z domu zhasnúť svetlá.',
+          'Celý dom ovládate z jedného miesta a pravidlá si môžete upraviť aj sami. Keď si nebudete vedieť rady, zavoláte jedno číslo.',
+        ],
+        points: ['Jedna aplikácia', 'Veci o sebe vedia', 'Jedno číslo na zavolanie'],
+      },
+      more: {
+        title: 'Čo sa dá pridať neskôr',
+        lead: 'Keď základ funguje, ďalšie veci pridáte jednu po druhej. Netreba plánovať všetko naraz.',
+        blocks: [
+          {
+            name: 'Dom a byt',
+            rows: [
+              ['Žalúzie a rolety', 'stiahnu sa, keď slnko pripeká do izby'],
+              ['Okná', 'keď je otvorené okno, v izbe sa nekúri'],
+              ['Zásuvky', 'vypnú, čo nemusí celú noc čakať v pohotovosti'],
+              ['Ovládanie', 'z mobilu, hlasom alebo vypínačom na stene'],
+            ],
+            note: 'Nová vec sa pripojí k tomu, čo už máte, a ovládate ju v tej istej aplikácii.',
+          },
+          {
+            name: 'Záhrada a okolie',
+            rows: [
+              ['Zavlažovanie', 'po zónach, trávnik zvlášť a záhony zvlášť'],
+              ['Vonkajšie svetlá', 'rozsvietia sa za súmraku a zhasnú v noci'],
+              ['Markíza', 'zatiahne sa, keď začne fúkať'],
+              ['Bazén', 'filtrácia beží podľa rozvrhu'],
+            ],
+            note: 'Zóny rozdelíme podľa záhrady, aby trávnik aj záhon dostali toľko vody, koľko potrebujú.',
+          },
+        ],
+        note: 'Vypínače na stene fungujú ďalej. Chytrý dom pribudne k tomu, na čo ste zvyknutí.',
+      },
       stepsTitle: 'Ako to prebieha',
       steps: [
         ['Plán', 'Prejdeme dom alebo byt a dohodneme, čím začať: kúrenie, svetlá alebo záhrada.'],
@@ -208,11 +253,11 @@ export default {
       ],
       perk: 'kúrenie, svetlá a zavlažovanie, bezdrôtovo a bez sekania do stien',
       rot: 'naplánujeme, prepojíme, zautomatizujeme',
-      mark: 'Kúpeľňa je teplá, keď do nej vojdete',
+      mark: ['Kúpeľňa je teplá, keď do nej vojdete', 'Začať môžete jednou vecou'],
       story: [
         'Ráno vyleziete spod periny a v kúpeľni je zima. Alebo presný opak: celý deň ste kúrili do prázdneho bytu, lebo pred odchodom nebol čas nič prestaviť.',
         'Kúrenie môže vedieť, kedy vstávate a kedy odchádzate. Kúpeľňa je teplá, keď do nej vojdete, a keď nie ste doma, zbytočne sa nekúri. Vy sa o to nemusíte starať.',
-        'Podobne to funguje so svetlami a záhradou. Večer nemusíte obchádzať izby, a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj bezdrôtovo.',
+        'Podobne to funguje so svetlami a záhradou. Večer nemusíte obchádzať izby, a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj [[bezdrôtovo|Zariadenia sa spájajú rádiom, nie káblom. Netreba ťahať nové vedenie ani sekať do stien.]].',
         'Napíšte nám, čo by mal dom robiť za vás.',
       ],
     },

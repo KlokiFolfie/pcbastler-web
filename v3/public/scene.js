@@ -7,6 +7,7 @@
   const ctx = canvas.getContext('2d');
   const hero = canvas.parentElement;
   const stage = hero.querySelector('.hero-stage');
+  const text = hero.querySelector('.stage-text');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   // Colours come from the brand tokens (the hero is an .on-dark band, so --color-ink is the light ink)
   const css = getComputedStyle(hero);
@@ -159,13 +160,22 @@
     const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
     gx += (tx - gx) * 0.05; gy += (ty - gy) * 0.05;
     ctx.clearRect(0, 0, W, H);
+    // the big model's circle: floaters fade out before they reach it, so two wireframes never cross
+    // and the text column the same way (on narrow screens the CSS mask cannot reach it, the text sits above the model)
+    const hr = hero.getBoundingClientRect();
+    let bc = null, tb = null;
+    if (big && stage) { const sr = stage.getBoundingClientRect(); if (sr.width > 0) bc = [sr.left - hr.left + sr.width / 2, sr.top - hr.top + sr.height / 2, Math.min(sr.width, sr.height) * 0.62]; }
+    if (text) { const r = text.getBoundingClientRect(); tb = [r.left - hr.left, r.top - hr.top, r.right - hr.left, r.bottom - hr.top]; }
     for (const o of objs.sort((a, b) => a.z - b.z)) {
       if (!still) {
         o.x += o.vx * dt; o.y += o.vy * dt; o.rx += o.sx * dt; o.ry += o.sy * dt;
         if (o.x < -0.1) o.x = 1.1; if (o.x > 1.1) o.x = -0.1; if (o.y < -0.15) o.y = 1.15; if (o.y > 1.15) o.y = -0.15;
       }
-      const par = 40 * o.z;
-      drawObj(o, o.x * W - gx * par, o.y * H - gy * par, o.size * o.z, 0.06 + o.z * 0.14, 1);
+      const par = 40 * o.z, ox = o.x * W - gx * par, oy = o.y * H - gy * par;
+      const reach = o.size * o.z * 0.6, clear = (d) => Math.min(1, Math.max(0, (d - reach) / 60));
+      const fade = (bc ? clear(Math.hypot(ox - bc[0], oy - bc[1]) - bc[2]) : 1)
+        * (tb ? clear(Math.hypot(Math.max(tb[0] - ox, 0, ox - tb[2]), Math.max(tb[1] - oy, 0, oy - tb[3]))) : 1);
+      if (fade > 0) drawObj(o, ox, oy, o.size * o.z, (0.06 + o.z * 0.14) * fade, 1);
     }
     if (big && stage) {
       const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
