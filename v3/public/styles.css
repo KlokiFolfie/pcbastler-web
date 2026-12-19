@@ -69,7 +69,7 @@ a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 /* floaters fade out behind the text column, so they never cross the headline or the lead */
-@media (min-width: 60rem) { .hero--stage .scene { mask-image: linear-gradient(90deg, transparent 0 38%, #000 58%); } }
+@media (min-width: 60rem) { .hero--stage .scene { mask-image: linear-gradient(90deg, transparent 0 38%, var(--color-ink) 58%); } }
 .cursor { color: var(--color-accent-deep); animation: blink 1s steps(1) 4; }
 .on-dark .cursor { color: var(--color-accent); }
 @keyframes blink { 50% { opacity: 0; } }
