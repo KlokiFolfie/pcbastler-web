@@ -2,6 +2,7 @@
 import assert from 'node:assert';
 import { readdirSync, readFileSync, existsSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import vm from 'node:vm';
 
 await import('./build.mjs');
 const bad = [];
@@ -36,4 +37,16 @@ for (const domain of ['pcbastler.sk', 'pcbastler.cz']) {
     if (!existsSync(join(root, font))) bad.push(`${domain}: missing ${font}`);
 }
 assert.deepEqual(bad, []);
+
+// 3D print estimate (calc.js): a 10 mm cube read as STL and OBJ measures 1000 mm³ and 600 mm²; a tiny print costs the minimum
+const ctx = { TextDecoder }; ctx.globalThis = ctx;
+vm.runInNewContext(readFileSync('v3/public/calc.js', 'utf8'), ctx);
+const P = ctx.PrintCalc, V = [[0, 0, 0], [10, 0, 0], [10, 10, 0], [0, 10, 0], [0, 0, 10], [10, 0, 10], [10, 10, 10], [0, 10, 10]];
+const F = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]];
+const stl = `solid c\n${F.map((f) => `facet normal 0 0 0\nouter loop\n${f.map((i) => `vertex ${V[i].join(' ')}`).join('\n')}\nendloop\nendfacet`).join('\n')}\nendsolid`;
+const cube = P.measure(P.readStl(new TextEncoder().encode(stl).buffer).tris);
+assert(Math.abs(cube.vol - 1000) < 1e-6 && Math.abs(cube.area - 600) < 1e-6 && cube.size.join() === '10,10,10', 'calc.js: STL cube');
+assert(Math.abs(P.measure(P.readObj(`${V.map((p) => `v ${p.join(' ')}`).join('\n')}\n${F.map((f) => `f ${f.map((i) => i + 1).join(' ')}`).join('\n')}`).tris).vol - 1000) < 1e-6, 'calc.js: OBJ cube');
+const est = P.estimate(cube, 1, { material: 'PLA', fill: 2, qty: 1 }, { wall: 1.2, infill: [0, 0, 1], materials: { PLA: 1.24 }, gramsPerHour: 12, discounts: [], spread: 0.1 }, { perGram: { PLA: 0.1 }, perHour: 1, setup: 0, min: 10 });
+assert(Math.abs(est.grams - 1.24) < 1e-9 && est.low === 10, 'calc.js: solid cube weight and minimum price');
 console.log('Smoke test OK');
