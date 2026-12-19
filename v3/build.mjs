@@ -570,7 +570,6 @@ function servicePage(site, lang, siteKey, id) {
   </div>
   ${motionToggle(t)}
 </section>
-${seg}
 <section class="section story${id === 'net' ? ' story--flow' : ''}">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
@@ -584,6 +583,7 @@ ${seg}
     ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>
+${seg}
 ${it}
 ${steps}
 ${servis}
