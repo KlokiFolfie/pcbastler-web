@@ -669,6 +669,13 @@ for (const [siteKey, site] of Object.entries(sites)) {
   writeFileSync(join(DIST, site.domain, '404.html'), layout({ site, siteKey, lang: site.lang, page: 'home', title: `404: PC Bastler`, description: nf[1],
     body: `<section class="hero hero--stage on-dark" aria-labelledby="h-hero"><div class="container stage"><div class="stage-text"><h1 id="h-hero">${esc(nf[0])}</h1><p class="lead">${esc(nf[1])}</p><p class="actions"><a class="btn btn--primary" href="/">${esc(nf[2])}</a></p></div><img class="nf-img" src="/img/crapintosh-404.gif" width="1080" height="1080" alt="Crapintosh: Error 404"></div></section>` })
     .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'));
+  // /dusk: hidden easter egg (spider.js). Not in PAGES, so it stays out of the menu, sitemap and llms.txt.
+  const dusk = { sk: ['Tu nič nie je.', 'Teda… skoro nič. Pohnite myšou.'], cs: ['Tady nic není.', 'Tedy… skoro nic. Pohněte myší.'] }[site.lang];
+  out(site.domain, 'dusk', layout({ site, siteKey, lang: site.lang, page: 'home', title: 'PC Bastler', description: dusk[0],
+    body: `<section class="section prose" style="min-height:100svh" aria-labelledby="h-hero"><div class="container"><h1 id="h-hero">${esc(dusk[0])}</h1><p class="lead">${esc(dusk[1])}</p></div></section>
+<script src="/${v('spider.js')}" defer></script>` })
+    .replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex, nofollow">')
+    .replace(/\s*<link rel="alternate"[^>]*>/g, '').replace(/\s*<meta property="og:url"[^>]*>/, ''));
   ABS = false;
   cpSync('v3/public', join(DIST, site.domain), { recursive: true });
   // styles.css @imports tokens.css and base.css: stamp those too, or they stay cached
