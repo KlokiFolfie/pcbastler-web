@@ -103,7 +103,8 @@ function logo() {
 
 const FLAG = {
   cz: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#d7141a"/><path d="M0 0l12 8L0 16z" fill="#11457e"/></svg>',
-  sk: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0b4ea2"/><rect y="10.67" width="24" height="5.33" fill="#ee1c25"/></svg>',
+  // Slovak flag needs the coat of arms; without it the tricolour is the Russian flag
+  sk: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0b4ea2"/><rect y="10.67" width="24" height="5.33" fill="#ee1c25"/><path d="M3.9 2.6h6.8v6q0 3.5-3.4 4.9-3.4-1.4-3.4-4.9z" fill="#fff"/><path d="M4.45 3.15h5.7v5.45q0 3-2.85 4.25-2.85-1.25-2.85-4.25z" fill="#ee1c25"/><path d="M4.6 10.3q.9-1 1.8-.35.85-1 1.7 0 .9-.65 1.8.35-.55 1.65-2.6 2.55-2.15-.9-2.7-2.55z" fill="#0b4ea2"/><path d="M7 4h.6v5.8H7zM6 5h2.6v.6H6zM5.4 6.8h3.8v.6H5.4z" fill="#fff"/></svg>',
   en: '<svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0l24 16M24 0L0 16" stroke="#fff" stroke-width="3"/><path d="M0 0l24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.2"/><path d="M12 0v16M0 8h24" stroke="#fff" stroke-width="5"/><path d="M12 0v16M0 8h24" stroke="#c8102e" stroke-width="3"/></svg>',
 };
 
