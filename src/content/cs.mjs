@@ -259,26 +259,24 @@ export default {
         ['Náhradní díly', 'Zlomená úchytka, krytka či kolečko? Navrhneme a vytiskneme.'],
         ['Prototypy', 'Kus, který vezmete do ruky a vyzkoušíte dřív, než nápad pošlete do výroby.'],
         ['Držáky a kryty', 'Držák na router pod stůl, kryt na elektroniku, organizér do dílny.'],
-        ['Díly ven', 'Úchytka na branku, kryt na zahradní světlo nebo držák na balkon. Z materiálu, který vydrží slunce, déšť i mráz.'],
+        ['Díly ven', 'Úchytka na branku, štítek nebo držák na balkon. Vytiskneme je z materiálu určeného ven.'],
       ],
       stepsTitle: 'Jak to probíhá',
       steps: [
-        ["Napíšete nám", "Popíšete, co se zlomilo nebo co je potřeba vyrobit, a pošlete fotku s rozměry. Ozveme se a domluvíme další krok."],
-        ["Posouzení", "Řekneme, jestli se díl vyplatí tisknout a z jakého materiálu. Cenu odsouhlasíte předem."],
+        ["Napíšete nám", "Popíšete, co se zlomilo nebo co je potřeba vyrobit, a pošlete fotku s rozměry. Řekneme, jestli se díl vyplatí tisknout a z jakého materiálu."],
         ["Model", "Pokud model nemáte, navrhneme ho podle původního kusu, fotky nebo náčrtu."],
-        ["Tisk", "Díl vytiskneme z materiálu, který se hodí k jeho použití."],
-        ["Zkouška", "Ověříme, jestli díl sedí a drží. Když je potřeba, rozměry doladíme a vytiskneme ho znovu."],
+        ["Tisk", "Díl vytiskneme a vyzkoušíme, jestli sedí."],
         ["Předání", "Hotový díl si převezmete osobně nebo vám ho pošleme kurýrem."],
       ],
       casesTitle: "Kdy se nám ozvat",
       casesLead: "Většinou to začne jednou z těchto situací.",
       cases: [
-        ["Zlomil se díl, který už nejde koupit", "Úchytka na šuplíku, západka na pračce, kolečko na vozíku. Výrobce je už nemá nebo se k nim nedostanete. Nový vyrobíme podle starého kusu."],
+        ["Zlomil se díl, který už nejde koupit", "Úchytka na šuplíku, západka na pračce, kolečko na vozíku. Výrobce je už nemá nebo se k nim nedostanete. Nový se často dá vyrobit podle starého kusu."],
         ["Prodává se jen celá sestava", "Kvůli malému kousku plastu byste kupovali celý kryt nebo celý mechanismus. Často stačí vytisknout jen ten jeden díl."],
-        ["Potřebujete držák přesně na míru", "Router pod stůl, nabíječka na zeď, kabely podél nábytku. Držák navrhneme podle vašich rozměrů, aby seděl tam, kam ho chcete dát."],
+        ["Potřebujete držák přesně na míru", "Router pod stůl, nabíječka na zeď, kabely podél nábytku. Držák navrhneme podle vašich rozměrů."],
         ["Máte nápad a chcete ho vzít do ruky", "Vytiskneme zkušební kus. Tvar i rozměry si ověříte dřív, než nápad pošlete do výroby."],
         ["Máte 3D model, ale ne tiskárnu", "Pošlete nám soubor, stažený z internetu nebo od konstruktéra. Podíváme se na něj, vytiskneme ho a řekneme, kdyby něco nesedělo."],
-        ["Elektronika potřebuje kryt", "Krabička na senzor z chytré domácnosti, kryt na [[Raspberry Pi|Malý počítač velký jako platební karta. Používá se na domácí servery, ovládání domácnosti a různé projekty.]] nebo na zdroj. Otvory na kabely a větrání budou tam, kde mají být."],
+        ["Potřebujete jen jeden kus", "Tiskneme od jednoho kusu. Nemusíte objednávat sérii, aby se vám vyplatilo vyrobit jeden zlomený díl."],
       ],
       make: {
         "title": "Co nám poslat a z čeho tiskneme",
@@ -319,19 +317,19 @@ export default {
               ],
               [
                 "ASA",
-                "ven, vydrží slunce, déšť i mráz"
+                "ven, odolnější vůči slunci a počasí"
               ],
               [
                 "TPU",
                 "pružný jako guma, na těsnění, nárazníky a nožičky"
               ]
             ],
-            "note": "Materiál vybereme podle toho, kde bude díl a co musí vydržet. Předem ho znát nemusíte."
+            "note": "Na požádání tiskneme i z exotičtějších materiálů. Pokud nevíte, který se hodí, klidně se zeptejte."
           }
         ]
       },
             formChips: {"legend": "Co potřebujete (nepovinné)", "list": ["Náhradní díl", "Držák nebo kryt", "Prototyp", "Díl ven", "Mám 3D model", "Potřebuji model"]},
-      perk: 'prototypy a náhradní díly, i na věci, které se už nevyrábějí',
+      perk: 'prototypy a náhradní díly od 1 kusu, i na věci, které se už nevyrábějí',
       rot: 'namodelujeme, vytiskneme, dodáme',
       mark: 'řekneme vám to rovnou',
       story: [
