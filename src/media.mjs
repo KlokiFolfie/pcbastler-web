@@ -1,6 +1,6 @@
 // Real client reviews (Google, Facebook, direct references). Chosen for relevance; spelling and punctuation
 // tidied for the site, meaning unchanged. Originals stay on the Google and Facebook profiles.
-// lang = language of the original text; en = translation shown on /en/ pages
+// lang = language of the original text; sk / cs / en = translation shown on pages in that language (missing = original)
 export const reviews = [
   {
     author: 'Vojtech R.', lang: 'sk',
@@ -35,6 +35,7 @@ export const reviews = [
   {
     author: 'Ondřej B.', lang: 'cs',
     text: 'Potřeboval jsem poštelovat počítač, jelikož profesionální servis to nedokázal za 3 dny a vrátil ho bez opravy. Tak jsem vyzkoušel PC Bastler. Lepší služby jsem ještě neviděl! Ochotně si pro PC přijel, počítač byl opraven za velmi krátkou dobu a vše funguje naprosto bez problémů. Tento servis jen a jen doporučuji: seriózní jednání a velmi super přístup!',
+    sk: 'Potreboval som doladiť počítač, lebo profesionálny servis to za 3 dni nedokázal a vrátil ho neopravený. Tak som vyskúšal PC Bastler. Lepšie služby som ešte nevidel! Ochotne si po PC prišiel, počítač bol opravený za veľmi krátky čas a všetko funguje úplne bez problémov. Tento servis len a len odporúčam: seriózne jednanie a super prístup!',
     en: 'I needed my PC tuned because a professional service couldn’t do it in 3 days and returned it unfixed. So I tried PC Bastler. I have never seen better service! He came to pick up the PC himself, it was repaired very quickly and everything works perfectly. I only and entirely recommend this service: serious dealing and a really great approach!',
   },
   {
@@ -60,21 +61,27 @@ export const reviews = [
   {
     author: 'Anna G.', lang: 'en',
     text: 'I needed a charger for an older Mac and I was desperate. Then a friend who has a friend who has another friend who knows someone from PC Bastler sent me a text; suddenly I got an offer and within days I had the product at home. The gentleman on the phone was a pro and clearly knows how to handle customers with difficult requests. He found the product somewhere, and now we get to use the older Mac instead of throwing it away. Prompt, very professional. Customer service as it should be. Thanks again!',
+    sk: 'Potrebovala som nabíjačku k staršiemu Macu a bola som zúfalá. Potom mi kamarátka, ktorá má kamarátku, ktorá má ďalšiu kamarátku, ktorá pozná niekoho z PC Bastler, poslala správu; zrazu som mala ponuku a o pár dní som mala produkt doma. Pán na telefóne bol profík a evidentne vie, ako na zákazníkov s náročnými požiadavkami. Produkt niekde zohnal a teraz môžeme starší Mac používať namiesto toho, aby sme ho vyhodili. Rýchlo a veľmi profesionálne. Zákaznícky servis, aký má byť. Ešte raz ďakujem!',
+    cs: 'Potřebovala jsem nabíječku ke staršímu Macu a byla jsem zoufalá. Pak mi kamarádka, která má kamarádku, která má další kamarádku, která zná někoho z PC Bastler, poslala zprávu; najednou jsem měla nabídku a za pár dní jsem měla produkt doma. Pán na telefonu byl profík a evidentně ví, jak na zákazníky s náročnými požadavky. Produkt někde sehnal a teď můžeme starší Mac používat, místo abychom ho vyhodili. Rychle a velmi profesionálně. Zákaznický servis, jaký má být. Ještě jednou děkuji!',
     en: 'I needed a charger for an older Mac and I was desperate. Then a friend who has a friend who has another friend who knows someone from PC Bastler sent me a text; suddenly I got an offer and within days I had the product at home. The gentleman on the phone was a pro and clearly knows how to handle customers with difficult requests. He found the product somewhere, and now we get to use the older Mac instead of throwing it away. Prompt, very professional. Customer service as it should be. Thanks again!',
   },
   {
     author: 'Sébastien S.', lang: 'en',
     text: 'Great and fast service! I recommend them to anyone who has any issue with their computer; this is the right place! Thank you so much for fixing my broken display so quickly and efficiently. AMAZING!',
+    sk: 'Skvelý a rýchly servis! Odporúčam každému, kto má akýkoľvek problém s počítačom; tu ste na správnom mieste! Veľká vďaka, že ste mi tak rýchlo a efektívne opravili rozbitý displej. ÚŽASNÉ!',
+    cs: 'Skvělý a rychlý servis! Doporučuji každému, kdo má jakýkoli problém s počítačem; tady jste na správném místě! Moc děkuji, že jste mi tak rychle a efektivně opravili rozbitý displej. ÚŽASNÉ!',
     en: 'Great and fast service! I recommend them to anyone who has any issue with their computer; this is the right place! Thank you so much for fixing my broken display so quickly and efficiently. AMAZING!',
   },
   {
     author: 'Dalibor O.', lang: 'cs',
     text: 'Delid: super odvedená práce, odvíčkování není poznat. Rychlé jednání i vyřízení.',
+    sk: 'Delid: super odvedená práca, odviečkovanie nie je poznať. Rýchle jednanie aj vybavenie.',
     en: 'Delid: great work, you can’t tell it was delidded. Quick communication and turnaround.',
   },
   {
     author: 'Patrik B.', lang: 'cs',
     text: 'Mohu jen doporučit. Tento člověk si umí vážit zákazníků: vše s vámi probere, pomůže vám, zaveze a napojí PC až k vám domů. Komunikace v pohodě, nemohu si stěžovat.',
+    sk: 'Môžem len odporučiť. Tento človek si vie vážiť zákazníkov: všetko s vami preberie, pomôže vám, dovezie a zapojí PC až k vám domov. Komunikácia v pohode, nemôžem sa sťažovať.',
     en: 'I can only recommend him. He knows how to value customers: he goes through everything with you, helps, delivers and sets the PC up right at your home. Communication is great, no complaints.',
   },
 ];

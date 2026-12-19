@@ -384,13 +384,13 @@ const ratingLine = (lang) => {
       ${card('Google', brand('google'), R.g, ratings.google.url, `<span class="stars">${star.repeat(5)}</span>`)}
     </ul>`;
 };
-const reviewsSection = (t, lang, showEn, dark = true) => `
+const reviewsSection = (t, lang, dark = true) => `
 <section class="section reviews${dark ? ' on-dark' : ''}" aria-labelledby="h-reviews">
   <div class="container voices" data-rv>
     <h2 id="h-reviews">${esc(t.ui.reviews)}</h2>
     ${ratingLine(lang)}
     <div class="rv">
-      <ol class="rv-list">${reviews.map((r) => `<li><figure><blockquote lang="${showEn ? 'en' : r.lang}"><p><span class="rv-full">${esc(showEn ? r.en : r.text)}</span><span class="rv-typed" aria-hidden="true"><span class="t-done"></span><span class="rv-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(showEn ? r.en : r.text)}</span></span></p></blockquote><figcaption class="cite">${esc(r.author)}${showEn && r.lang !== 'en' ? ` <span class="muted">(${esc(t.ui.translated[r.lang])})</span>` : ''}</figcaption></figure></li>`).join('')}</ol>
+      <ol class="rv-list">${reviews.map((r) => { const tr = r.lang !== lang && r[lang]; const text = tr || r.text; return `<li><figure><blockquote lang="${tr ? lang : r.lang}"><p><span class="rv-full">${esc(text)}</span><span class="rv-typed" aria-hidden="true"><span class="t-done"></span><span class="rv-cursor" aria-hidden="true">_</span><span class="t-rest">${esc(text)}</span></span></p></blockquote><figcaption class="cite">${esc(r.author)}${tr ? ` <span class="muted">(${esc(t.ui.translated[r.lang])})</span>` : ''}</figcaption></figure></li>`; }).join('')}</ol>
       <div class="dots">${reviews.map((r, i) => `<button class="dot" type="button" data-go="${i}" aria-label="${esc(r.author)}"${i ? '' : ' aria-current="true"'}></button>`).join('')}</div>
     </div>
   </div>
@@ -449,7 +449,7 @@ ${areaBlock(lang, true)}
     <p class="actions"><a class="btn btn--secondary" href="${charityUrl || '#kontakt'}"${charityUrl ? ' target="_blank" rel="noopener"' : ''}>${esc(t.ui.charity.cta)}</a></p>
   </div>
 </section>
-${reviewsSection(t, lang, showEn)}${contactBlock(site, lang, siteKey, { here })}`,
+${reviewsSection(t, lang)}${contactBlock(site, lang, siteKey, { here })}`,
   };
 }
 
@@ -584,7 +584,7 @@ ${seg}
 ${it}
 ${steps}
 ${servis}
-${reviewsSection(t, lang, lang === 'en', false)}
+${reviewsSection(t, lang, false)}
 ${contactBlock(site, lang, siteKey, { dark: true, here, chips: s.formChips })}
 ${serviceData(site, lang, id, s.name, s.meta || `${s.lead} ${s.short}`)}`,
   };
