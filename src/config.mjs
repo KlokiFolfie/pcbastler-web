@@ -25,6 +25,10 @@ export const sites = {
     email: 'info@pcbastler.sk', // TODO: confirm the address
     currency: 'EUR',
     prices: { diag: '20 €' }, // diagnostics fee, paid if the repair is declined
+    // 3D print estimate in EUR. PROPOSAL until the owner confirms (printCalc.draft marks it on the page):
+    // spool cost Bambu Lab EU store 12/2026, PLA Basic 22.99, ASA 31.99, TPU 95A HF 34.99 €/kg incl. VAT, about 2.5x for waste, supports and margin
+    vat: 0.23, // SK standard rate 2026 and 2027; 3D printing has no reduced rate. The print prices below are without VAT
+    print: { perGram: { PLA: 0.06, PETG: 0.07, ASA: 0.09, TPU: 0.1 }, perHour: 1.5, setup: 3, min: 10 },
     formKey: '13d21a88-60e1-40b2-8237-57c4dd02a96f', // Web3Forms access key for info@pcbastler.sk (6. 12. 2026)
     formProvider: 'Web3Forms',
     dpa: { name: 'Úrad na ochranu osobných údajov SR', url: 'https://dataprotection.gov.sk' },
@@ -41,6 +45,9 @@ export const sites = {
     email: 'info@pcbastler.cz', // TODO: confirm the address
     currency: 'CZK',
     prices: null, // TODO: diagnostika v Kč
+    // 3D print estimate in CZK. PROPOSAL until the owner confirms: the SK numbers at about 25 Kč/€
+    vat: 0, // the CZ business is not a VAT payer: the price is final, no VAT switch on the page
+    print: { perGram: { PLA: 1.5, PETG: 1.75, ASA: 2.25, TPU: 2.5 }, perHour: 40, setup: 75, min: 250 },
     formKey: '', // TODO: Web3Forms access key for info@pcbastler.cz
     formProvider: 'Web3Forms',
     dpa: { name: 'Úřad pro ochranu osobních údajů', url: 'https://uoou.gov.cz' },
@@ -52,4 +59,26 @@ export const sites = {
 export const ratings = {
   facebook: { url: 'https://www.facebook.com/PCBastlerSK/reviews', pct: 100, count: 42 },
   google: { url: 'https://www.google.com/maps/search/PC+Bastler+Hrub%C3%A1+Bor%C5%A1a', score: '5,0', count: 13 },
+};
+
+// 3D print price estimate (v3/public/calc.js), shared by both sites; prices per site are under sites.*.print.
+// Runs only in the visitor's browser: the model is never uploaded or stored.
+export const printCalc = {
+  draft: true, // TODO: proposed prices, the page says so; set false once the owner confirms the numbers
+  // Bambu Lab print volumes in mm (W × D × H). The size check uses the biggest printer marked `active`;
+  // mark A2L or P2S active once it is in the workshop
+  printers: [
+    { name: 'A1 mini', bed: [180, 180, 180], active: true },
+    { name: 'P2S', bed: [256, 256, 256], active: false },
+    { name: 'A2L', bed: [330, 320, 325], active: false },
+  ],
+  wall: 1.2, // mm of solid shell counted at full weight (about 3 perimeters, top and bottom)
+  infill: 0.15, // inside fill counted for the weight (the usual 15 %)
+  // print quality: price multiplier for Fast / Standard / Fine (layers about 0.28 / 0.20 / 0.12 mm); it also scales the shown print time.
+  // TODO confirm: Fast saves machine time but not filament, so 0.85 rather than 0.8; Fine takes about 1.6 to 1.8× as long
+  quality: [0.85, 1, 1.6],
+  materials: { PLA: 1.24, PETG: 1.27, ASA: 1.07, TPU: 1.21 }, // g/cm³, the same four materials the page lists
+  gramsPerHour: 15, // TODO confirm: average for typical parts on a Bambu Lab / Prusa machine, sets the machine time
+  discounts: [[10, 0.1], [50, 0.15]], // TODO confirm: [from N pieces, share off]
+  spread: 0.15, // the shown range: ±15 % around the computed price
 };
