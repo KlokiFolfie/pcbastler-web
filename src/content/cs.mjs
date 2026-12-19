@@ -293,7 +293,7 @@ export default {
           'Zálohujeme lokálně i do cloudu a držíme aktualizace a přístupy pod kontrolou.',
         ],
         ['Technika a vybavení', 'Počítače, notebooky, monitory i sítě: dodáme, nastavíme a předáme hotové.'],
-        ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit.'],
+        ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem. Poradu spustíte jedním klepnutím.'],
       ],
       seg: {
         "title": "Co provozujete?",
@@ -307,7 +307,7 @@ export default {
         "cards": [
           {
             "name": "Ubytování a gastro",
-            "examples": "penziony, hotely, ubytovny, restaurace, kavárny a bary",
+            "examples": "penziony, hotely, apartmány, ubytovny, restaurace, kavárny a bary",
             "icon": "bed-double",
             "chips": [
               0,
@@ -318,7 +318,7 @@ export default {
             "items": [
               [
                 "Wi-Fi pro hosty",
-                "oddělená od vaší sítě"
+                "rychlá, stabilní, oddělená od vaší sítě"
               ],
               [
                 "Panely a menu",
@@ -329,8 +329,8 @@ export default {
                 "po zónách, ovládání z mobilu"
               ],
               [
-                "Před sezónou",
-                "kontrola všeho, co přes zimu stálo"
+                "Pravidelná revize",
+                "techniky a systémů, nejen před sezónou"
               ]
             ]
           },
@@ -351,7 +351,7 @@ export default {
               ],
               [
                 "Wi-Fi v čekárně",
-                "oddělená od ordinačních počítačů"
+                "rychlá, stabilní, oddělená od ordinace"
               ],
               [
                 "Hlášení a panel",
@@ -379,6 +379,7 @@ export default {
               0,
               1,
               2,
+              3,
               4
             ],
             "items": [
@@ -389,6 +390,10 @@ export default {
               [
                 "Zálohy",
                 "lokálně, do cloudu i vlastní cloud na NAS"
+              ],
+              [
+                "Wi-Fi a síť",
+                "rychlá a stabilní v celé kanceláři"
               ],
               [
                 "Zasedačka",
@@ -449,7 +454,7 @@ export default {
               ],
               [
                 "Wi-Fi doma",
-                "pokryjeme celý dům"
+                "rychlá a stabilní v celém domě"
               ],
               [
                 "Pomoc, když se něco pokazí",
@@ -498,11 +503,11 @@ export default {
         ],
         [
           "Přibývá pobočka nebo se blíží sezóna",
-          "Nový prostor připravíme stejně jako ten první. Penziony před sezónou projdou všechno, co přes zimu stálo."
+          "Nový prostor připravíme stejně jako ten první. Před sezónou projdeme techniku a systémy, aby bylo vše připravené."
         ],
         [
           "Porady se na videohovoru trhají",
-          "Zasedačka s kamerou, mikrofony a displejem, kde stačí zapnout a mluvit. Slyší se všichni kolem stolu."
+          "Zařídíme zasedačku s kamerou, mikrofony a displejem. Poradu spustíte jedním klepnutím a druhá strana zřetelně slyší každého u stolu."
         ]
       ],
       together: {
@@ -510,7 +515,7 @@ export default {
         "open": "Za většinou těchto situací stojí totéž: technika, síť a zálohy od různých lidí, které nikdo nesladil. Mají fungovat jako jeden celek.",
         "mark": "fungovat jako jeden celek",
         "body": [
-          "Když počítače koupíte v jednom obchodě, Wi-Fi nechá dělat jiná firma a zálohy ještě další, každý vyřeší svou část. To, co je mezi nimi, nikdo nevlastní. Tiskárna nevidí síť, nový notebook se do zálohy nedostane a při poruše si dodavatelé ukazují jeden na druhého.",
+          "Když počítače koupíte v jednom obchodě, Wi-Fi nechá dělat jiná firma a zálohy ještě další, každý vyřeší svou část. Za to, aby to fungovalo dohromady, neodpovídá nikdo. Tiskárna nevidí síť, nový notebook se do zálohy nedostane a při poruše si dodavatelé ukazují jeden na druhého.",
           "Když to zařídíme my, vybereme věci tak, aby k sobě seděly, a nastavíme je v jednom kroku. Nemusíte nic skládat ani slaďovat. Při poruše zavoláte na jedno číslo.",
           "Šetří to čas i rozpočet. Nekoupíte zařízení, které se nehodí ke zbytku, a neplatíte více firem za to, že se neuměly domluvit."
         ],

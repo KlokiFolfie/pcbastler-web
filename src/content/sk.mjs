@@ -297,7 +297,7 @@ export default {
           'Technika a vybavenie',
           'Počítače, notebooky, monitory aj siete: dodáme, nastavíme a odovzdáme hotové.',
         ],
-        ['Videokonferencie', 'Zasadačka s kamerou, mikrofónmi a displejom, kde stačí zapnúť a hovoriť.'],
+        ['Videokonferencie', 'Zasadačka s kamerou, mikrofónmi a displejom. Poradu spustíte jedným ťuknutím.'],
       ],
       seg: {
         "title": "Čo prevádzkujete?",
@@ -311,7 +311,7 @@ export default {
         "cards": [
           {
             "name": "Ubytovanie a gastro",
-            "examples": "penzióny, hotely, ubytovne, reštaurácie, kaviarne a bary",
+            "examples": "penzióny, hotely, apartmány, ubytovne, reštaurácie, kaviarne a bary",
             "icon": "bed-double",
             "chips": [
               0,
@@ -322,7 +322,7 @@ export default {
             "items": [
               [
                 "Wi-Fi pre hostí",
-                "oddelená od vašej siete"
+                "rýchla, stabilná, oddelená od vašej siete"
               ],
               [
                 "Panely a menu",
@@ -333,8 +333,8 @@ export default {
                 "po zónach, ovládanie z mobilu"
               ],
               [
-                "Pred sezónou",
-                "kontrola všetkého, čo cez zimu stálo"
+                "Pravidelná revízia",
+                "techniky a systémov, nielen pred sezónou"
               ]
             ]
           },
@@ -355,7 +355,7 @@ export default {
               ],
               [
                 "Wi-Fi v čakárni",
-                "oddelená od ordinačných počítačov"
+                "rýchla, stabilná, oddelená od ordinácie"
               ],
               [
                 "Hlásenia a panel",
@@ -383,6 +383,7 @@ export default {
               0,
               1,
               2,
+              3,
               4
             ],
             "items": [
@@ -393,6 +394,10 @@ export default {
               [
                 "Zálohy",
                 "lokálne, do cloudu aj vlastný cloud na NAS"
+              ],
+              [
+                "Wi-Fi a sieť",
+                "rýchla a stabilná v celej kancelárii"
               ],
               [
                 "Zasadačka",
@@ -453,7 +458,7 @@ export default {
               ],
               [
                 "Wi-Fi doma",
-                "pokryjeme celý dom"
+                "rýchla a stabilná v celom dome"
               ],
               [
                 "Pomoc, keď sa niečo pokazí",
@@ -502,11 +507,11 @@ export default {
         ],
         [
           "Pribúda pobočka alebo sa blíži sezóna",
-          "Nový priestor pripravíme rovnako ako ten prvý. Penzióny pred sezónou prejdú všetko, čo cez zimu stálo."
+          "Nový priestor pripravíme rovnako ako ten prvý. Pred sezónou prejdeme techniku a systémy, aby bolo všetko pripravené."
         ],
         [
           "Porady sa na videohovore trhajú",
-          "Zasadačka s kamerou, mikrofónmi a displejom, kde stačí zapnúť a hovoriť. Počujú sa všetci okolo stola."
+          "Zariadime zasadačku s kamerou, mikrofónmi a displejom. Poradu spustíte jedným ťuknutím a druhá strana zreteľne počuje každého pri stole."
         ]
       ],
       together: {
@@ -514,7 +519,7 @@ export default {
         "open": "Za väčšinou týchto situácií stojí to isté: technika, sieť a zálohy od rôznych ľudí, ktoré nikto nezladil. Majú fungovať ako jeden celok.",
         "mark": "fungovať ako jeden celok",
         "body": [
-          "Keď počítače kúpite v jednom obchode, Wi-Fi nechá robiť iná firma a zálohy ešte ďalšia, každý vyrieši svoju časť. Čo je medzi nimi, nikto nevlastní. Tlačiareň nevidí sieť, nový notebook sa do zálohy nedostane a pri poruche si dodávatelia ukazujú jeden na druhého.",
+          "Keď počítače kúpite v jednom obchode, Wi-Fi nechá robiť iná firma a zálohy ešte ďalšia, každý vyrieši svoju časť. Za to, aby to fungovalo spolu, nezodpovedá nikto. Tlačiareň nevidí sieť, nový notebook sa do zálohy nedostane a pri poruche si dodávatelia ukazujú jeden na druhého.",
           "Keď to zariadime my, vyberieme veci tak, aby k sebe sedeli, a nastavíme ich v jednom kroku. Nemusíte nič skladať ani zosúlaďovať. Pri poruche zavoláte jedno číslo.",
           "Šetrí to čas aj rozpočet. Nekúpite zariadenie, ktoré sa nehodí k zvyšku, a neplatíte viac firiem za to, že sa nevedeli dohodnúť."
         ],

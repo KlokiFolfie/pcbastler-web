@@ -61,7 +61,10 @@ const stair = (text) => {
   if (w.length < 2) return esc(text);
   // break where the longer of the two lines is shortest
   const cut = (k) => [w.slice(0, k).join(' '), w.slice(k).join(' ')], long = (k) => Math.max(...cut(k).map((x) => x.length));
-  const best = w.slice(1).map((_, i) => i + 1).reduce((x, y) => (long(y) < long(x) ? y : x));
+  // a 2-letter line ("IT", "3D") looks like a mistake, so such titles stay on one line
+  const ks = w.slice(1).map((_, i) => i + 1).filter((k) => cut(k).every((x) => x.length > 2));
+  if (!ks.length) return `<span>${esc(text)}</span>`;
+  const best = ks.reduce((x, y) => (long(y) < long(x) ? y : x));
   return cut(best).map((x) => `<span>${esc(x)}</span>`).join(' ');
 };
 // numbered steps: up to four in a row, longer lists in threes; <span> is the yellow bar

@@ -303,7 +303,7 @@ export default {
         ],
         [
           'Video conferencing',
-          'A meeting room with camera, microphones and display. Switch on and start talking.',
+          'A meeting room with camera, microphones and display. One tap starts the meeting.',
         ],
       ],
       seg: {
@@ -318,7 +318,7 @@ export default {
         "cards": [
           {
             "name": "Accommodation and food service",
-            "examples": "guesthouses, hotels, hostels, restaurants, cafés and bars",
+            "examples": "guesthouses, hotels, apartments, hostels, restaurants, cafés and bars",
             "icon": "bed-double",
             "chips": [
               0,
@@ -329,7 +329,7 @@ export default {
             "items": [
               [
                 "Guest Wi-Fi",
-                "separate from your own network"
+                "fast, stable, separate from your network"
               ],
               [
                 "Signage and menus",
@@ -340,8 +340,8 @@ export default {
                 "by zone, controlled from a phone"
               ],
               [
-                "Before the season",
-                "a check of everything that sat idle over the winter"
+                "Regular check-ups",
+                "of hardware and systems, not just before the season"
               ]
             ]
           },
@@ -362,7 +362,7 @@ export default {
               ],
               [
                 "Waiting-room Wi-Fi",
-                "separate from the surgery computers"
+                "fast, stable, separate from the surgery"
               ],
               [
                 "Announcements and a screen",
@@ -390,6 +390,7 @@ export default {
               0,
               1,
               2,
+              3,
               4
             ],
             "items": [
@@ -400,6 +401,10 @@ export default {
               [
                 "Backups",
                 "local, in the cloud, and your own cloud on a NAS"
+              ],
+              [
+                "Wi-Fi and network",
+                "fast and stable across the office"
               ],
               [
                 "Meeting room",
@@ -460,7 +465,7 @@ export default {
               ],
               [
                 "Wi-Fi at home",
-                "covering the whole house"
+                "fast and stable across the whole house"
               ],
               [
                 "Help when something breaks",
@@ -509,11 +514,11 @@ export default {
         ],
         [
           "A new branch opens or the season is close",
-          "We prepare the new space the same way as the first. Before the season, guesthouses go through everything that sat idle over the winter."
+          "We prepare the new space the same way as the first. Before the season we check the hardware and systems so everything is ready."
         ],
         [
           "Meetings keep breaking up on video calls",
-          "A meeting room with a camera, microphones and a display, where you switch on and talk. Everyone around the table can hear everyone."
+          "We set up a meeting room with a camera, microphones and a display. One tap starts the call, and the other side hears everyone at the table clearly."
         ]
       ],
       together: {
@@ -521,7 +526,7 @@ export default {
         "open": "Behind most of these situations sits the same thing: hardware, network and backups from different people that nobody tied together. They should work as one whole.",
         "mark": "work as one whole",
         "body": [
-          "Buy the computers in one shop, leave the Wi-Fi to another company and the backups to a third, and each solves its own part. Nobody owns what sits between them. The printer cannot see the network, a new laptop never makes it into the backup, and when something breaks the suppliers point at each other.",
+          "Buy the computers in one shop, leave the Wi-Fi to another company and the backups to a third, and each solves its own part. Nobody is responsible for making it all work together. The printer cannot see the network, a new laptop never makes it into the backup, and when something breaks the suppliers point at each other.",
           "When we set it up, we choose things that fit together and configure them in one go. You do not assemble or reconcile anything. When something fails, you call one number.",
           "It saves time and budget. You do not buy a device that does not suit the rest, and you do not pay several firms for failing to agree."
         ],

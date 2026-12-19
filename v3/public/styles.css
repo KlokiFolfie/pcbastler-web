@@ -928,7 +928,7 @@ main > .story + .section::before { content: none; }
 @media (max-width: 40rem) { .js .to-top { bottom: calc(var(--space-sm) + 76px); right: var(--space-md); } } /* above the call bar */
 
 /* IT page: pick the kind of business, the answer opens below; the form has service chips */
-#h-seg + .lead { max-width: 60ch; margin-top: var(--space-md); }
+#h-seg + .lead { max-width: none; margin-top: var(--space-md); }
 .segs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-xl) 0 0; padding: 0; border: 0; }
 .seg-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-xs); padding: var(--space-lg); cursor: pointer; background: var(--color-key-face); border: var(--rule-hair) solid var(--color-key-edge); border-radius: var(--radius-input); box-shadow: var(--shadow-key); transition: translate var(--dur-micro) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
 .seg-card input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; }
@@ -943,6 +943,7 @@ main > .story + .section::before { content: none; }
 .seg-panel { display: none; padding: var(--space-xl); }
 .seg-panel h3 { font-size: var(--text-2xl); margin-bottom: var(--space-md); }
 .seg-panel .rows { max-width: 48rem; }
+.seg-panel .rows > li > span { max-width: none; }
 .seg-panel p:not(.actions) { max-width: 60ch; color: var(--color-ink-2); }
 .segs:has(input[value="0"]:checked) ~ .seg-panels [data-q="0"], .segs:has(input[value="1"]:checked) ~ .seg-panels [data-q="1"], .segs:has(input[value="2"]:checked) ~ .seg-panels [data-q="2"],
 .segs:has(input[value="3"]:checked) ~ .seg-panels [data-q="3"], .segs:has(input[value="4"]:checked) ~ .seg-panels [data-q="4"], .segs:has(input[value="5"]:checked) ~ .seg-panels [data-q="5"] { display: block; }
