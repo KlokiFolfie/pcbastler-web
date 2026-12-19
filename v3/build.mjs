@@ -467,10 +467,13 @@ const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com
 // brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
 const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
-const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'], print: ['puzzle', 'lightbulb', 'box', 'sun'] };
-const caseIcons = { it: ['store', 'cpu', 'router', 'lock-keyhole', 'calendar-check', 'users'], print: ['wrench', 'package', 'ruler', 'lightbulb', 'file-box', 'box'] };
-// two equal plates, each a heading with an icon, label/value rows and a quiet note
-const platesOf = (blocks, icons) => `<div class="sheets sheets--av">${blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(icons[i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${rich(esc(k))}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="muted">${rich(esc(b.note))}</p></div>`).join('')}</div>`;
+const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'], smart: ['thermometer', 'lightbulb', 'chart-column', 'sprout'], print: ['puzzle', 'lightbulb', 'box', 'sun'] };
+// icons of the extra sections: situations, the three points under "one supplier / one system", the two add-on sheets
+const sectionIcons = {
+  it: { cases: ['store', 'cpu', 'router', 'lock-keyhole', 'calendar-check', 'users'], points: ['network', 'phone', 'clock'], blocks: ['tv-minimal', 'speaker'] },
+  smart: { cases: ['cable', 'house-wifi', 'bed-double', 'store', 'calendar-check', 'smartphone'], points: ['smartphone', 'network', 'phone'], blocks: ['house', 'sprout'] },
+  print: { cases: ['wrench', 'package', 'ruler', 'lightbulb', 'file-box', 'box'], blocks: ['ruler-dimension-line', 'layers'] },
+};
 // a row of cards with a line icon, a heading and a sentence; the IT page reuses it for its six situations (3 per row)
 const featuresOf = (s, id, list = s.features, icons = featureIcons[id], cls = '') => `<div class="features${cls}">${list.map(([a, b], i) => `<div data-reveal style="--i:${i}">${icons ? `<span class="feat-ic feat-ic--${icons[i]}">${ico(icons[i])}</span>` : ''}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></div>`).join('')}</div>`;
 
@@ -486,20 +489,12 @@ function servicePage(site, lang, siteKey, id) {
   // "[text](it)" in a story paragraph links to that page in the same language
   const mark = (x, m0 = s.mark) => rich([].concat(m0).reduce((h, m) => h.replace(esc(m), (t) => `<mark>${t}</mark>`), esc(x)))
     .replace(/\[([^\]]+)\]\((\w+)\)/g, (_, text, page) => `<a href="${rel(here, pathOf(lang, page))}">${text}</a>`);
-  // IT services: situations, one supplier, security, signage and sound (texts in src/content, the `it` block)
-  // "When to call us": six situations, 3 per row (IT, 3D printing)
-  const cases = s.cases ? `<section class="section" aria-labelledby="h-cases">
-  <div class="container">
-    <h2 id="h-cases">${esc(s.casesTitle)}</h2>
-    <p class="lead">${esc(s.casesLead)}</p>
-    ${featuresOf(s, id, s.cases, caseIcons[id], ' features--3')}
-  </div>
-</section>` : '';
-  let it = '', seg = '';
-  if (s.together) {
-    const { together: tg, trust: tr, av, seg: sg } = s;
-    // pick the kind of business (radios + :has, no script needed); the answer opens below, motion.js only ticks the matching form chips
-    seg = `<section class="section" id="typ" aria-labelledby="h-seg">
+  // extra sections of the IT and smart home pages, each only if its block is in src/content:
+  // business picker (IT), situations, one supplier / one system, security (IT), add-ons (panels and sound / what to add later)
+  const X = sectionIcons[id] || {};
+  const { together: tg, trust: tr, seg: sg } = s, av = s.av || s.more;
+  // pick the kind of business (radios + :has, no script needed); the answer opens below, motion.js only ticks the matching form chips
+  const seg = sg ? `<section class="section" id="typ" aria-labelledby="h-seg">
   <div class="container">
     <h2 id="h-seg">${esc(sg.title)}</h2>
     <p class="lead">${esc(sg.lead)}</p>
@@ -507,14 +502,21 @@ function servicePage(site, lang, siteKey, id) {
     <div class="seg-panels" aria-live="polite">${sg.cards.map((c, i) => `<div class="seg-panel plate" data-q="${i}"><h3>${esc(sg.panelTitle)}</h3><ul class="rows">${c.items.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.cta)}</a></p></div>`).join('')}<div class="seg-panel plate" data-q="${sg.cards.length}"><h3>${esc(sg.other.name)}</h3><p>${esc(sg.other.text)}</p><p class="actions"><a class="btn btn--primary" href="#kontakt">${esc(sg.other.cta)}</a></p></div></div>
     <p class="seg-know">${esc(sg.know[0])} <a class="textlink" href="#kontakt">${esc(sg.know[1])}</a></p>
   </div>
-</section>`;
-    it = `<section class="section" aria-labelledby="h-together">
+</section>` : '';
+  const it = (s.cases ? `<section class="section" aria-labelledby="h-cases">
+  <div class="container">
+    <h2 id="h-cases">${esc(s.casesTitle)}</h2>
+    <p class="lead">${esc(s.casesLead)}</p>
+    ${featuresOf(s, id, s.cases, X.cases, ' features--3')}
+  </div>
+</section>` : '') + (tg ? `
+<section class="section" aria-labelledby="h-together">
   <div class="container">
     <h2 id="h-together">${esc(tg.title)}</h2>
-    <div class="servis-story"><p class="story-open">${mark(tg.open, tg.mark)}</p><div class="story-body">${tg.body.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
-    <ul class="fixes fixes--sum">${tg.points.map((x, i) => `<li>${ico(['network', 'phone', 'clock'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <div class="servis-story"><p class="story-open">${mark(tg.open, tg.mark)}</p><div class="story-body">${tg.body.map((x) => `<p>${rich(esc(x))}</p>`).join('')}</div></div>
+    <ul class="fixes fixes--sum">${tg.points.map((x, i) => `<li>${ico(X.points[i])}<span>${esc(x)}</span></li>`).join('')}</ul>
   </div>
-</section>
+</section>` : '') + (tr ? `
 <section class="section" aria-labelledby="h-trust">
   <div class="container">
     <h2 id="h-trust">${esc(tr.title)}</h2>
@@ -522,23 +524,15 @@ function servicePage(site, lang, siteKey, id) {
     <ul class="layers">${tr.layers.map(([a, b], i) => `<li data-reveal style="--i:${i}">${ico(['laptop-minimal', 'router', 'database-backup', 'calendar-check'][i])}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></li>`).join('')}</ul>
     <p class="trust-note">${esc(tr.note)}</p>
   </div>
-</section>
+</section>` : '') + (av ? `
 <section class="section" aria-labelledby="h-av">
   <div class="container">
     <h2 id="h-av">${esc(av.title)}</h2>
     <p class="lead">${esc(av.lead)}</p>
-    ${platesOf(av.blocks, ['tv-minimal', 'speaker'])}
+    <div class="sheets sheets--av">${av.blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(X.blocks[i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${rich(esc(k))}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="muted">${rich(esc(b.note))}</p></div>`).join('')}</div>${av.note ? `
+    <p class="trust-note">${rich(esc(av.note))}</p>` : ''}
   </div>
-</section>`;
-  }
-  // 3D printing: what to send us and what we print from, two plates like the IT signage and sound
-  const make = s.make ? `<section class="section" aria-labelledby="h-make">
-  <div class="container">
-    <h2 id="h-make">${esc(s.make.title)}</h2>
-    <p class="lead">${esc(s.make.lead)}</p>
-    ${platesOf(s.make.blocks, ['ruler-dimension-line', 'layers'])}
-  </div>
-</section>` : '';
+</section>` : '');
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
@@ -592,7 +586,7 @@ function servicePage(site, lang, siteKey, id) {
     <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>`).join('')}${s.delid ? tipLine(s.delid) : ''}</div>
   </div>
 </section>
-<section class="section${id === 'net' || id === 'smart' ? ' net-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' ? ' net-features' : ''}" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s, id)}
@@ -600,9 +594,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
 </section>
 ${seg}
-${cases}
 ${it}
-${make}
 ${steps}
 ${servis}
 ${reviewsSection(t, lang, false)}
