@@ -1090,3 +1090,14 @@ main > .story + .section::before { content: none; }
 @media (prefers-reduced-motion: reduce) { .calc-drop { transition: none; } }
 .calc-vat { margin: var(--space-sm) 0 0; padding: 0; border: 0; }
 .calc-vat .chip span { min-height: 40px; font-size: var(--text-sm); }
+/* quality: one note under the chips for the chosen level; another material asks what and swaps the price for a line */
+.calc-q-note { display: none; margin-top: var(--space-xs); font-size: var(--text-sm); max-width: 52ch; }
+.calc-opts fieldset:has([name=calc-q][value="0"]:checked) [data-q="0"], .calc-opts fieldset:has([name=calc-q][value="1"]:checked) [data-q="1"], .calc-opts fieldset:has([name=calc-q][value="2"]:checked) [data-q="2"] { display: block; }
+.calc-other { display: none; margin-top: var(--space-sm); font-size: var(--text-sm); }
+.calc-other input { display: block; width: 100%; max-width: 24rem; min-height: 44px; margin-top: var(--space-2xs); padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: inherit; }
+.calc-opts fieldset:has([value=other]:checked) .calc-other { display: block; }
+.calc.has-model .calc-res > .calc-other-note, .calc.is-other .calc-res > :is(.calc-price-label, .calc-price, .calc-vat, .calc-off, .calc-note) { display: none; }
+.calc.has-model.is-other .calc-res > .calc-other-note { display: block; color: var(--color-ink); }
+.calc.is-other .calc-facts > div:not(:first-child) { display: none; }
+.calc-unit select:focus-visible, .calc-other input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.calc-price strong, .calc-facts dd, .calc-qty input { font-variant-numeric: tabular-nums; }

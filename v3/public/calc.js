@@ -89,13 +89,13 @@
     return { vol: Math.abs(vol) / 6, area, size: hi.map((h, a) => h - lo[a]), lo, hi };
   }
 
-  // one piece: walls at full density, the inside at the chosen infill; machine time from grams per hour
+  // one piece: walls at full density, the inside at the usual infill; machine time from grams per hour; quality multiplies price and time
   function estimate(m, f, o, c, p) {
     const mm3 = m.vol * f ** 3, shell = Math.min(mm3, m.area * f * f * c.wall);
-    const grams = ((shell + (mm3 - shell) * c.infill[o.fill]) / 1000) * c.materials[o.material];
-    const hours = grams / c.gramsPerHour;
+    const grams = ((shell + (mm3 - shell) * c.infill) / 1000) * c.materials[o.material];
+    const q = c.quality[o.quality], hours = (grams / c.gramsPerHour) * q;
     const off = c.discounts.reduce((d, [from, x]) => (o.qty >= from ? x : d), 0);
-    const total = Math.max(p.min, (grams * p.perGram[o.material] + hours * p.perHour) * o.qty * (1 - off) + p.setup);
+    const total = Math.max(p.min, (grams * p.perGram[o.material] * q + hours * p.perHour) * o.qty * (1 - off) + p.setup);
     return { grams, hours: hours * o.qty, off, low: Math.max(p.min, total * (1 - c.spread)), high: total * (1 + c.spread) };
   }
 
@@ -115,7 +115,7 @@
   let model = null, name = '';
 
   const input = $('input[type=file]'), drop = $('.calc-drop'), err = $('.calc-err'), canvas = $('canvas');
-  const opts = () => ({ material: $('[name=calc-mat]:checked').value, fill: +$('[name=calc-fill]:checked').value, qty: Math.max(1, Math.min(999, Math.round(+$('[name=calc-qty]').value) || 1)) });
+  const opts = () => ({ material: $('[name=calc-mat]:checked').value, quality: +$('[name=calc-q]:checked').value, qty: Math.max(1, Math.min(999, Math.round(+$('[name=calc-qty]').value) || 1)) });
   const unit = () => +$('[name=calc-unit]').value;
 
   function show(msg) { err.textContent = msg; err.hidden = !msg; }
@@ -123,7 +123,10 @@
   function update() {
     const res = $('.calc-res');
     if (!model) return;
-    const f = unit(), o = opts(), e = estimate(model.m, f, o, C, P);
+    const f = unit(), o = opts(), other = o.material === 'other';
+    // another material: no price from here, the size still shows and the enquiry carries the wish
+    root.classList.toggle('is-other', other);
+    const e = estimate(model.m, f, other ? { ...o, material: 'PLA' } : o, C, P);
     const size = model.m.size.map((x) => x * f);
     $('[data-out=size]').textContent = `${size.map((x) => num.format(x)).join(' × ')} mm`;
     $('[data-out=weight]').textContent = `${num.format(e.grams)} g`;
@@ -142,7 +145,7 @@
     const bed = [...C.bed].sort((a, b) => a - b), fits = [...size].sort((a, b) => a - b).every((x, i) => x <= bed[i]);
     show(!fits ? T.big.replace('{bed}', C.bed.join(' × ') + ' mm') : Math.max(...size) < 3 ? T.small : '');
     res.dataset.summary = [`${T.mail[0]}`, `${T.mail[1]}: ${name}`, `${T.size}: ${$('[data-out=size]').textContent}`,
-      `${T.material}: ${o.material}, ${$('[name=calc-fill]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, `${T.result}: ${price.textContent} ${vatText}`].join('\n');
+      `${T.material}: ${other ? `${T.other}: ${$('[name=calc-other]').value.trim() || '?'}` : o.material}`, `${T.quality}: ${$('[name=calc-q]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, ...(other ? [] : [`${T.result}: ${price.textContent} ${vatText}`])].join('\n');
   }
 
   // a flat-shaded view from above and to the side, so the person sees it is the right file
@@ -201,11 +204,13 @@
   }
 
   input.addEventListener('change', () => load(input.files[0]));
-  ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
-  ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-over'); }));
-  drop.addEventListener('drop', (e) => load(e.dataTransfer.files[0]));
+  // the whole plate takes a dropped file, also over the preview once a model is loaded (else the browser would open the file itself)
+  ['dragenter', 'dragover'].forEach((ev) => root.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-over'); }));
+  ['dragleave', 'drop'].forEach((ev) => root.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('is-over'); }));
+  root.addEventListener('drop', (e) => load(e.dataTransfer.files[0]));
   root.addEventListener('change', (e) => { if (e.target !== input) update(); });
   $('[name=calc-qty]').addEventListener('input', update);
+  $('[name=calc-other]').addEventListener('input', update);
   root.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => { const q = $('[name=calc-qty]'); q.value = Math.max(1, Math.min(999, (+q.value || 1) + +b.dataset.qty)); update(); }));
   $('[data-again]').addEventListener('click', () => input.click());
   addEventListener('resize', () => model && draw(0));

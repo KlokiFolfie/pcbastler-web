@@ -9,3 +9,6 @@
 - Návrh cien podľa filamentov Bambu Lab (EU e-shop, 12/2026): PLA 0,06, PETG 0,07, ASA 0,09, TPU 0,10 €/g, 1,5 €/h, príprava 3 €, minimum 10 €, zľava 10 % od 10 ks a 15 % od 50 ks; CZ prepočet cca 25 Kč/€. Stále s označením „Ukážkové ceny“, čaká na potvrdenie.
 - Prepínač s DPH / bez DPH na .sk (23 %, ceny v configu sú bez DPH, predvolene s DPH). Na .cz prepínač nie je, cena je konečná s poznámkou „nejsme plátci DPH“ (`sites.*.vat`).
 - Kontrola rozmeru podľa tlačiarní Bambu Lab: A1 mini 180³ (aktívna), P2S 256³ a A2L 330 × 320 × 325 mm (zapnúť `active`, keď pribudnú).
+- Namiesto pevnosti výber kvality Rýchla / Štandardná / Jemná (vrstvy cca 0,28 / 0,2 / 0,12 mm) ako násobič ceny a času 0,85× / 1× / 1,6× (`printCalc.quality`), pod voľbou krátky popis.
+- Materiál „Iný“: zákazník napíše aký, cena sa nevyráta, ukáže sa výzva na dopyt a materiál ide do správy.
+- Review (ponytail): súbor sa dá pustiť na celú dosku aj po nahratí modelu. Impeccable: fokus pri výbere jednotiek a poli materiálu, čísla s rovnakou šírkou.

@@ -550,12 +550,15 @@ function servicePage(site, lang, siteKey, id) {
         <p class="calc-priv">${ico('shield-check')}<span>${esc(k.privacy)}</span></p>
       </div>
       <div class="calc-opts">
-        <fieldset><legend>${esc(k.material)}</legend><div class="chips">${Object.keys(printCalc.materials).map((m, i) => `<label class="chip"><input type="radio" name="calc-mat" value="${m}"${i ? '' : ' checked'}><span>${m}</span></label>`).join('')}</div></fieldset>
-        <fieldset><legend>${esc(k.fill)}</legend><div class="chips">${k.fills.map((x, i) => `<label class="chip"><input type="radio" name="calc-fill" value="${i}"${i === 1 ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>
+        <fieldset><legend>${esc(k.material)}</legend><div class="chips">${[...Object.keys(printCalc.materials), 'other'].map((m, i) => `<label class="chip"><input type="radio" name="calc-mat" value="${m}"${i ? '' : ' checked'}><span>${m === 'other' ? esc(k.other) : m}</span></label>`).join('')}</div>
+          <label class="calc-other">${esc(k.otherAsk)}<input name="calc-other" maxlength="80" placeholder="${esc(k.otherHint)}"></label></fieldset>
+        <fieldset><legend>${esc(k.quality)}</legend><div class="chips">${k.qualities.map(([x], i) => `<label class="chip"><input type="radio" name="calc-q" value="${i}"${i === 1 ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>
+          ${k.qualities.map(([, d], i) => `<p class="calc-q-note muted" data-q="${i}">${esc(d)}</p>`).join('')}</fieldset>
         <div class="calc-qty"><label for="calc-qty-${lang}">${esc(k.qty)}</label><div><button type="button" data-qty="-1" aria-label="${esc(k.less)}">${ico('minus')}</button><input id="calc-qty-${lang}" name="calc-qty" type="number" inputmode="numeric" min="1" max="999" value="1"><button type="button" data-qty="1" aria-label="${esc(k.more)}">${ico('plus')}</button></div></div>
         <div class="calc-res" aria-live="polite">
           <p class="calc-empty muted">${esc(k.empty)}</p>
           <dl class="calc-facts"><div><dt>${esc(k.size)}</dt><dd data-out="size"></dd></div><div><dt>${esc(k.weight)}</dt><dd data-out="weight"></dd></div><div><dt>${esc(k.time)}</dt><dd data-out="time"></dd></div></dl>
+          <p class="calc-other-note">${esc(k.otherNote)}</p>
           <p class="calc-price-label">${esc(k.result)}${printCalc.draft ? ` <span class="calc-draft">${esc(k.draft)}</span>` : ''}</p>
           <p class="calc-price"><strong data-out="price"></strong> <span class="muted" data-out="vat"></span></p>
           ${site.vat ? `<fieldset class="calc-vat"><legend class="visually-hidden">${esc(k.vatLegend)}</legend><div class="chips">${k.vatSwitch.map((x, i) => `<label class="chip"><input type="radio" name="calc-vat" value="${i ? 0 : 1}"${i ? '' : ' checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>` : ''}

@@ -47,6 +47,6 @@ const stl = `solid c\n${F.map((f) => `facet normal 0 0 0\nouter loop\n${f.map((i
 const cube = P.measure(P.readStl(new TextEncoder().encode(stl).buffer).tris);
 assert(Math.abs(cube.vol - 1000) < 1e-6 && Math.abs(cube.area - 600) < 1e-6 && cube.size.join() === '10,10,10', 'calc.js: STL cube');
 assert(Math.abs(P.measure(P.readObj(`${V.map((p) => `v ${p.join(' ')}`).join('\n')}\n${F.map((f) => `f ${f.map((i) => i + 1).join(' ')}`).join('\n')}`).tris).vol - 1000) < 1e-6, 'calc.js: OBJ cube');
-const est = P.estimate(cube, 1, { material: 'PLA', fill: 2, qty: 1 }, { wall: 1.2, infill: [0, 0, 1], materials: { PLA: 1.24 }, gramsPerHour: 12, discounts: [], spread: 0.1 }, { perGram: { PLA: 0.1 }, perHour: 1, setup: 0, min: 10 });
+const est = P.estimate(cube, 1, { material: 'PLA', quality: 1, qty: 1 }, { wall: 1.2, infill: 1, quality: [0.85, 1, 1.6], materials: { PLA: 1.24 }, gramsPerHour: 12, discounts: [], spread: 0.1 }, { perGram: { PLA: 0.1 }, perHour: 1, setup: 0, min: 10 });
 assert(Math.abs(est.grams - 1.24) < 1e-9 && est.low === 10, 'calc.js: solid cube weight and minimum price');
 console.log('Smoke test OK');

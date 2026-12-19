@@ -73,7 +73,10 @@ export const printCalc = {
     { name: 'A2L', bed: [330, 320, 325], active: false },
   ],
   wall: 1.2, // mm of solid shell counted at full weight (about 3 perimeters, top and bottom)
-  infill: [0.15, 0.3, 1], // inside fill for Light / Standard / Solid
+  infill: 0.15, // inside fill counted for the weight (the usual 15 %)
+  // print quality: price multiplier for Fast / Standard / Fine (layers about 0.28 / 0.20 / 0.12 mm); it also scales the shown print time.
+  // TODO confirm: Fast saves machine time but not filament, so 0.85 rather than 0.8; Fine takes about 1.6 to 1.8× as long
+  quality: [0.85, 1, 1.6],
   materials: { PLA: 1.24, PETG: 1.27, ASA: 1.07, TPU: 1.21 }, // g/cm³, the same four materials the page lists
   gramsPerHour: 15, // TODO confirm: average for typical parts on a Bambu Lab / Prusa machine, sets the machine time
   discounts: [[10, 0.1], [50, 0.15]], // TODO confirm: [from N pieces, share off]
