@@ -303,16 +303,77 @@ export default {
         ['Náhradní díly', 'Zlomená úchytka, krytka či kolečko? Navrhneme a vytiskneme.'],
         ['Prototypy', 'Kus, který vezmete do ruky a vyzkoušíte dřív, než nápad pošlete do výroby.'],
         ['Držáky a kryty', 'Držák na router pod stůl, kryt na elektroniku, organizér do dílny.'],
-        ['Podle podkladů', 'Stačí [[3D model|Soubor s tvarem dílu v počítači, třeba STL nebo STEP. Podle něj tiskárna díl vyrobí.]], náčrt, fotka s rozměry nebo původní kus.'],
+        ['Díly ven', 'Úchytka na branku, štítek nebo držák na balkon. Vytiskneme je z materiálu určeného ven.'],
       ],
       stepsTitle: 'Jak to probíhá',
       steps: [
-        ['Podklady', 'Pošlete zlomený kus, fotku s rozměry, náčrt nebo hotový 3D model.'],
-        ['Model', 'Pokud model nemáte, navrhneme ho podle původního kusu nebo náčrtu.'],
-        ['Tisk', 'Díl vytiskneme a vyzkoušíme, jestli sedí.'],
-        ['Dodání', 'Hotový díl si převezmete osobně nebo vám ho pošleme.'],
+        ["Napíšete nám", "Popíšete, co se zlomilo nebo co je potřeba vyrobit, a pošlete fotku s rozměry. Řekneme, jestli se díl vyplatí tisknout a z jakého materiálu."],
+        ["Model", "Pokud model nemáte, navrhneme ho podle původního kusu, fotky nebo náčrtu."],
+        ["Tisk", "Díl vytiskneme a vyzkoušíme, jestli sedí."],
+        ["Předání", "Hotový díl si převezmete osobně nebo vám ho pošleme kurýrem."],
       ],
-      perk: 'prototypy a náhradní díly, i na věci, které se už nevyrábějí',
+      casesTitle: "Kdy se nám ozvat",
+      casesLead: "Většinou to začne jednou z těchto situací.",
+      cases: [
+        ["Zlomil se díl, který už nejde koupit", "Úchytka na šuplíku, západka na pračce, kolečko na vozíku. Výrobce je už nemá nebo se k nim nedostanete. Nový se často dá vyrobit podle starého kusu."],
+        ["Prodává se jen celá sestava", "Kvůli malému kousku plastu byste kupovali celý kryt nebo celý mechanismus. Často stačí vytisknout jen ten jeden díl."],
+        ["Potřebujete držák přesně na míru", "Router pod stůl, nabíječka na zeď, kabely podél nábytku. Držák navrhneme podle vašich rozměrů."],
+        ["Máte nápad a chcete ho vzít do ruky", "Vytiskneme zkušební kus. Tvar i rozměry si ověříte dřív, než nápad pošlete do výroby."],
+        ["Máte 3D model, ale ne tiskárnu", "Pošlete nám soubor, stažený z internetu nebo od konstruktéra. Podíváme se na něj, vytiskneme ho a řekneme, kdyby něco nesedělo."],
+        ["Potřebujete jen jeden kus", "Tiskneme od jednoho kusu. Nemusíte objednávat sérii, aby se vám vyplatilo vyrobit jeden zlomený díl."],
+      ],
+      more: {
+        "title": "Co nám poslat a z čeho tiskneme",
+        "lead": "Díl vyrobíme podle toho, co máte po ruce. Stačí jedna z těchto věcí.",
+        "blocks": [
+          {
+            "name": "Podklady",
+            "rows": [
+              [
+                "Původní kus",
+                "i zlomený, slepený nebo neúplný"
+              ],
+              [
+                "Fotka s rozměry",
+                "ideálně s pravítkem nebo [[posuvným měřítkem|Měřidlo s čelistmi, které změří rozměr na desetinu milimetru. Hodí se u dílů, které mají přesně zapadnout.]] vedle"
+              ],
+              [
+                "Náčrt",
+                "i rukou na papíře, s hlavními rozměry"
+              ],
+              [
+                "[[3D model|Soubor s tvarem dílu v počítači. Podle něj tiskárna díl vyrobí.]]",
+                "soubor STL, STEP nebo 3MF"
+              ]
+            ],
+            "note": "Pokud model nemáte, navrhneme ho my."
+          },
+          {
+            "name": "Materiály",
+            "rows": [
+              [
+                "PLA",
+                "tvrdý a přesný, na držáky, organizéry a prototypy do interiéru"
+              ],
+              [
+                "PETG",
+                "houževnatější a odolnější vůči teplu, na díly, které něco vydrží"
+              ],
+              [
+                "ASA",
+                "ven, odolnější vůči slunci a počasí"
+              ],
+              [
+                "TPU",
+                "pružný jako guma, na těsnění, nárazníky a nožičky"
+              ]
+            ],
+            "note": "Na požádání tiskneme i z exotičtějších materiálů. Pokud nevíte, který se hodí, klidně se zeptejte."
+          }
+        ]
+      },
+            formChips: {"legend": "Co potřebujete (nepovinné)", "list": ["Náhradní díl", "Držák nebo kryt", "Prototyp", "Díl ven", "Mám 3D model", "Potřebuji model"]},
+      perk: 'prototypy a náhradní díly od 1 kusu, i na věci, které se už nevyrábějí',
       rot: 'namodelujeme, vytiskneme, dodáme',
       mark: 'řekneme vám to rovnou',
       story: [

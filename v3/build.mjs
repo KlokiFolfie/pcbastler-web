@@ -467,11 +467,12 @@ const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com
 // brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
 const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
-const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'], smart: ['thermometer', 'lightbulb', 'chart-column', 'sprout'] };
+const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'], smart: ['thermometer', 'lightbulb', 'chart-column', 'sprout'], print: ['puzzle', 'lightbulb', 'box', 'sun'] };
 // icons of the extra sections: situations, the three points under "one supplier / one system", the two add-on sheets
 const sectionIcons = {
   it: { cases: ['store', 'cpu', 'router', 'lock-keyhole', 'calendar-check', 'users'], points: ['network', 'phone', 'clock'], blocks: ['tv-minimal', 'speaker'] },
   smart: { cases: ['cable', 'house-wifi', 'bed-double', 'store', 'calendar-check', 'smartphone'], points: ['smartphone', 'network', 'phone'], blocks: ['house', 'sprout'] },
+  print: { cases: ['wrench', 'package', 'ruler', 'lightbulb', 'file-box', 'box'], blocks: ['ruler-dimension-line', 'layers'] },
 };
 // a row of cards with a line icon, a heading and a sentence; the IT page reuses it for its six situations (3 per row)
 const featuresOf = (s, id, list = s.features, icons = featureIcons[id], cls = '') => `<div class="features${cls}">${list.map(([a, b], i) => `<div data-reveal style="--i:${i}">${icons ? `<span class="feat-ic feat-ic--${icons[i]}">${ico(icons[i])}</span>` : ''}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></div>`).join('')}</div>`;
@@ -528,7 +529,7 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-av">${esc(av.title)}</h2>
     <p class="lead">${esc(av.lead)}</p>
-    <div class="sheets sheets--av">${av.blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(X.blocks[i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${esc(k)}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="muted">${rich(esc(b.note))}</p></div>`).join('')}</div>${av.note ? `
+    <div class="sheets sheets--av">${av.blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(X.blocks[i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${rich(esc(k))}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="muted">${rich(esc(b.note))}</p></div>`).join('')}</div>${av.note ? `
     <p class="trust-note">${rich(esc(av.note))}</p>` : ''}
   </div>
 </section>` : '');

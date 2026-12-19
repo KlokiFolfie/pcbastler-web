@@ -310,16 +310,77 @@ export default {
         ['Spare parts', 'Broken clip, cover or wheel? We design and print it.'],
         ['Prototypes', 'A piece you can hold and try before the idea goes to production.'],
         ['Holders & covers', 'A router holder under the desk, a cover for electronics, an organiser for the workshop.'],
-        ['From your files', 'A [[3D model|A computer file with the shape of the part, such as STL or STEP. The printer builds the part from it.]], a sketch, a photo with measurements or the original part is enough.'],
+        ['Outdoor parts', 'A gate latch, a label or a holder for the balcony, printed in a material made for outdoor use.'],
       ],
       stepsTitle: 'How it goes',
       steps: [
-        ['Source', 'Send us the broken piece, a photo with measurements, a sketch or a finished 3D model.'],
-        ['Model', 'If you have no model, we design one from the original piece or the sketch.'],
-        ['Print', 'We print the part and check that it fits.'],
-        ['Delivery', 'You collect the finished part in person or we send it to you.'],
+        ["You get in touch", "Tell us what broke or what you need made, and send a photo with measurements. We tell you whether the part is worth printing and in which material."],
+        ["Model", "If you have no model, we design one from the original piece, a photo or a sketch."],
+        ["Print", "We print the part and check that it fits."],
+        ["Handover", "You collect the finished part in person or we send it by courier."],
       ],
-      perk: 'prototypes and spare parts, even for things no longer made',
+      casesTitle: "When to get in touch",
+      casesLead: "It usually starts with one of these situations.",
+      cases: [
+        ["A part broke and you can’t buy it any more", "A drawer clip, a washing machine catch, a trolley wheel. The maker no longer has them, or you can’t get hold of one. A new one can often be made from the old piece."],
+        ["It’s only sold as a whole assembly", "For one small piece of plastic you would have to buy the whole cover or mechanism. Often it is enough to print just that one part."],
+        ["You need a holder that fits exactly", "A router under the desk, a charger on the wall, cables along the furniture. We design the holder to your measurements."],
+        ["You have an idea and want to hold it", "We print a trial piece. You check the shape and size before the idea goes to production."],
+        ["You have a 3D model but no printer", "Send us the file, downloaded online or from a designer. We look it over, print it and tell you if anything won’t work."],
+        ["You need just one piece", "We print from a single piece. You don’t have to order a batch to make one broken part worth replacing."],
+      ],
+      more: {
+        "title": "What to send us and what we print with",
+        "lead": "We make the part from whatever you have to hand. Any one of these is enough.",
+        "blocks": [
+          {
+            "name": "What to send",
+            "rows": [
+              [
+                "The original piece",
+                "even broken, glued or incomplete"
+              ],
+              [
+                "A photo with measurements",
+                "ideally with a ruler or [[calipers|A measuring tool with jaws that reads a dimension to a tenth of a millimetre. Useful for parts that must fit exactly.]] next to it"
+              ],
+              [
+                "A sketch",
+                "by hand on paper is fine, with the main dimensions"
+              ],
+              [
+                "A [[3D model|A computer file with the shape of the part. The printer builds the part from it.]]",
+                "an STL, STEP or 3MF file"
+              ]
+            ],
+            "note": "If you have no model, we design it."
+          },
+          {
+            "name": "Materials",
+            "rows": [
+              [
+                "PLA",
+                "stiff and precise, for holders, organisers and indoor prototypes"
+              ],
+              [
+                "PETG",
+                "tougher and more heat resistant, for parts that take some strain"
+              ],
+              [
+                "ASA",
+                "for outdoors, more resistant to sun and weather"
+              ],
+              [
+                "TPU",
+                "flexible like rubber, for seals, bumpers and feet"
+              ]
+            ],
+            "note": "On request we also print in more exotic materials. If you are not sure which one suits, just ask."
+          }
+        ]
+      },
+            formChips: {"legend": "What you need (optional)", "list": ["Spare part", "Holder or cover", "Prototype", "Outdoor part", "I have a 3D model", "I need a model"]},
+      perk: 'prototypes and spare parts from a single piece, even for things no longer made',
       rot: 'model, print, deliver',
       mark: 'we will tell you straight',
       story: [

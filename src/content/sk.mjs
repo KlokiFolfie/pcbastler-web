@@ -304,16 +304,77 @@ export default {
         ['Náhradné diely', 'Zlomená úchytka, krytka či koliesko? Navrhneme a vytlačíme.'],
         ['Prototypy', 'Kus, ktorý chytíte do ruky a vyskúšate skôr, než nápad pošlete do výroby.'],
         ['Držiaky a kryty', 'Držiak na router pod stôl, kryt na elektroniku, organizér do dielne.'],
-        ['Podľa podkladov', 'Stačí [[3D model|Súbor s tvarom dielu v počítači, napríklad STL alebo STEP. Podľa neho tlačiareň diel vyrobí.]], nákres, fotka s rozmermi alebo pôvodný kus.'],
+        ['Diely na von', 'Úchytka na bránu, štítok či držiak na balkón. Vytlačíme ich z materiálu určeného na von.'],
       ],
       stepsTitle: 'Ako to prebieha',
       steps: [
-        ['Podklad', 'Pošlete zlomený kus, fotku s rozmermi, náčrt alebo hotový 3D model.'],
-        ['Model', 'Ak model nemáte, navrhneme ho podľa pôvodného kusu alebo nákresu.'],
-        ['Tlač', 'Diel vytlačíme a vyskúšame, či sedí.'],
-        ['Dodanie', 'Hotový diel si prevezmete osobne alebo vám ho pošleme.'],
+        ["Napíšete nám", "Opíšete, čo sa zlomilo alebo čo treba vyrobiť, a pošlete fotku s rozmermi. Povieme, či sa diel oplatí tlačiť a z akého materiálu."],
+        ["Model", "Ak model nemáte, navrhneme ho podľa pôvodného kusu, fotky alebo náčrtu."],
+        ["Tlač", "Diel vytlačíme a vyskúšame, či sedí."],
+        ["Odovzdanie", "Hotový diel si prevezmete osobne alebo vám ho pošleme kuriérom."],
       ],
-      perk: 'prototypy a náhradné diely, aj na veci, ktoré sa už nevyrábajú',
+      casesTitle: "Kedy sa nám ozvať",
+      casesLead: "Väčšinou to začne jednou z týchto situácií.",
+      cases: [
+        ["Zlomil sa diel, ktorý sa už nedá kúpiť", "Úchytka na zásuvke, západka na práčke, koliesko na vozíku. Výrobca ich už nemá alebo sa k nim nedostanete. Nový sa často dá vyrobiť podľa starého kusu."],
+        ["Predáva sa len celá zostava", "Kvôli malému kúsku plastu by ste kupovali celý kryt alebo celý mechanizmus. Často stačí vytlačiť len ten jeden diel."],
+        ["Potrebujete držiak presne na mieru", "Router pod stôl, nabíjačka na stenu, káble popri nábytku. Držiak navrhneme podľa vašich rozmerov."],
+        ["Máte nápad a chcete ho chytiť do ruky", "Vytlačíme skúšobný kus. Tvar aj rozmery si overíte skôr, než nápad pošlete do výroby."],
+        ["Máte 3D model, ale nie tlačiareň", "Pošlete nám súbor, stiahnutý z internetu alebo od konštruktéra. Pozrieme sa naň, vytlačíme ho a povieme, ak by niečo nesedelo."],
+        ["Potrebujete len jeden kus", "Tlačíme od jedného kusu. Nemusíte objednávať sériu, aby sa vám oplatilo vyrobiť jeden zlomený diel."],
+      ],
+      more: {
+        "title": "Čo nám poslať a z čoho tlačíme",
+        "lead": "Diel vyrobíme podľa toho, čo máte po ruke. Stačí jedna z týchto vecí.",
+        "blocks": [
+          {
+            "name": "Podklady",
+            "rows": [
+              [
+                "Pôvodný kus",
+                "aj zlomený, zlepený alebo neúplný"
+              ],
+              [
+                "Fotka s rozmermi",
+                "ideálne s pravítkom alebo [[posuvným meradlom|Meradlo s čeľusťami, ktoré odmeria rozmer na desatinu milimetra. Hodí sa pri dieloch, ktoré majú presne zapadnúť.]] vedľa"
+              ],
+              [
+                "Náčrt",
+                "aj rukou na papieri, s hlavnými rozmermi"
+              ],
+              [
+                "[[3D model|Súbor s tvarom dielu v počítači. Podľa neho tlačiareň diel vyrobí.]]",
+                "súbor STL, STEP alebo 3MF"
+              ]
+            ],
+            "note": "Ak model nemáte, navrhneme ho my."
+          },
+          {
+            "name": "Materiály",
+            "rows": [
+              [
+                "PLA",
+                "tvrdý a presný, na držiaky, organizéry a prototypy do interiéru"
+              ],
+              [
+                "PETG",
+                "húževnatejší a odolnejší voči teplu, na diely, ktoré niečo vydržia"
+              ],
+              [
+                "ASA",
+                "na von, odolnejší voči slnku a počasiu"
+              ],
+              [
+                "TPU",
+                "pružný ako guma, na tesnenia, nárazníky a nožičky"
+              ]
+            ],
+            "note": "Na požiadanie tlačíme aj z exotickejších materiálov. Ak neviete, ktorý sa hodí, pokojne sa opýtajte."
+          }
+        ]
+      },
+            formChips: {"legend": "Čo potrebujete (nepovinné)", "list": ["Náhradný diel", "Držiak alebo kryt", "Prototyp", "Diel na von", "Mám 3D model", "Potrebujem model"]},
+      perk: 'prototypy a náhradné diely od 1 kusu, aj na veci, ktoré sa už nevyrábajú',
       rot: 'namodelujeme, vytlačíme, dodáme',
       mark: 'povieme vám to rovno',
       story: [
