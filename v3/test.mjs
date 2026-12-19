@@ -19,6 +19,9 @@ for (const domain of ['pcbastler.sk', 'pcbastler.cz']) {
       const bands = (html.match(/class="section on-dark"/g) || []).length;
       if (bands !== 1) bad.push(`${file}: ${bands} dark bands in the body, expected exactly 1`);
     }
+    // every review on the Slovak site reads in the page's language (sk or en); the CZ site keeps Slovak originals
+    const pageLang = html.match(/<html lang="([a-z]+)/)?.[1];
+    if (domain === 'pcbastler.sk') for (const [, l] of html.matchAll(/<blockquote lang="([a-z]+)"/g)) if (l !== pageLang) { bad.push(`${file}: review in "${l}" on a "${pageLang}" page`); break; }
     // the SK form must post to Web3Forms; without the key it silently falls back to mailto:
     if (domain === 'pcbastler.sk' && html.includes('<form class="form"') && !html.includes('action="https://api.web3forms.com/submit"')) bad.push(`${file}: form does not post to Web3Forms`);
     const links = [...html.matchAll(/(?:href|src)="([^"#?]+)/g)].map((m) => m[1]).filter((u) => !/^[a-z]+:/.test(u));

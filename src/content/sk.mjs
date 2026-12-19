@@ -15,6 +15,7 @@ export default {
   },
   ui: {
     reviews: 'Povedali o nás',
+    translated: { cs: 'preložené z češtiny', en: 'preložené z angličtiny' },
     notFound: ['Stránka sa nenašla', 'Táto stránka asi išla na recykláciu. Skúste to od začiatku.', 'Späť domov'],
     motion: ['Zastaviť pohyb', 'Spustiť pohyb'],
     call: 'Zavolajte',
