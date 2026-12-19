@@ -159,16 +159,19 @@
     const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
     gx += (tx - gx) * 0.05; gy += (ty - gy) * 0.05;
     ctx.clearRect(0, 0, W, H);
+    // floaters fade out near the big model so they never draw through it
+    const hr = hero.getBoundingClientRect(), sr = big && stage ? stage.getBoundingClientRect() : null;
+    const bx = sr ? sr.left - hr.left + sr.width / 2 : 0, by = sr ? sr.top - hr.top + sr.height / 2 : 0, br = sr ? Math.min(sr.width, sr.height) * 0.45 : 0;
     for (const o of objs.sort((a, b) => a.z - b.z)) {
       if (!still) {
         o.x += o.vx * dt; o.y += o.vy * dt; o.rx += o.sx * dt; o.ry += o.sy * dt;
         if (o.x < -0.1) o.x = 1.1; if (o.x > 1.1) o.x = -0.1; if (o.y < -0.15) o.y = 1.15; if (o.y > 1.15) o.y = -0.15;
       }
-      const par = 40 * o.z;
-      drawObj(o, o.x * W - gx * par, o.y * H - gy * par, o.size * o.z, 0.06 + o.z * 0.14, 1);
+      const par = 40 * o.z, px = o.x * W - gx * par, py = o.y * H - gy * par;
+      const fade = br ? Math.min(1, Math.max(0, (Math.hypot(px - bx, py - by) - br - o.size * o.z) / (br * 0.3))) : 1;
+      if (fade) drawObj(o, px, py, o.size * o.z, (0.06 + o.z * 0.14) * fade, 1);
     }
-    if (big && stage) {
-      const hr = hero.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+    if (sr) {
       if (sr.width > 0) {
         if (!drag && !still) { big.ry += (0.2 + spinVY * 20) * dt; big.rx += spinVX * 20 * dt; spinVX *= 0.95; spinVY *= 0.95; big.rx += (-0.35 - big.rx) * 0.01; }
         drawObj(big, sr.left - hr.left + sr.width / 2, sr.top - hr.top + sr.height / 2, Math.min(sr.width, sr.height) * 0.42, 0.95, 1.6);
