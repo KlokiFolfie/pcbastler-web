@@ -154,8 +154,8 @@ export default {
       brands: [
         ['ubiquiti', 'Ubiquiti', 'Najmodernejšie riešenia pre náročných. Používame rad UniFi.'],
         ['tplink', 'TP-Link', 'Veľa výkonu za rozumné peniaze: rad Omada aj domáce Deco.'],
-        ['mikrotik', 'MikroTik', 'Používame ho zriedka, v špeciálnych prípadoch, keď sieť potrebuje podrobné nastavenie.'],
-        ['teltonika', 'Teltonika', 'Tiež zriedka. Priemyselné 4G/5G routery pre miesta, kde nie je internet cez kábel.'],
+        ['mikrotik', 'MikroTik', 'Pre špeciálne prípady, keď sieť potrebuje podrobné nastavenie.'],
+        ['teltonika', 'Teltonika', 'Priemyselné 4G/5G routery pre miesta, kde nie je internet cez kábel.'],
       ],
       stepsTitle: 'Ako to prebieha',
       steps: [
@@ -188,7 +188,7 @@ export default {
       cta: 'Navrhnúť mi chytrý dom',
       features: [
         ['Kúrenie', 'Kúri sa podľa toho, kedy ste doma. Keď sa plány zmenia, upravíte to v mobile.'],
-        ['Osvetlenie', 'Svetlá sa zapnú, keď sa zotmie, a zhasnú, keď odídete. Večernú scénu zapnete jedným dotykom.'],
+        ['Osvetlenie', 'Svetlá sa zapnú, keď sa zotmie, a zhasnú, keď odídete. Večernú [[scénu|Uložené nastavenie viacerých svetiel naraz, napríklad tlmené svetlo v obývačke na film.]] zapnete jedným dotykom.'],
         ['Prehľad', 'Spotrebu a teploty máte v mobile, takže viete, kde sa dá ušetriť.'],
         ['Záhrada', 'Polievanie beží podľa rozvrhu a z mobilu ho kedykoľvek zapnete alebo vypnete.'],
       ],
@@ -202,7 +202,7 @@ export default {
       stepsTitle: 'Ako to prebieha',
       steps: [
         ['Plán', 'Prejdeme dom alebo byt a dohodneme, čím začať: kúrenie, svetlá alebo záhrada.'],
-        ['Montáž', 'Namontujeme hlavice, spínače a senzory a prepojíme ich do jednej aplikácie.'],
+        ['Montáž', 'Namontujeme [[hlavice|Termostatická hlavica na radiátor. Sama otvára a priviera ventil podľa teploty, ktorú nastavíte v mobile.]], spínače a senzory a prepojíme ich do jednej aplikácie.'],
         ['Automatizácia', 'Nastavíme pravidlá, napríklad kúrenie podľa toho, kedy vstávate, alebo polievanie večer.'],
         ['Odovzdanie', 'Ukážeme vám, ako všetko ovládať z mobilu, a pravidlá upravíme, kým vám nesadnú.'],
       ],
@@ -223,7 +223,7 @@ export default {
       cta: "Opravte mi to",
       features: [
         ["Hardvér", "Vymeníme chybný diel alebo konektor, USB, napájací aj špeciálny. Starší počítač vieme aj upgradovať."],
-        ["Softvér", "Preinštalujeme systém a programy a odstránime vírusy. Softvér vám vieme dodať aj my, originálne aj druhotné licencie."],
+        ["Softvér", "Preinštalujeme systém a programy a odstránime vírusy. Softvér vám vieme dodať aj my, originálne aj [[druhotné licencie|Legálne licencie, ktoré pôvodný majiteľ už nepoužíva. Fungujú rovnako ako nové a sú lacnejšie.]]."],
         ["Čistenie a údržba", "Vyčistíme prach a vymeníme teplovodivú pastu, aby sa zariadenie menej prehrievalo a dlhšie vydržalo."],
         ["Po zaliatí", "Čaj na klávesnici, voda na doske. Odstránime koróziu a dosky konzervujeme."],
       ],
@@ -239,7 +239,7 @@ export default {
         "Stlačíte tlačidlo, ventilátory sa roztočia, ale obrazovka ostane čierna. A v hlave už počítate, čo všetko na tom disku máte: fotky, rozrobenú prácu, uložené hry.",
         "Nemusíte vedieť, čo mu je, od toho tu sme my. Napíšte, čo zariadenie robí alebo nerobí, pokojne aj „neviem, čo mu je“.",
         "Najprv závadu zdiagnostikujeme, potom povieme cenu. Do opravy sa pustíme až s vaším súhlasom.",
-        "Ak sa oprava neoplatí a rozumnejšie je kúpiť nové, povieme vám to rovno. Novú aj repasovanú techniku vieme dodať od osvedčených dodávateľov.",
+        "Ak sa oprava neoplatí a rozumnejšie je kúpiť nové, povieme vám to rovno. Novú aj [[repasovanú|Použité zariadenie, ktoré niekto odborne vyčistil, otestoval a pripravil na ďalšie používanie. Je lacnejšie ako nové.]] techniku vieme dodať od osvedčených dodávateľov.",
       ],
       stepsTitle: "Ako prebieha oprava",
       steps: [
@@ -260,7 +260,7 @@ export default {
         ['Náhradné diely', 'Zlomená úchytka, krytka či koliesko? Navrhneme a vytlačíme.'],
         ['Prototypy', 'Kus, ktorý chytíte do ruky a vyskúšate skôr, než nápad pošlete do výroby.'],
         ['Držiaky a kryty', 'Držiak na router pod stôl, kryt na elektroniku, organizér do dielne.'],
-        ['Podľa podkladov', 'Stačí 3D model, nákres, fotka s rozmermi alebo pôvodný kus.'],
+        ['Podľa podkladov', 'Stačí [[3D model|Súbor s tvarom dielu v počítači, napríklad STL alebo STEP. Podľa neho tlačiareň diel vyrobí.]], nákres, fotka s rozmermi alebo pôvodný kus.'],
       ],
       stepsTitle: 'Ako to prebieha',
       steps: [
@@ -289,7 +289,7 @@ export default {
       cta: 'Poraďte mi',
       rot: 'spravíme, zálohujeme, zabezpečíme',
       features: [
-        ['Správa a podpora', 'Pravidelná údržba, servery a pomoc, keď sa niečo pokazí.'],
+        ['Správa a podpora', 'Pravidelná údržba, [[servery|Počítač, ktorý beží nepretržite a drží spoločné súbory, zálohy alebo programy pre celú firmu.]] a pomoc, keď sa niečo pokazí.'],
         [
           'Zálohy a zabezpečenie',
           'Zálohujeme lokálne aj do cloudu a držíme aktualizácie a prístupy pod kontrolou.',
@@ -540,7 +540,7 @@ export default {
           ],
           [
             "Zabezpečená sieť",
-            "Hostia majú vlastnú Wi-Fi oddelenú od vašich zariadení a do firmy sa zvonka dostanete cez VPN."
+            "Hostia majú vlastnú Wi-Fi oddelenú od vašich zariadení a do firmy sa zvonka dostanete cez [[VPN|Zabezpečený tunel cez internet do vašej siete. Zvonku sa k nej pripojíte, akoby ste sedeli vo firme.]]."
           ],
           [
             "Zálohy, ktoré fungujú",
@@ -614,7 +614,7 @@ export default {
       story: [
         'Pondelok ráno, tlačiareň netlačí, niekto nevie heslo k e-mailu a všetci sa pozrú na jediného človeka, ktorý „tomu trochu rozumie“. V malej firme to býva majiteľ. V ambulancii sestra, v penzióne ten, kto je práve na recepcii.',
         'Vaša práca je pacient, hosť alebo zákazník. IT nechajte vybaviť nám.',
-        'Pre malé firmy, ambulancie, reštaurácie, penzióny a menšie hotely dodáme a nastavíme techniku, zavedieme zálohy lokálne aj do cloudu, pripravíme Microsoft 365 či zasadačku s videokonferenciou. Potom sa staráme o údržbu, aktualizácie a prístupy a pomôžeme, keď sa niečo pokazí.',
+        'Pre malé firmy, ambulancie, reštaurácie, penzióny a menšie hotely dodáme a nastavíme techniku, zavedieme zálohy lokálne aj do cloudu, pripravíme [[Microsoft 365|Kancelárske programy od Microsoftu v predplatnom: firemný e-mail, Word, Excel, Teams a úložisko OneDrive.]] či zasadačku s videokonferenciou. Potom sa staráme o údržbu, aktualizácie a prístupy a pomôžeme, keď sa niečo pokazí.',
         'O funkčnom IT neviete, lebo funguje bez starostí.',
         'Pomáhame aj domácnostiam a ľuďom, ktorí pracujú z domu. Zálohujeme fotky a doklady, prenesieme dáta na nový notebook, napríklad pre rodičov, a všetko nastavíme. Opravíme pomalý alebo pokazený počítač a rozbehneme Wi-Fi v celom dome.',
       ],

@@ -160,8 +160,8 @@ export default {
       brands: [
         ['ubiquiti', 'Ubiquiti', 'The most modern solutions for demanding users. We use the UniFi line.'],
         ['tplink', 'TP-Link', 'Lots of performance for the money: the Omada line and Deco for homes.'],
-        ['mikrotik', 'MikroTik', 'We use it rarely, for special cases where the network needs detailed configuration.'],
-        ['teltonika', 'Teltonika', 'Also rarely. Industrial 4G/5G routers for places where there is no cable internet connection.'],
+        ['mikrotik', 'MikroTik', 'For special cases where the network needs detailed configuration.'],
+        ['teltonika', 'Teltonika', 'Industrial 4G/5G routers for places where there is no cable internet connection.'],
       ],
       stepsTitle: 'How it goes',
       steps: [
@@ -194,7 +194,7 @@ export default {
       cta: 'Plan my smart home',
       features: [
         ['Heating', 'The heating follows when you are home. If plans change, you adjust it on your phone.'],
-        ['Lighting', 'Lights come on when it gets dark and go off when you leave. One tap sets the evening scene.'],
+        ['Lighting', 'Lights come on when it gets dark and go off when you leave. One tap sets the [[evening scene|A saved setting for several lights at once, for example dimmed light in the living room for a film.]].'],
         ['Overview', 'Energy use and temperatures on your phone, so you can see where to save.'],
         ['Garden', 'Watering runs on a schedule, and you can start or stop it from your phone.'],
       ],
@@ -208,7 +208,7 @@ export default {
       stepsTitle: 'How it goes',
       steps: [
         ['Plan', 'We walk through the house or flat and agree where to start: heating, lights or garden.'],
-        ['Install', 'We fit the radiator valves, switches and sensors and connect them in one app.'],
+        ['Install', 'We fit the [[radiator valves|A smart thermostatic head on the radiator. It opens and closes the valve to match the temperature you set on your phone.]], switches and sensors and connect them in one app.'],
         ['Automate', 'We set the rules, for example heating around when you get up, or watering in the evening.'],
         ['Handover', 'We show you how to control it all from your phone and adjust the rules until they suit you.'],
       ],
@@ -229,7 +229,7 @@ export default {
       cta: "Fix it",
       features: [
         ["Hardware", "We replace a faulty part or connector, USB, power or proprietary. An older computer can be upgraded too."],
-        ["Software", "We reinstall the system and programs and remove malware. We can also supply the software, with original or second-hand licences."],
+        ["Software", "We reinstall the system and programs and remove malware. We can also supply the software, with original or [[second-hand licences|Legal licences the first owner no longer uses. They work just like new ones and cost less.]]."],
         ["Cleaning and care", "We clear the dust and replace the thermal paste, so the device runs cooler and lasts longer."],
         ["Liquid damage", "Tea on the keyboard, water on the board. We remove the corrosion and preserve the board."],
       ],
@@ -245,7 +245,7 @@ export default {
         "You press the button, the fans spin up, but the screen stays black. And you are already counting what is on that drive: photos, unfinished work, saved games.",
         "You don’t need to know what is wrong with it, that’s our job. Tell us what the device does or doesn’t do. “I don’t know what’s wrong with it” is fine.",
         "We diagnose the fault first and then tell you the price. We start the repair only once you agree.",
-        "If a repair doesn’t pay off and buying new makes more sense, we will say so straight away. We can supply new or refurbished equipment from trusted suppliers.",
+        "If a repair doesn’t pay off and buying new makes more sense, we will say so straight away. We can supply new or [[refurbished|A used device that was professionally cleaned, tested and made ready for further use. It costs less than new.]] equipment from trusted suppliers.",
       ],
       stepsTitle: "How a repair goes",
       steps: [
@@ -266,7 +266,7 @@ export default {
         ['Spare parts', 'Broken clip, cover or wheel? We design and print it.'],
         ['Prototypes', 'A piece you can hold and try before the idea goes to production.'],
         ['Holders & covers', 'A router holder under the desk, a cover for electronics, an organiser for the workshop.'],
-        ['From your files', 'A 3D model, a sketch, a photo with measurements or the original part is enough.'],
+        ['From your files', 'A [[3D model|A computer file with the shape of the part, such as STL or STEP. The printer builds the part from it.]], a sketch, a photo with measurements or the original part is enough.'],
       ],
       stepsTitle: 'How it goes',
       steps: [
@@ -295,7 +295,7 @@ export default {
       cta: 'Advise me',
       rot: 'manage, back up, secure',
       features: [
-        ['Support and care', 'Regular maintenance, servers and help when something breaks.'],
+        ['Support and care', 'Regular maintenance, [[servers|A computer that runs non-stop and holds shared files, backups or programs for the whole company.]] and help when something breaks.'],
         ['Backups and security', 'Local and cloud backups, with updates and access under control.'],
         [
           'Hardware and equipment',
@@ -546,7 +546,7 @@ export default {
           ],
           [
             "A secured network",
-            "Guests get their own Wi-Fi, separate from your devices, and you reach the company from outside through a VPN."
+            "Guests get their own Wi-Fi, separate from your devices, and you reach the company from outside through a [[VPN|A secured tunnel over the internet into your network. From outside you connect as if you were sitting in the office.]]."
           ],
           [
             "Backups that work",
@@ -620,7 +620,7 @@ export default {
       story: [
         'Monday morning, the printer will not print, someone has lost their e-mail password, and everyone looks at the one person who “knows a bit about this”. In a small business it is often the owner. At a doctor’s office the nurse, at a guesthouse whoever is at reception.',
         'Your work is the patient, the guest or the customer. Leave the IT to us.',
-        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and cloud backups in place, and prepare Microsoft 365 or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
+        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and cloud backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
         'You never notice IT that works, because it works without trouble.',
         'We help households and people who work from home too. We back up photos and documents, move your data to a new laptop, for your parents say, and set everything up. We repair a slow or broken computer and get Wi-Fi working across the whole house.',
       ],
