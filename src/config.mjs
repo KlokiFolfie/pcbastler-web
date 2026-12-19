@@ -25,8 +25,9 @@ export const sites = {
     email: 'info@pcbastler.sk', // TODO: confirm the address
     currency: 'EUR',
     prices: { diag: '20 €' }, // diagnostics fee, paid if the repair is declined
-    // 3D print estimate in EUR. PLACEHOLDERS until the owner sends real prices (printCalc.draft marks them on the page)
-    print: { perGram: { PLA: 0.1, PETG: 0.12, ASA: 0.15, TPU: 0.2 }, perHour: 1, setup: 5, min: 10 },
+    // 3D print estimate in EUR. PROPOSAL until the owner confirms (printCalc.draft marks it on the page):
+    // spool cost Bambu Lab EU store 12/2026, PLA Basic 22.99, ASA 31.99, TPU 95A HF 34.99 €/kg incl. VAT, about 2.5x for waste, supports and margin
+    print: { perGram: { PLA: 0.06, PETG: 0.07, ASA: 0.09, TPU: 0.1 }, perHour: 1.5, setup: 3, min: 10 },
     formKey: '13d21a88-60e1-40b2-8237-57c4dd02a96f', // Web3Forms access key for info@pcbastler.sk (6. 12. 2026)
     formProvider: 'Web3Forms',
     dpa: { name: 'Úrad na ochranu osobných údajov SR', url: 'https://dataprotection.gov.sk' },
@@ -43,8 +44,8 @@ export const sites = {
     email: 'info@pcbastler.cz', // TODO: confirm the address
     currency: 'CZK',
     prices: null, // TODO: diagnostika v Kč
-    // 3D print estimate in CZK. PLACEHOLDERS until the owner sends real prices (printCalc.draft marks them on the page)
-    print: { perGram: { PLA: 2.5, PETG: 3, ASA: 4, TPU: 5 }, perHour: 25, setup: 120, min: 250 },
+    // 3D print estimate in CZK. PROPOSAL until the owner confirms: the SK numbers at about 25 Kč/€
+    print: { perGram: { PLA: 1.5, PETG: 1.75, ASA: 2.25, TPU: 2.5 }, perHour: 40, setup: 75, min: 250 },
     formKey: '', // TODO: Web3Forms access key for info@pcbastler.cz
     formProvider: 'Web3Forms',
     dpa: { name: 'Úřad pro ochranu osobních údajů', url: 'https://uoou.gov.cz' },
@@ -61,12 +62,12 @@ export const ratings = {
 // 3D print price estimate (v3/public/calc.js), shared by both sites; prices per site are under sites.*.print.
 // Runs only in the visitor's browser: the model is never uploaded or stored.
 export const printCalc = {
-  draft: true, // TODO: placeholder prices, the page says so; set false once the owner confirms the numbers
+  draft: true, // TODO: proposed prices, the page says so; set false once the owner confirms the numbers
   bed: [250, 250, 250], // TODO: printable size in mm (any rotation)
   wall: 1.2, // mm of solid shell counted at full weight (about 3 perimeters, top and bottom)
   infill: [0.15, 0.3, 1], // inside fill for Light / Standard / Solid
   materials: { PLA: 1.24, PETG: 1.27, ASA: 1.07, TPU: 1.21 }, // g/cm³, the same four materials the page lists
-  gramsPerHour: 12, // TODO: average print speed, sets the machine time
-  discounts: [[10, 0.1], [50, 0.2]], // TODO: [from N pieces, share off]
+  gramsPerHour: 15, // TODO confirm: average for typical parts on a Bambu Lab / Prusa machine, sets the machine time
+  discounts: [[10, 0.1], [50, 0.15]], // TODO confirm: [from N pieces, share off]
   spread: 0.15, // the shown range: ±15 % around the computed price
 };

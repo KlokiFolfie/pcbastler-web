@@ -6,3 +6,4 @@
 - „Poslať dopyt s týmto odhadom“ vloží čísla odhadu do správy vo formulári a zaškrtne „Mám 3D model“. Súbor sa neodosiela.
 - Ceny sú zástupné (`printCalc` a `sites.*.print` v `src/config.mjs`), stránka ich označuje „Ukážkové ceny. Zatiaľ neplatia.“ kým je `draft: true`.
 - `node v3/test.mjs` overuje výpočet objemu a ceny na kocke.
+- Návrh cien podľa filamentov Bambu Lab (EU e-shop, 12/2026): PLA 0,06, PETG 0,07, ASA 0,09, TPU 0,10 €/g, 1,5 €/h, príprava 3 €, minimum 10 €, zľava 10 % od 10 ks a 15 % od 50 ks; CZ prepočet cca 25 Kč/€. Stále s označením „Ukážkové ceny“, čaká na potvrdenie.
