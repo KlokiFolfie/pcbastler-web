@@ -9,6 +9,6 @@ Podľa `/impeccable layout`, texty cez humanizer, kontrola unslop a Hallmark lin
 - Vo formulári chipy „Čo potrebujete" (náhradný diel, držiak, prototyp, diel na von, mám / potrebujem model).
 - Nové vysvetlivky: posuvné meradlo, 3D model (presunutá do Podkladov).
 - Podľa majiteľa: tlačíme od 1 kusu (v úvode aj ako situácia), okrem PLA, PETG, ASA a TPU aj exotickejšie materiály na požiadanie. Bez sľubov, ktoré nepotvrdil (cena vopred, dolaďovanie) a bez tvrdení o elektrike (kryty na zdroje, záhradné svetlá).
-- Úvod všetkých stránok služieb: drobné plávajúce objekty miznú aj pri veľkom 3D modeli vpravo, takže cez neho už neprechádzajú (`scene.js`).
-- `build.mjs`: sekcia „Kedy sa nám ozvať" a dosky sa dajú použiť na ľubovoľnej stránke služby (IT stránka sa nemení). Do `lucide.mjs` pribudli ikony puzzle, lightbulb, box, package, ruler-dimension-line, layers, file-box, sun.
+- Úvod: plávajúce objekty pri veľkom modeli rieši už zmena Chytrej domácnosti (PR 8), táto vetva ju preberá.
+- `build.mjs`: 3D tlač používa spoločné sekcie z PR 8 (situácie a dosky cez blok `more`), v doskách môže mať vysvetlivku aj názov riadku. Do `lucide.mjs` pribudli ikony puzzle, box, package, ruler-dimension-line, layers, file-box, sun.
 - Príbeh ostal bez zmeny (schválený).

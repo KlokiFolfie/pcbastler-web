@@ -192,27 +192,71 @@ export default {
         ['Prehľad', 'Spotrebu a teploty máte v mobile, takže viete, kde sa dá ušetriť.'],
         ['Záhrada', 'Polievanie beží podľa rozvrhu a z mobilu ho kedykoľvek zapnete alebo vypnete.'],
       ],
-      listTitle: 'Pre koho',
-      list: [
-        'Rodinný dom',
-        'Byt aj prenájom',
-        'Firmy a prevádzky',
-        'Hotové bývanie: bezdrôtovo, bez sekania do stien',
+      formChips: {
+        legend: 'Čo vás zaujíma (nepovinné)',
+        list: ['Kúrenie', 'Osvetlenie', 'Senzory', 'Záhrada a zavlažovanie', 'Spotreba energie', 'Prepojenie aplikácií'],
+      },
+      casesTitle: 'Kedy sa nám ozvať',
+      casesLead: 'Chytrá domácnosť sa väčšinou začína jednou z týchto situácií.',
+      cases: [
+        ['Sťahujete sa do nového', 'Hlavice, žiarovky a senzory nastavíme ešte pred sťahovaním. Dom je pripravený od prvého dňa.'],
+        ['Bývate v hotovom a sekať nechcete', 'Hlavice, žiarovky aj senzory sa pripájajú bezdrôtovo. Namontujeme ich bez búrania a bez prachu.'],
+        ['Prenajímate byt alebo chatu', 'Pred príchodom hostí zakúrite z mobilu a po ich odchode kúrenie stiahnete. Kvôli tomu nemusíte nikam cestovať.'],
+        ['Máte prevádzku alebo kanceláriu', 'Svetlá a kúrenie idú podľa otváracích hodín. Večer nikto nemusí obchádzať miestnosti a kontrolovať, či všetko zhaslo.'],
+        ['Odchádzate na dovolenku', 'Kúrenie stiahnete z mobilu a deň pred návratom ho zase zapnete. Záhrada medzitým dostáva vodu podľa rozvrhu.'],
+        ['Máte viac aplikácií než izieb', 'Žiarovky v jednej aplikácii, termostat v druhej, zásuvky v tretej. Prepojíme ich do jednej.'],
       ],
+      together: {
+        title: 'Jeden systém namiesto piatich aplikácií',
+        open: 'Posledná situácia je najčastejšia. Chytrá domácnosť sa kupuje po kúskoch a veci, ktoré majú spolupracovať, o sebe navzájom nevedia.',
+        mark: 'o sebe navzájom nevedia',
+        body: [
+          'Žiarovka z jedného obchodu, termostat z druhého, zásuvka z akcie. Každá vec funguje, ale len sama za seba. Svetlá nevedia, že ste odišli, kúrenie nevie, že je otvorené okno, a vy prepínate medzi aplikáciami.',
+          'Keď to zariadime my, vyberieme zariadenia, ktoré sa spolu dorozumejú, a prepojíme ich do jednej aplikácie. Potom môže otvorené okno stiahnuť kúrenie a odchod z domu zhasnúť svetlá.',
+          'Celý dom ovládate z jedného miesta a pravidlá si môžete upraviť aj sami. Keď si nebudete vedieť rady, zavoláte jedno číslo.',
+        ],
+        points: ['Jedna aplikácia', 'Veci o sebe vedia', 'Jedno číslo na zavolanie'],
+      },
+      more: {
+        title: 'Čo sa dá pridať neskôr',
+        lead: 'Keď základ funguje, ďalšie veci pridáte jednu po druhej. Netreba plánovať všetko naraz.',
+        blocks: [
+          {
+            name: 'Dom a byt',
+            rows: [
+              ['Vlhkosť', 'upozorní vás, keď treba vyvetrať'],
+              ['Okná', 'keď je otvorené okno, v izbe sa nekúri'],
+              ['Zásuvky', 'vypnú, čo nemusí celú noc čakať v pohotovosti'],
+              ['Ovládanie', 'z mobilu, hlasom alebo bezdrôtovým tlačidlom'],
+            ],
+            note: 'Nová vec sa pripojí k tomu, čo už máte, a ovládate ju v tej istej aplikácii.',
+          },
+          {
+            name: 'Záhrada a okolie',
+            rows: [
+              ['Zavlažovanie', 'po zónach, trávnik zvlášť a záhony zvlášť'],
+              ['Vlhkosť pôdy', 'polieva sa, len keď je pôda suchá'],
+              ['Skleník', 'teplotu a vlhkosť vidíte v mobile'],
+              ['Ovládanie', 'z mobilu, aj keď ste preč'],
+            ],
+            note: 'Zóny rozdelíme podľa záhrady, aby trávnik aj záhon dostali toľko vody, koľko potrebujú.',
+          },
+        ],
+      },
       stepsTitle: 'Ako to prebieha',
       steps: [
         ['Plán', 'Prejdeme dom alebo byt a dohodneme, čím začať: kúrenie, svetlá alebo záhrada.'],
-        ['Montáž', 'Namontujeme [[hlavice|Termostatická hlavica na radiátor. Sama otvára a priviera ventil podľa teploty, ktorú nastavíte v mobile.]], spínače a [[senzory|Malé čidlá teploty, pohybu alebo otvorenia okna. Podľa nich dom vie, kedy zakúriť alebo rozsvietiť.]] a prepojíme ich do jednej aplikácie.'],
+        ['Montáž', 'Namontujeme [[hlavice|Termostatická hlavica na radiátor. Sama otvára a priviera ventil podľa teploty, ktorú nastavíte v mobile.]], žiarovky a [[senzory|Malé čidlá teploty, pohybu alebo otvorenia okna. Podľa nich dom vie, kedy zakúriť alebo rozsvietiť.]] a prepojíme ich do jednej aplikácie.'],
         ['Automatizácia', 'Nastavíme [[pravidlá|Pokyny typu „keď, tak“: keď vstávate, zakúri sa v kúpeľni, keď sa zotmie, rozsvieti sa vonku.]], napríklad kúrenie podľa toho, kedy vstávate, alebo polievanie večer.'],
         ['Odovzdanie', 'Ukážeme vám, ako všetko ovládať z mobilu, a pravidlá upravíme, kým vám nesadnú.'],
       ],
       perk: 'kúrenie, svetlá a zavlažovanie, bezdrôtovo a bez sekania do stien',
       rot: 'naplánujeme, prepojíme, zautomatizujeme',
-      mark: 'Kúpeľňa je teplá, keď do nej vojdete',
+      mark: ['Kúpeľňa je teplá, keď do nej vojdete', 'Začať môžete jednou vecou'],
       story: [
         'Ráno vyleziete spod periny a v kúpeľni je zima. Alebo presný opak: celý deň ste kúrili do prázdneho bytu, lebo pred odchodom nebol čas nič prestaviť.',
         'Kúrenie môže vedieť, kedy vstávate a kedy odchádzate. Kúpeľňa je teplá, keď do nej vojdete, a keď nie ste doma, zbytočne sa nekúri. Vy sa o to nemusíte starať.',
-        'Podobne to funguje so svetlami a záhradou. Večer nemusíte obchádzať izby, a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj bezdrôtovo.',
+        'Podobne to funguje so svetlami a záhradou. Večer nemusíte obchádzať izby, a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj [[bezdrôtovo|Zariadenia sa spájajú rádiom, nie káblom. Netreba ťahať nové vedenie ani sekať do stien.]].',
         'Napíšte nám, čo by mal dom robiť za vás.',
       ],
     },
@@ -279,7 +323,7 @@ export default {
         ["Máte 3D model, ale nie tlačiareň", "Pošlete nám súbor, stiahnutý z internetu alebo od konštruktéra. Pozrieme sa naň, vytlačíme ho a povieme, ak by niečo nesedelo."],
         ["Potrebujete len jeden kus", "Tlačíme od jedného kusu. Nemusíte objednávať sériu, aby sa vám oplatilo vyrobiť jeden zlomený diel."],
       ],
-      make: {
+      more: {
         "title": "Čo nám poslať a z čoho tlačíme",
         "lead": "Diel vyrobíme podľa toho, čo máte po ruke. Stačí jedna z týchto vecí.",
         "blocks": [
