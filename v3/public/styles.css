@@ -195,7 +195,18 @@ html:not(.js) .motion-toggle { display: none; }
 #h-cases + .lead { max-width: 60ch; margin-top: var(--space-md); }
 #h-cases + .lead + .features { margin-top: var(--space-xl); }
 .servis-story + .fixes { margin-top: var(--space-xl); }
-.trust-lead { max-width: 60ch; margin-top: var(--space-lg); }
+.trust-lead { max-width: 60ch; margin-top: var(--space-md); }
+/* security: four parallel protections, not a sequence, so no numbers (those belong to "Ako to prebieha") */
+.layers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--gap-columns); margin: var(--space-xl) 0 0; padding: 0; list-style: none; }
+.layers li { display: grid; align-content: start; grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-2xs) var(--space-md); padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); }
+.layers .ic { grid-row: span 2; width: 32px; height: 32px; color: var(--color-accent-deep); }
+.layers h3 { font-size: var(--text-lg); }
+@media (max-width: 40rem) { .layers { grid-template-columns: minmax(0, 1fr); } }
+/* one supplier: the three points sum up the text above, so a quiet row, not three big cards */
+.fixes.fixes--sum { gap: 0 var(--gap-columns); margin-top: var(--space-2xl); }
+.fixes.fixes--sum li { min-height: 0; padding: var(--space-md) 0 0; border-top: 2px solid var(--color-accent); font-size: var(--text-lg); }
+.fixes.fixes--sum .ic { width: 28px; height: 28px; }
+@media (max-width: 60rem) { .fixes.fixes--sum { gap: var(--space-md); } .fixes.fixes--sum li { font-size: var(--text-lg); } }
 
 #h-av + .lead { max-width: 60ch; margin-top: var(--space-md); }
 .steps { margin: var(--space-xl) 0 0; padding: 0; list-style: none; counter-reset: step; border-top: var(--rule-hair) solid var(--color-rule-2); }

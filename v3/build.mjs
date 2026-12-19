@@ -505,14 +505,14 @@ function servicePage(site, lang, siteKey, id) {
   <div class="container">
     <h2 id="h-together">${esc(tg.title)}</h2>
     <div class="servis-story"><p class="story-open">${mark(tg.open, tg.mark)}</p><div class="story-body">${tg.body.map((x) => `<p>${esc(x)}</p>`).join('')}</div></div>
-    <ul class="fixes">${tg.points.map((x, i) => `<li class="plate">${ico(['network', 'phone', 'clock'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
+    <ul class="fixes fixes--sum">${tg.points.map((x, i) => `<li>${ico(['network', 'phone', 'clock'][i])}<span>${esc(x)}</span></li>`).join('')}</ul>
   </div>
 </section>
 <section class="section" aria-labelledby="h-trust">
   <div class="container">
     <h2 id="h-trust">${esc(tr.title)}</h2>
     <p class="lead trust-lead">${esc(tr.lead)}</p>
-    ${stepsList(tr.layers, 'h3')}
+    <ul class="layers">${tr.layers.map(([a, b], i) => `<li data-reveal style="--i:${i}">${ico(['laptop-minimal', 'router', 'database-backup', 'calendar-check'][i])}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></li>`).join('')}</ul>
     <p class="trust-note">${esc(tr.note)}</p>
   </div>
 </section>
