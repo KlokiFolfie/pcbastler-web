@@ -1040,11 +1040,9 @@ main > .story + .section::before { content: none; }
 .calc-view { display: none; flex: 1; flex-direction: column; gap: var(--space-sm); }
 .calc.has-model .calc-drop { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .calc.has-model .calc-view { display: flex; }
-.calc-view canvas { flex: 1; width: 100%; min-height: 16rem; background: var(--color-paper-2); border-radius: var(--radius-card); }
+.calc-view canvas { cursor: grab; touch-action: pan-y; user-select: none; flex: 1; width: 100%; min-height: 16rem; background: var(--color-paper-2); border-radius: var(--radius-card); }
 .calc-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); color: var(--color-ink); font-weight: 500; overflow-wrap: anywhere; }
 .calc-file .textlink { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 44px; }
-.calc-unit { display: flex; align-items: center; gap: var(--space-sm); font-size: var(--text-sm); }
-.calc-unit select { min-height: 40px; padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: inherit; }
 .calc-err { padding: var(--space-sm) var(--space-md); color: var(--color-ink); background: var(--color-accent-wash); border: var(--rule-hair) solid var(--color-accent-edge); border-radius: var(--radius-input); }
 .calc-priv { display: flex; gap: var(--space-xs); align-items: flex-start; font-size: var(--text-sm); color: var(--color-muted); }
 .calc-priv .ic { flex: none; width: 20px; height: 20px; color: var(--color-flow-green); }
@@ -1092,12 +1090,15 @@ main > .story + .section::before { content: none; }
 .calc-vat .chip span { min-height: 40px; font-size: var(--text-sm); }
 /* quality: one note under the chips for the chosen level; another material asks what and swaps the price for a line */
 .calc-q-note { display: none; margin-top: var(--space-xs); font-size: var(--text-sm); max-width: 52ch; }
+.calc-view canvas:active { cursor: grabbing; }
+.calc-hint { font-size: var(--text-sm); }
+.calc-opts fieldset:has([name=calc-c][value="0"]:checked) [data-c="0"], .calc-opts fieldset:has([name=calc-c][value="1"]:checked) [data-c="1"], .calc-opts fieldset:has([name=calc-c][value="2"]:checked) [data-c="2"] { display: block; }
 .calc-opts fieldset:has([name=calc-q][value="0"]:checked) [data-q="0"], .calc-opts fieldset:has([name=calc-q][value="1"]:checked) [data-q="1"], .calc-opts fieldset:has([name=calc-q][value="2"]:checked) [data-q="2"] { display: block; }
 .calc-other { display: none; margin-top: var(--space-sm); font-size: var(--text-sm); }
 .calc-other input { display: block; width: 100%; max-width: 24rem; min-height: 44px; margin-top: var(--space-2xs); padding: 0 var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: inherit; }
 .calc-opts fieldset:has([value=other]:checked) .calc-other { display: block; }
-.calc.has-model .calc-res > .calc-other-note, .calc.is-other .calc-res > :is(.calc-price-label, .calc-price, .calc-vat, .calc-off, .calc-note) { display: none; }
+.calc.has-model .calc-res > .calc-other-note, :is(.calc.is-other, .calc.is-nope) .calc-res > :is(.calc-price-label, .calc-price, .calc-vat, .calc-off, .calc-note) { display: none; }
 .calc.has-model.is-other .calc-res > .calc-other-note { display: block; color: var(--color-ink); }
 .calc.is-other .calc-facts > div:not(:first-child) { display: none; }
-.calc-unit select:focus-visible, .calc-other input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.calc-other input:focus-visible, .calc-view canvas:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .calc-price strong, .calc-facts dd, .calc-qty input { font-variant-numeric: tabular-nums; }
