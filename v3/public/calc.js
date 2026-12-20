@@ -89,13 +89,14 @@
     return { vol: Math.abs(vol) / 6, area, size: hi.map((h, a) => h - lo[a]), lo, hi };
   }
 
-  // one piece: walls at full density, the inside at the usual infill; machine time from grams per hour; quality multiplies price and time
+  // one piece: walls at full density, the inside at the usual infill; machine time from grams per hour; quality and colour count multiply price and time
   function estimate(m, f, o, c, p) {
     const mm3 = m.vol * f ** 3, shell = Math.min(mm3, m.area * f * f * c.wall);
     const grams = ((shell + (mm3 - shell) * c.infill) / 1000) * c.materials[o.material];
-    const q = c.quality[o.quality], hours = (grams / c.gramsPerHour) * q;
+    const col = c.colors[o.color || 0], q = c.quality[o.quality], hours = (grams / c.gramsPerHour) * q * col.time;
     const off = c.discounts.reduce((d, [from, x]) => (o.qty >= from ? x : d), 0);
-    const total = Math.max(p.min, (grams * p.perGram[o.material] * q + hours * p.perHour) * o.qty * (1 - off) + p.setup);
+    // colour: purge waste is billed on top of the part's weight, the slicing work once per order
+    const total = Math.max(p.min, (grams * col.waste * p.perGram[o.material] * q + hours * p.perHour) * o.qty * (1 - off) + p.setup + p.colorSetup[o.color || 0]);
     return { grams, hours: hours * o.qty, off, low: Math.max(p.min, total * (1 - c.spread)), high: total * (1 + c.spread) };
   }
 
@@ -115,15 +116,14 @@
   let model = null, name = '';
 
   const input = $('input[type=file]'), drop = $('.calc-drop'), err = $('.calc-err'), canvas = $('canvas');
-  const opts = () => ({ material: $('[name=calc-mat]:checked').value, quality: +$('[name=calc-q]:checked').value, qty: Math.max(1, Math.min(999, Math.round(+$('[name=calc-qty]').value) || 1)) });
-  const unit = () => +$('[name=calc-unit]').value;
+  const opts = () => ({ material: $('[name=calc-mat]:checked').value, quality: +$('[name=calc-q]:checked').value, color: +$('[name=calc-c]:checked').value, qty: Math.max(1, Math.min(999, Math.round(+$('[name=calc-qty]').value) || 1)) });
 
   function show(msg) { err.textContent = msg; err.hidden = !msg; }
 
   function update() {
     const res = $('.calc-res');
     if (!model) return;
-    const f = unit(), o = opts(), other = o.material === 'other';
+    const f = model.unit, o = opts(), other = o.material === 'other';
     // another material: no price from here, the size still shows and the enquiry carries the wish
     root.classList.toggle('is-other', other);
     const e = estimate(model.m, f, other ? { ...o, material: 'PLA' } : o, C, P);
@@ -141,43 +141,86 @@
     price.textContent = `${money.format(lo)} – ${money.format(hi)}`;
     if (!still) price.animate([{ opacity: 0.4, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 160, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
     $('[data-out=off]').textContent = e.off ? T.off.replace('{n}', Math.round(e.off * 100)) : '';
-    // too big for the printer (any rotation) or so small it is probably in the wrong unit
+    // STL and OBJ carry no unit, so they are read as mm. A size that cannot be real (wrong unit) shows a note instead of an absurd price;
+    // a part just bigger than the printer keeps its price with a note that it can be split
     const bed = [...C.bed].sort((a, b) => a - b), fits = [...size].sort((a, b) => a - b).every((x, i) => x <= bed[i]);
-    show(!fits ? T.big.replace('{bed}', C.bed.join(' × ') + ' mm') : Math.max(...size) < 3 ? T.small : '');
+    const nope = !other && (Math.max(...size) < 3 || Math.max(...size) > bed[2] * C.hugeBy);
+    root.classList.toggle('is-nope', nope);
+    show(Math.max(...size) < 3 ? T.small : nope ? T.huge.replace('{size}', $('[data-out=size]').textContent) : !fits ? T.big.replace('{bed}', C.bed.join(' × ') + ' mm') : '');
     res.dataset.summary = [`${T.mail[0]}`, `${T.mail[1]}: ${name}`, `${T.size}: ${$('[data-out=size]').textContent}`,
-      `${T.material}: ${other ? `${T.other}: ${$('[name=calc-other]').value.trim() || '?'}` : o.material}`, `${T.quality}: ${$('[name=calc-q]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, ...(other ? [] : [`${T.result}: ${price.textContent} ${vatText}`])].join('\n');
+      `${T.material}: ${other ? `${T.other}: ${$('[name=calc-other]').value.trim() || '?'}` : o.material}`, `${T.color}: ${$('[name=calc-c]:checked').parentNode.textContent.trim()}`, `${T.quality}: ${$('[name=calc-q]:checked').parentNode.textContent.trim()}`, `${T.qty}: ${o.qty}`, ...(other || nope ? [] : [`${T.result}: ${price.textContent} ${vatText}`])].join('\n');
   }
 
-  // a flat-shaded view from above and to the side, so the person sees it is the right file
-  function draw(spin) {
-    const ctx = canvas.getContext('2d'), dpr = devicePixelRatio || 1, w = canvas.clientWidth, h = canvas.clientHeight;
-    canvas.width = w * dpr; canvas.height = h * dpr; ctx.scale(dpr, dpr);
-    const t = model.view, { lo, hi } = model.m, mid = lo.map((l, a) => (l + hi[a]) / 2);
-    const yaw = -0.7 + spin, pitch = 0.55, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    const r = Math.hypot(...model.m.size) / 2 || 1, k = (Math.min(w, h) * 0.56) / r;
-    const pr = (i) => { const x = t[i] - mid[0], y = t[i + 1] - mid[1], z = t[i + 2] - mid[2]; const X = x * cy - y * sy, Y = x * sy + y * cy; return [X, Y * cp - z * sp, Y * sp + z * cp]; };
-    const faces = [];
-    for (let i = 0; i < t.length; i += 9) {
-      const a = pr(i), b = pr(i + 3), c = pr(i + 6);
-      const nx = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), nz = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-      const len = Math.hypot(nx, ny, nz) || 1;
-      faces.push([a, b, c, (a[1] + b[1] + c[1]) / 3, Math.abs(nx * 0.3 - ny * 0.5 - nz * 0.8) / len]);
+  // ---- preview: WebGL with a depth buffer (no sorting seams, no missing triangles), turn by dragging; it also turns slowly until touched ----
+  const VS = `attribute vec3 p, n; uniform mat3 R; uniform vec3 mid; uniform vec3 s; varying vec3 vn;
+    void main() { vec3 v = R * (p - mid); vn = R * n; gl_Position = vec4(v.x * s.x, v.y * s.y, v.z * s.z, 1.0); }`;
+  const FS = `precision mediump float; varying vec3 vn;
+    void main() {
+      vec3 n = normalize(vn); if (n.z > 0.0) n = -n; // meshes with flipped faces still shade
+      float d = max(dot(n, normalize(vec3(-0.45, 0.65, -0.6))), 0.0), rim = pow(1.0 - abs(n.z), 3.0);
+      gl_FragColor = vec4(vec3(0.36, 0.45, 0.62) * (0.5 + 0.62 * d) + 0.1 * rim, 1.0);
+    }`;
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+  let prog, buf, count = 0, yaw = -0.7, pitch = 0.55, spin = !still, intro = 0, raf = 0, visible = true;
+
+  // flat normals per triangle; a very large mesh is thinned to every n-th triangle (preview only)
+  function geometry(tris) {
+    const every = Math.ceil(tris.length / 9 / 400000), nt = Math.ceil(tris.length / 9 / every), out = new Float32Array(nt * 18);
+    for (let i = 0, o = 0; i < tris.length; i += 9 * every, o += 18) {
+      const t = tris.subarray(i, i + 9), ux = t[3] - t[0], uy = t[4] - t[1], uz = t[5] - t[2], wx = t[6] - t[0], wy = t[7] - t[1], wz = t[8] - t[2];
+      const nx = uy * wz - uz * wy, ny = uz * wx - ux * wz, nz = ux * wy - uy * wx, l = Math.hypot(nx, ny, nz) || 1;
+      for (let v = 0; v < 3; v++) out.set([t[v * 3], t[v * 3 + 1], t[v * 3 + 2], nx / l, ny / l, nz / l], o + v * 6);
     }
-    faces.sort((p, q) => q[3] - p[3]);
-    ctx.clearRect(0, 0, w, h);
-    for (const [a, b, c, , l] of faces) {
-      ctx.fillStyle = ctx.strokeStyle = `oklch(${(42 + l * 48).toFixed(1)}% 0.05 258)`;
-      ctx.beginPath(); ctx.moveTo(w / 2 + a[0] * k, h / 2 + a[2] * -k); ctx.lineTo(w / 2 + b[0] * k, h / 2 + b[2] * -k); ctx.lineTo(w / 2 + c[0] * k, h / 2 + c[2] * -k); ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
+    return { gpu: out, count: nt * 3 };
   }
 
-  // arrives turning a little too far, then settles back (slow out, follow through); reduced motion draws the final pose
-  function reveal() {
-    if (still) return draw(0);
-    const t0 = performance.now(), d = 520;
-    const tick = (now) => { const x = Math.min(1, (now - t0) / d), e = 1 - (1 - x) ** 3; draw((1 - e) * -0.9 + Math.sin(e * Math.PI) * 0.08); if (x < 1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
+  function setup() {
+    const sh = (type, src) => { const x = gl.createShader(type); gl.shaderSource(x, src); gl.compileShader(x); return x; };
+    prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+    buf = gl.createBuffer(); gl.enable(gl.DEPTH_TEST);
   }
+
+  function draw() {
+    if (!gl.canvas.clientWidth) return;
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const { lo, hi } = model.m, r = Math.hypot(...model.m.size) / 2 || 1, k = 0.92 / r, e = 1 - intro, ya = yaw + (still ? 0 : -0.9 * e * e * e + Math.sin(intro * Math.PI) * 0.08);
+    const cy = Math.cos(ya), sy = Math.sin(ya), cp = Math.cos(pitch), sp = Math.sin(pitch), at = (n) => gl.getUniformLocation(prog, n);
+    // columns of R: yaw about the model's up axis, then tilt; screen x, screen up, depth (nearer is smaller)
+    gl.uniformMatrix3fv(at('R'), false, [cy, sy * sp, sy * cp, -sy, cy * sp, cy * cp, 0, cp, -sp]);
+    gl.uniform3f(at('mid'), (lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2);
+    gl.uniform3f(at('s'), k * Math.min(1, h / w), k * Math.min(1, w / h), k * 0.5);
+    gl.drawArrays(gl.TRIANGLES, 0, count);
+  }
+
+  // one loop that runs only while something moves and the preview is on screen
+  function frame(now, prev) {
+    raf = 0;
+    const dt = Math.min(now - (prev || now), 50);
+    if (spin) yaw += dt * 0.0004;
+    if (intro < 1) intro = Math.min(1, intro + dt / 520);
+    draw();
+    if (visible && (spin || intro < 1)) raf = requestAnimationFrame((t) => frame(t, now));
+  }
+  const kick = () => { if (!raf) raf = requestAnimationFrame((t) => frame(t, t)); };
+
+  function show3d() {
+    if (!gl) return canvas.hidden = true; // no WebGL: the price and facts still work
+    if (!prog) setup();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, model.gpu, gl.STATIC_DRAW);
+    for (const [n, off] of [['p', 0], ['n', 12]]) { const a = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 24, off); }
+    count = model.count; yaw = -0.7; pitch = 0.55; spin = !still; intro = still ? 1 : 0;
+    kick();
+  }
+
+  let drag = null;
+  const turn = (dx, dy) => { spin = false; yaw += dx * 0.01; pitch = Math.max(-0.4, Math.min(1.5, pitch + dy * 0.01)); kick(); };
+  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; canvas.setPointerCapture(e.pointerId); intro = 1; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; turn(e.clientX - drag.x, drag.touch ? 0 : e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; });
+  ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, () => { drag = null; }));
+  canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (d) { e.preventDefault(); intro = 1; turn(...d); } });
+  new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && model) kick(); }).observe(canvas);
 
   async function load(file) {
     if (!file) return;
@@ -188,13 +231,10 @@
       if (tris.length < 36) throw new Error('empty');
       const m = measure(tris);
       if (!(m.vol > 0)) throw new Error('empty');
-      // drawing is only a preview: thin very large meshes to every n-th triangle
-      const every = Math.ceil(tris.length / 9 / 40000), view = every > 1 ? tris.filter((_, i) => Math.floor(i / 9) % every === 0) : tris;
-      model = { m, view }; name = file.name;
-      $('[name=calc-unit]').value = String(u);
+      model = { m, unit: u, ...geometry(tris) }; name = file.name;
       $('[data-out=name]').textContent = file.name;
       root.classList.add('has-model');
-      update(); reveal();
+      update(); show3d();
     } catch (e) {
       show(e.message === 'step' ? T.step : e.message === 'format' ? T.format : T.err);
     } finally {
@@ -213,7 +253,7 @@
   $('[name=calc-other]').addEventListener('input', update);
   root.querySelectorAll('[data-qty]').forEach((b) => b.addEventListener('click', () => { const q = $('[name=calc-qty]'); q.value = Math.max(1, Math.min(999, (+q.value || 1) + +b.dataset.qty)); update(); }));
   $('[data-again]').addEventListener('click', () => input.click());
-  addEventListener('resize', () => model && draw(0));
+  addEventListener('resize', () => model && gl && draw());
 
   // hand the estimate to the contact form below: the numbers go as text, the model itself never leaves the device
   $('[data-send]').addEventListener('click', () => {

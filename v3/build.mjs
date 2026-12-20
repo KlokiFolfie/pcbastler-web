@@ -7,6 +7,7 @@ import { sites, social, charityUrl, ratings, printCalc } from '../src/config.mjs
 import sk from '../src/content/sk.mjs';
 import cs from '../src/content/cs.mjs';
 import en from '../src/content/en.mjs';
+import calcMore from '../src/content/calc-more.mjs';
 import { reviews } from '../src/media.mjs';
 import { privacy } from './privacy.mjs';
 import { lucide } from './lucide.mjs';
@@ -535,7 +536,7 @@ function servicePage(site, lang, siteKey, id) {
   </div>
 </section>` : '');
   // 3D printing: price estimate from an uploaded model, computed in the browser only (calc.js); the model never leaves the device
-  const k = s.calc;
+  const k = s.calc && { ...s.calc, ...calcMore[lang] };
   if (k && printCalc.draft) todos.add(`printCalc.draft: placeholder 3D print prices, the page marks them as samples`);
   const calc = k && site.print ? `<section class="section" id="odhad" aria-labelledby="h-calc">
   <div class="container">
@@ -544,14 +545,16 @@ function servicePage(site, lang, siteKey, id) {
     <div class="calc plate" data-calc data-cfg="${esc(JSON.stringify({ ...printCalc, bed: printCalc.printers.filter((x) => x.active).map((x) => x.bed).reduce((a, b) => (a[0] * a[1] * a[2] >= b[0] * b[1] * b[2] ? a : b)), vatRate: site.vat, prices: site.print, currency: site.currency, locale: lang === 'en' ? 'en-GB' : site.locale, vat: VAT[lang], text: k }))}">
       <div class="calc-model">
         <label class="calc-drop">${ico('upload')}<strong>${esc(k.drop[0])}</strong><span class="muted">${esc(k.drop[1])}</span><input type="file" accept=".stl,.3mf,.obj,.step,.stp"></label>
-        <div class="calc-view"><canvas aria-hidden="true"></canvas><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
-          <label class="calc-unit">${esc(k.unit)} <select name="calc-unit">${[1, 10, 25.4].map((f, i) => `<option value="${f}">${esc(k.units[i])}</option>`).join('')}</select></label></div>
+        <div class="calc-view"><canvas tabindex="0" role="img" aria-label="${esc(k.rotate)}"></canvas><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
+          <p class="calc-hint muted">${esc(k.rotate)}</p></div>
         <p class="calc-err" role="alert" hidden></p>
         <p class="calc-priv">${ico('shield-check')}<span>${esc(k.privacy)}</span></p>
       </div>
       <div class="calc-opts">
         <fieldset><legend>${esc(k.material)}</legend><div class="chips">${[...Object.keys(printCalc.materials), 'other'].map((m, i) => `<label class="chip"><input type="radio" name="calc-mat" value="${m}"${i ? '' : ' checked'}><span>${m === 'other' ? esc(k.other) : m}</span></label>`).join('')}</div>
           <label class="calc-other">${esc(k.otherAsk)}<input name="calc-other" maxlength="80" placeholder="${esc(k.otherHint)}"></label></fieldset>
+        <fieldset><legend>${esc(k.color)}</legend><div class="chips">${k.colors.map(([x], i) => `<label class="chip"><input type="radio" name="calc-c" value="${i}"${i ? '' : ' checked'}><span>${esc(x)}</span></label>`).join('')}</div>
+          ${k.colors.map(([, d], i) => `<p class="calc-q-note muted" data-c="${i}">${esc(d)}</p>`).join('')}</fieldset>
         <fieldset><legend>${esc(k.quality)}</legend><div class="chips">${k.qualities.map(([x], i) => `<label class="chip"><input type="radio" name="calc-q" value="${i}"${i === 1 ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>
           ${k.qualities.map(([, d], i) => `<p class="calc-q-note muted" data-q="${i}">${esc(d)}</p>`).join('')}</fieldset>
         <div class="calc-qty"><label for="calc-qty-${lang}">${esc(k.qty)}</label><div><button type="button" data-qty="-1" aria-label="${esc(k.less)}">${ico('minus')}</button><input id="calc-qty-${lang}" name="calc-qty" type="number" inputmode="numeric" min="1" max="999" value="1"><button type="button" data-qty="1" aria-label="${esc(k.more)}">${ico('plus')}</button></div></div>
