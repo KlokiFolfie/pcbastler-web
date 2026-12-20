@@ -28,7 +28,7 @@ export const sites = {
     // 3D print estimate in EUR. confirmed by the owner 19 Dec 2026;
     // spool cost Bambu Lab EU store 12/2026, PLA Basic 22.99, ASA 31.99, TPU 95A HF 34.99 €/kg incl. VAT, about 2.5x for waste, supports and margin
     vat: 0.23, // SK standard rate 2026 and 2027; 3D printing has no reduced rate. The print prices below are without VAT
-    print: { perGram: { PLA: 0.06, PETG: 0.07, ASA: 0.09, TPU: 0.1 }, perHour: 1.5, setup: 3, min: 10 },
+    print: { perGram: { PLA: 0.06, PETG: 0.07, ASA: 0.09, TPU: 0.1 }, perHour: 1.5, setup: 3, min: 5, colorSetup: [0, 2, 4] },
     formKey: '13d21a88-60e1-40b2-8237-57c4dd02a96f', // Web3Forms access key for info@pcbastler.sk (6. 12. 2026)
     formProvider: 'Web3Forms',
     dpa: { name: 'Úrad na ochranu osobných údajov SR', url: 'https://dataprotection.gov.sk' },
@@ -47,7 +47,7 @@ export const sites = {
     prices: null, // TODO: diagnostika v Kč
     // 3D print estimate in CZK. confirmed 19 Dec 2026: the SK numbers at about 25 Kč/€
     vat: 0, // the CZ business is not a VAT payer: the price is final, no VAT switch on the page
-    print: { perGram: { PLA: 1.5, PETG: 1.75, ASA: 2.25, TPU: 2.5 }, perHour: 40, setup: 75, min: 250 },
+    print: { perGram: { PLA: 1.5, PETG: 1.75, ASA: 2.25, TPU: 2.5 }, perHour: 40, setup: 75, min: 125, colorSetup: [0, 50, 100] },
     formKey: '', // TODO: Web3Forms access key for info@pcbastler.cz
     formProvider: 'Web3Forms',
     dpa: { name: 'Úřad pro ochranu osobních údajů', url: 'https://uoou.gov.cz' },
@@ -80,5 +80,9 @@ export const printCalc = {
   materials: { PLA: 1.24, PETG: 1.27, ASA: 1.07, TPU: 1.21 }, // g/cm³, the same four materials the page lists
   gramsPerHour: 15, // average for typical parts on a Bambu Lab / Prusa machine, sets the machine time
   discounts: [[10, 0.1], [50, 0.15]], // [from N pieces, share off]
+  // colours: One / Two / Three or more. Each change on an AMS purges filament into a prime tower (waste on top of the part weight)
+  // and costs print time; `colorSetup` in the site's print prices adds the slicing work of painting the model
+  colors: [{ waste: 1, time: 1 }, { waste: 1.3, time: 1.2 }, { waste: 1.6, time: 1.4 }],
+  hugeBy: 3, // a side longer than this many times the print area is taken as a wrong unit: no price, only a note
   spread: 0.15, // the shown range: ±15 % around the computed price
 };
