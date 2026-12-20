@@ -187,16 +187,16 @@ export default {
     },
     smart: {
       name: 'Smart home',
-      short: "Heating, lights and irrigation that run themselves. You don’t heat an empty flat or walk round switching lights off at night.",
+      short: "Heating, lights and garden watering that run themselves. You don’t heat an empty flat, and you don’t walk round switching lights off at night.",
       title: 'Smart home: heating, lights, garden | PC Bastler',
       meta: 'Smart home: heating, lights and irrigation that run on their own and from your phone. Works in finished homes too, wireless with no cutting into walls.',
-      lead: 'A home that heats, lights and waters itself. Start with one thing and add more later.',
+      lead: 'A home that knows when to heat and when to switch off. Start with one thing and add more when you feel like it.',
       cta: 'Plan my smart home',
       features: [
-        ['Heating', 'The heating follows when you are home. If plans change, you adjust it on your phone.'],
-        ['Lighting', 'Lights come on when it gets dark and go off when you leave. One tap sets the [[evening scene|A saved setting for several lights at once, for example dimmed light in the living room for a film.]].'],
-        ['Overview', 'Energy use and temperatures on your phone, so you can see where to save.'],
-        ['Garden', 'Watering runs on a schedule, and you can start or stop it from your phone.'],
+        ['Heating', 'The heating knows when you are home. Plans changed? Adjust it on your phone.'],
+        ['Lighting', 'Lights come on at dusk and go off when you leave. One tap sets the [[evening scene|A saved setting for several lights at once, for example dimmed light in the living room for a film.]].'],
+        ['Overview', 'You see energy use and temperatures on your phone, so you know where to save.'],
+        ['Garden', 'Watering runs on a schedule, and you can start or stop it from your phone any time.'],
       ],
       formChips: {
         legend: 'What are you interested in (optional)',
@@ -206,9 +206,9 @@ export default {
       casesLead: 'A smart home usually starts with one of these.',
       cases: [
         ['You are moving house', 'We set up the radiator valves, bulbs and sensors before you move in, so the house is ready from day one.'],
-        ['Your home is already finished', 'Radiator valves, bulbs and sensors connect wirelessly. We fit them without building work or dust.'],
-        ['You let out a flat or a cottage', 'Turn the heating on from your phone before guests arrive and down after they leave. No need to drive over.'],
-        ['You run a shop or an office', 'Lights and heating follow your opening hours. Nobody has to walk round at night checking that everything is off.'],
+        ['Your home is already finished', 'Radiator valves, bulbs and sensors connect wirelessly. We fit them without building work.'],
+        ['You let out a flat or a cottage', 'Turn the heating on from your phone before guests arrive and down after they leave. No need to drive over for that.'],
+        ['You run a shop or an office', 'Lights and heating follow your opening hours. Nobody walks round at night checking that everything is off.'],
         ['You are going on holiday', 'Turn the heating down from your phone and back up the day before you return. Meanwhile the garden gets watered on schedule.'],
         ['You have more apps than rooms', 'Bulbs in one app, the thermostat in another, plugs in a third. We bring them into one.'],
       ],
@@ -262,7 +262,7 @@ export default {
       story: [
         'You climb out from under the duvet and the bathroom is cold. Or the opposite: you heated an empty flat all day because there was no time to change anything before leaving.',
         'Your heating can know when you get up and when you leave. The bathroom is warm when you walk in, and when you are out, nothing is heated for no reason. You do not have to think about it.',
-        'Lights and the garden work in a similar way. No walking round the rooms in the evening, and if you are not sure, you check your phone. You can start with one thing and add more later, [[wirelessly|The devices talk over radio, not cables. No new wiring and no cutting into walls.]] in a finished home too.',
+        'Lights and the garden work the same way. No walking round the rooms in the evening, and if you are not sure, you check your phone. You can start with one thing and add more later, [[wirelessly|The devices talk over radio, not cables. No new wiring and no cutting into walls.]] in a finished home too.',
         'Tell us what your home should do for you.',
       ],
     },
@@ -379,7 +379,7 @@ export default {
           }
         ]
       },
-      calc: {"quality": "Quality", "qualities": [["Fast", "Layers of about 0.28 mm. The shortest print, layers show on the surface. For technical parts and test pieces."], ["Standard", "Layers of about 0.2 mm. The middle ground between time and looks, right for most parts."], ["Fine", "Layers of about 0.12 mm. A smoother surface and finer detail, the print takes longer."]], "other": "Other", "otherAsk": "Which material do you need?", "otherHint": "e.g. PC, nylon, carbon fibre filled", "otherNote": "For another material we give the price after your enquiry. Send us an enquiry using the form below.", "vatLegend": "Price with or without VAT", "vatSwitch": ["incl. VAT", "excl. VAT"], "vatIn": "incl. {n}% VAT", "vatOut": "excl. VAT", "vatNone": "we are not VAT registered", "title": "Price estimate from a 3D model", "lead": "Upload a model, pick the material and how many pieces. You see a rough price straight away.", "privacy": "The model is processed only in your browser. It is not uploaded or stored anywhere.", "drop": ["Choose a file or drop it here", "STL, 3MF or OBJ"], "again": "Another file", "unit": "Model units", "units": ["mm", "cm", "inches"], "material": "Material", "fill": "Strength", "fills": ["Light", "Standard", "Solid"], "qty": "Pieces", "less": "Fewer", "more": "More", "size": "Size", "weight": "Weight per piece", "time": "Total print time", "result": "Rough price", "empty": "The price shows once you upload a model.", "off": "includes {n}% off for quantity", "note": "The estimate only looks at the shape. Supports, colour and finishing we judge once we see the model.", "draft": "Sample prices. Not valid yet.", "big": "The model is bigger than our print area ({bed}). It can be split into several parts, write to us.", "small": "The model is very small. It may be in another unit, try changing it.", "err": "We could not read this file. Try STL, or send it to us by e-mail.", "format": "We do not know this format. Upload STL, 3MF or OBJ.", "step": "We cannot read STEP in the browser. Write to us using the form below and send the file by e-mail.", "send": "Send an enquiry with this estimate", "sendNote": "Only the numbers from the estimate go into the message, not the model.", "mail": ["Estimate from the website calculator", "File"], "chip": "I have a 3D model"},
+      calc: {"quality": "Quality", "qualities": [["Fast", "Layers of about 0.28 mm. The shortest print, and layers show on the surface. Good for technical parts and test pieces."], ["Standard", "Layers of about 0.2 mm. A good balance of time and looks. Right for most parts."], ["Fine", "Layers of about 0.12 mm. A smoother surface and finer detail, but the print takes longer."]], "other": "Other", "otherAsk": "Which material do you need?", "otherHint": "e.g. PC, nylon, carbon fibre filled", "otherNote": "We give the price for another material once you write to us. Use the form below.", "vatLegend": "Price with or without VAT", "vatSwitch": ["incl. VAT", "excl. VAT"], "vatIn": "incl. {n}% VAT", "vatOut": "excl. VAT", "vatNone": "we are not VAT registered", "title": "Price estimate from a 3D model", "lead": "Upload a model, pick the material and how many pieces. You see a rough price straight away.", "privacy": "The model is processed right in your browser. It is never uploaded or stored.", "drop": ["Choose a file or drop it here", "STL, 3MF or OBJ"], "again": "Another file", "unit": "Model units", "units": ["mm", "cm", "inches"], "material": "Material", "fill": "Strength", "fills": ["Light", "Standard", "Solid"], "qty": "Pieces", "less": "Fewer", "more": "More", "size": "Size", "weight": "Weight per piece", "time": "Total print time", "result": "Rough price", "empty": "The price shows once you upload a model.", "off": "includes {n}% off for quantity", "note": "The estimate only looks at the shape. Supports, colour and finishing we judge once we see the model.", "draft": "Sample prices. Not valid yet.", "big": "The model does not fit our print area ({bed}). We can split it into several parts, write to us.", "small": "The model is very small. It may be in another unit, try changing it.", "err": "We could not open this file. Try STL, or send it to us by e-mail.", "format": "We do not know this format. Upload STL, 3MF or OBJ.", "step": "We cannot read STEP in the browser. Write to us using the form below and send the file by e-mail.", "send": "Send an enquiry with this estimate", "sendNote": "Only the numbers from the estimate go into the message, not the model.", "mail": ["Estimate from the website calculator", "File"], "chip": "I have a 3D model"},
             formChips: {"legend": "What you need (optional)", "list": ["Spare part", "Holder or cover", "Prototype", "Outdoor part", "I have a 3D model", "I need a model"]},
       perk: 'prototypes and spare parts from a single piece, even for things no longer made',
       rot: 'model, print, deliver',

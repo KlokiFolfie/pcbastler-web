@@ -181,16 +181,16 @@ export default {
     },
     smart: {
       name: 'Chytrá domácnosť',
-      short: 'Kúrenie, svetlá a zavlažovanie, ktoré sa riadia samy. Nekúrite do prázdneho bytu a večer nemusíte obchádzať izby.',
+      short: 'Kúrenie, svetlá a záhrada, ktoré sa riadia samy. Nekúrite do prázdneho bytu a večer nechodíte po izbách zhasínať.',
       title: 'Chytrá domácnosť: kúrenie, svetlá, záhrada | PC Bastler',
       meta: 'Chytrá domácnosť: kúrenie, svetlá a zavlažovanie, ktoré sa riadia samy a ovládate ich z mobilu. Aj do hotového bývania, bezdrôtovo.',
-      lead: 'Dom, ktorý sám vykúri, rozsvieti a polieva. Začať môžete jednou vecou a ďalšie pridávať postupne.',
+      lead: 'Dom, ktorý vie, kedy zakúriť a kedy zhasnúť. Začnite jednou vecou, ďalšie pridáte, keď budete chcieť.',
       cta: 'Navrhnúť mi chytrý dom',
       features: [
-        ['Kúrenie', 'Kúri sa podľa toho, kedy ste doma. Keď sa plány zmenia, upravíte to v mobile.'],
-        ['Osvetlenie', 'Svetlá sa zapnú, keď sa zotmie, a zhasnú, keď odídete. Večernú [[scénu|Uložené nastavenie viacerých svetiel naraz, napríklad tlmené svetlo v obývačke na film.]] zapnete jedným dotykom.'],
-        ['Prehľad', 'Spotrebu a teploty máte v mobile, takže viete, kde sa dá ušetriť.'],
-        ['Záhrada', 'Polievanie beží podľa rozvrhu a z mobilu ho kedykoľvek zapnete alebo vypnete.'],
+        ['Kúrenie', 'Kúrenie vie, kedy ste doma. Zmenili sa vám plány? Upravíte to v mobile.'],
+        ['Osvetlenie', 'Svetlá sa rozsvietia po zotmení a zhasnú, keď odídete. Večernú [[scénu|Uložené nastavenie viacerých svetiel naraz, napríklad tlmené svetlo v obývačke na film.]] zapnete jedným dotykom.'],
+        ['Prehľad', 'Spotrebu a teploty vidíte v mobile, takže viete, kde sa dá ušetriť.'],
+        ['Záhrada', 'Polievanie ide podľa rozvrhu a z mobilu ho kedykoľvek zapnete alebo zastavíte.'],
       ],
       formChips: {
         legend: 'Čo vás zaujíma (nepovinné)',
@@ -200,9 +200,9 @@ export default {
       casesLead: 'Chytrá domácnosť sa väčšinou začína jednou z týchto situácií.',
       cases: [
         ['Sťahujete sa do nového', 'Hlavice, žiarovky a senzory nastavíme ešte pred sťahovaním. Dom je pripravený od prvého dňa.'],
-        ['Bývate v hotovom a sekať nechcete', 'Hlavice, žiarovky aj senzory sa pripájajú bezdrôtovo. Namontujeme ich bez búrania a bez prachu.'],
-        ['Prenajímate byt alebo chatu', 'Pred príchodom hostí zakúrite z mobilu a po ich odchode kúrenie stiahnete. Kvôli tomu nemusíte nikam cestovať.'],
-        ['Máte prevádzku alebo kanceláriu', 'Svetlá a kúrenie idú podľa otváracích hodín. Večer nikto nemusí obchádzať miestnosti a kontrolovať, či všetko zhaslo.'],
+        ['Bývate v hotovom a sekať nechcete', 'Hlavice, žiarovky aj senzory sa pripájajú bezdrôtovo. Namontujeme ich bez búrania.'],
+        ['Prenajímate byt alebo chatu', 'Pred príchodom hostí zakúrite z mobilu, po odchode kúrenie stiahnete. Nemusíte kvôli tomu nikam cestovať.'],
+        ['Máte prevádzku alebo kanceláriu', 'Svetlá a kúrenie idú podľa otváracích hodín. Nikto večer neobchádza miestnosti, či všetko zhaslo.'],
         ['Odchádzate na dovolenku', 'Kúrenie stiahnete z mobilu a deň pred návratom ho zase zapnete. Záhrada medzitým dostáva vodu podľa rozvrhu.'],
         ['Máte viac aplikácií než izieb', 'Žiarovky v jednej aplikácii, termostat v druhej, zásuvky v tretej. Prepojíme ich do jednej.'],
       ],
@@ -256,7 +256,7 @@ export default {
       story: [
         'Ráno vyleziete spod periny a v kúpeľni je zima. Alebo presný opak: celý deň ste kúrili do prázdneho bytu, lebo pred odchodom nebol čas nič prestaviť.',
         'Kúrenie môže vedieť, kedy vstávate a kedy odchádzate. Kúpeľňa je teplá, keď do nej vojdete, a keď nie ste doma, zbytočne sa nekúri. Vy sa o to nemusíte starať.',
-        'Podobne to funguje so svetlami a záhradou. Večer nemusíte obchádzať izby, a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj [[bezdrôtovo|Zariadenia sa spájajú rádiom, nie káblom. Netreba ťahať nové vedenie ani sekať do stien.]].',
+        'So svetlami a záhradou je to rovnaké. Večer nechodíte po izbách a keď si nie ste istí, pozriete sa do telefónu. Začať môžete jednou vecou a ďalšie pridať neskôr, v hotovom bývaní aj [[bezdrôtovo|Zariadenia sa spájajú rádiom, nie káblom. Netreba ťahať nové vedenie ani sekať do stien.]].',
         'Napíšte nám, čo by mal dom robiť za vás.',
       ],
     },
@@ -373,7 +373,7 @@ export default {
           }
         ]
       },
-      calc: {"quality": "Kvalita", "qualities": [["Rýchla", "Vrstvy približne 0,28 mm. Tlač je najkratšia, vrstvy sú na povrchu viditeľné. Na technické diely a skúšobné kusy."], ["Štandardná", "Vrstvy približne 0,2 mm. Zlatá stredná cesta medzi časom a vzhľadom, hodí sa na väčšinu dielov."], ["Jemná", "Vrstvy približne 0,12 mm. Hladší povrch a jemnejšie detaily, tlač trvá dlhšie."]], "other": "Iný", "otherAsk": "Aký materiál potrebujete?", "otherHint": "napr. PC, nylon, s uhlíkovým vláknom", "otherNote": "Pri inom materiáli cenu povieme po dopyte. Pošlite nám dopyt cez formulár nižšie.", "vatLegend": "Cena s DPH alebo bez DPH", "vatSwitch": ["s DPH", "bez DPH"], "vatIn": "s DPH {n} %", "vatOut": "bez DPH", "vatNone": "nie sme platcami DPH", "title": "Odhad ceny z 3D modelu", "lead": "Nahrajte model, vyberte materiál a počet kusov. Orientačnú cenu uvidíte hneď.", "privacy": "Model sa spracuje len vo vašom prehliadači. Nikam sa neodosiela a neukladá.", "drop": ["Vyberte súbor alebo ho sem pretiahnite", "STL, 3MF alebo OBJ"], "again": "Iný súbor", "unit": "Jednotky modelu", "units": ["mm", "cm", "palce"], "material": "Materiál", "fill": "Pevnosť", "fills": ["Ľahký", "Bežný", "Plný"], "qty": "Počet kusov", "less": "Menej", "more": "Viac", "size": "Rozmery", "weight": "Hmotnosť kusu", "time": "Čas tlače spolu", "result": "Orientačná cena", "empty": "Cena sa ukáže po nahratí modelu.", "off": "vrátane zľavy {n} % za množstvo", "note": "Odhad počíta len s tvarom modelu. Podpery, farbu a dokončenie posúdime, keď model uvidíme.", "draft": "Ukážkové ceny. Zatiaľ neplatia.", "big": "Model je väčší ako naša tlačová plocha ({bed}). Dá sa rozdeliť na viac dielov, napíšte nám.", "small": "Model je veľmi malý. Možno je v inej jednotke, skúste ju zmeniť.", "err": "Tento súbor sa nepodarilo prečítať. Skúste STL alebo nám ho pošlite e-mailom.", "format": "Tento formát nepoznáme. Nahrajte STL, 3MF alebo OBJ.", "step": "STEP v prehliadači neprečítame. Napíšte nám cez formulár nižšie a súbor pošlite e-mailom.", "send": "Poslať dopyt s týmto odhadom", "sendNote": "Do správy vložíme len čísla z odhadu, model sa neodošle.", "mail": ["Odhad z kalkulačky na webe", "Súbor"], "chip": "Mám 3D model"},
+      calc: {"quality": "Kvalita", "qualities": [["Rýchla", "Vrstvy približne 0,28 mm. Tlač trvá najkratšie a vrstvy je na povrchu vidieť. Hodí sa na technické diely a skúšobné kusy."], ["Štandardná", "Vrstvy približne 0,2 mm. Dobrý pomer medzi časom a vzhľadom. Hodí sa na väčšinu dielov."], ["Jemná", "Vrstvy približne 0,12 mm. Hladší povrch a jemnejšie detaily, ale tlač trvá dlhšie."]], "other": "Iný", "otherAsk": "Aký materiál potrebujete?", "otherHint": "napr. PC, nylon, s uhlíkovým vláknom", "otherNote": "Cenu za iný materiál povieme, keď nám napíšete. Použite formulár nižšie.", "vatLegend": "Cena s DPH alebo bez DPH", "vatSwitch": ["s DPH", "bez DPH"], "vatIn": "s DPH {n} %", "vatOut": "bez DPH", "vatNone": "nie sme platcami DPH", "title": "Odhad ceny z 3D modelu", "lead": "Nahrajte model, vyberte materiál a počet kusov. Orientačnú cenu uvidíte hneď.", "privacy": "Model sa spracuje priamo vo vašom prehliadači. Nikam sa neposiela ani neukladá.", "drop": ["Vyberte súbor alebo ho sem pretiahnite", "STL, 3MF alebo OBJ"], "again": "Iný súbor", "unit": "Jednotky modelu", "units": ["mm", "cm", "palce"], "material": "Materiál", "fill": "Pevnosť", "fills": ["Ľahký", "Bežný", "Plný"], "qty": "Počet kusov", "less": "Menej", "more": "Viac", "size": "Rozmery", "weight": "Hmotnosť kusu", "time": "Čas tlače spolu", "result": "Orientačná cena", "empty": "Cena sa ukáže po nahratí modelu.", "off": "vrátane zľavy {n} % za množstvo", "note": "Odhad počíta len s tvarom modelu. Podpery, farbu a dokončenie posúdime, keď model uvidíme.", "draft": "Ukážkové ceny. Zatiaľ neplatia.", "big": "Model sa nezmestí na našu tlačovú plochu ({bed}). Vieme ho rozdeliť na viac dielov, napíšte nám.", "small": "Model je veľmi malý. Možno je v inej jednotke, skúste ju zmeniť.", "err": "Tento súbor sa nám nepodarilo otvoriť. Skúste STL alebo nám ho pošlite e-mailom.", "format": "Tento formát nepoznáme. Nahrajte STL, 3MF alebo OBJ.", "step": "STEP v prehliadači neprečítame. Napíšte nám cez formulár nižšie a súbor pošlite e-mailom.", "send": "Poslať dopyt s týmto odhadom", "sendNote": "Do správy vložíme len čísla z odhadu, model sa neodošle.", "mail": ["Odhad z kalkulačky na webe", "Súbor"], "chip": "Mám 3D model"},
             formChips: {"legend": "Čo potrebujete (nepovinné)", "list": ["Náhradný diel", "Držiak alebo kryt", "Prototyp", "Diel na von", "Mám 3D model", "Potrebujem model"]},
       perk: 'prototypy a náhradné diely od 1 kusu, aj na veci, ktoré sa už nevyrábajú',
       rot: 'namodelujeme, vytlačíme, dodáme',
