@@ -7,3 +7,5 @@
 - Rozpočet je jazdec 500 až 5 000 € po 50 €, na konci „5 000 €+“, hodnota sa ukazuje naživo (CZ 12 000 až 120 000 Kč po 1 000 Kč). Nastavenie je v `pcBudget` v `src/config.mjs`, texty v `src/content/pcfg.mjs`. Je to voľba návštevníka, nie naša cena. Úchyt má 28 px a klikateľnú výšku 44 px.
 - Animácie do 180 ms (nový krok sa vsúva zo strany, kam idete, pruh rastie, vybraná karta poskočí), všetko vypnuté pri `prefers-reduced-motion`. Bez JavaScriptu sa sekcia skryje, ostane formulár.
 - `node v3/test.mjs` hlási, ak konfigurátor nie je presne na dvoch stránkach PC na mieru v každej doméne.
+- Účel: Domácnosť, Hry, Foto/Video tvorba, Kancelária, Iné.
+- Nový krok „Vzhľad“ (cesta „Nechám si poradiť“, medzi „Čo je dôležité“ a periférie): veľkosť skrinky miniITX / mATX, ATX, E-ATX (po výbere sa pod tlačidlami ukáže krátka vysvetlívka s porovnaním veľkosti, približné údaje), bočnica priehľadná / nepriehľadná, osvetlenie RGB / decentné LED / bez osvetlenia. Predvolené: ATX, nepriehľadná, decentné LED. Voľby idú aj do zhrnutia.

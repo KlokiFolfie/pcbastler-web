@@ -581,7 +581,9 @@ function servicePage(site, lang, siteKey, id) {
   let pcfg = '';
   if (pk) {
     const B = pcBudget[site.currency], cur = lang === 'en' ? 'en-GB' : site.locale;
-    const opts = (name, type, list, on = -1) => `<div class="pcfg-opts">${list.map(([n, d], i) => `<label class="pcfg-opt"><input type="${type}" name="${name}"${i === on ? ' checked' : ''}><span><strong>${esc(n)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`).join('')}</div>`;
+    const opts = (name, type, list, on = -1) => `<div class="pcfg-opts">${list.map(([n, d], i) => `<label class="pcfg-opt"><input type="${type}" name="${name}" value="${i}"${i === on ? ' checked' : ''}><span><strong>${esc(n)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`).join('')}</div>`;
+    // case size, side panel, lighting: three radio groups in one step; the size has a short "about as big as" note per option
+    const group = (name, g, on, note) => `<div class="pcfg-group" data-label="${esc(g.label)}"><p class="pcfg-sub">${esc(g.label)}</p>${opts(name, 'radio', g.opts, on)}${note ? g.opts.map(([, , e], i) => `<p class="pcfg-expl" data-e="${i}">${esc(e)}</p>`).join('') : ''}</div>`;
     const step = (n, key, inner, field = '') => `<fieldset class="pcfg-step" data-step${field}><legend tabindex="-1">${esc(pk[key].title)}</legend><p class="muted">${esc(pk[key].hint)}</p>${inner}</fieldset>`;
     pcfg = `<section class="section pcfg-sec" id="konfigurator" aria-labelledby="h-pcfg">
   <div class="container">
@@ -593,6 +595,7 @@ function servicePage(site, lang, siteKey, id) {
       ${step(1, 'purpose', opts('pcfg-1', 'radio', pk.purpose.opts, 0), ` data-path="advice" data-label="${esc(pk.purpose.label)}"`)}
       ${step(2, 'budget', `<div class="pcfg-range"><output for="pcfg-r-${lang}" aria-live="off"></output><input id="pcfg-r-${lang}" type="range" name="pcfg-range" min="${B.min}" max="${B.max}" step="${B.step}" value="${B.start}" data-locale="${cur}" data-cur="${site.currency}" aria-label="${esc(pk.budget.title)}"></div>${opts('pcfg-2', 'checkbox', [pk.budget.unsure], 0)}`, ` data-label="${esc(pk.budget.label)}"`)}
       ${step(3, 'wish', opts('pcfg-3', 'checkbox', pk.wish.opts), ` data-path="advice" data-label="${esc(pk.wish.label)}"`)}
+      ${step(3, 'look', group('pcfg-size', pk.look.size, 1, true) + group('pcfg-side', pk.look.side, 1) + group('pcfg-light', pk.look.light, 1), ` data-path="advice"`)}
       ${step(4, 'extra', `${opts('pcfg-4', 'checkbox', pk.extra.opts)}<label class="pcfg-note">${esc(pk.extra.note)}<textarea name="pcfg-note" rows="2" maxlength="400" placeholder="${esc(pk.extra.noteHint)}" data-label="${esc(pk.extra.noteLabel)}"></textarea></label>`, ` data-label="${esc(pk.extra.label)}"`)}
       ${step(5, 'sum', `<label class="visually-hidden" for="pcfg-sum-${lang}">${esc(pk.sum.label)}</label><textarea id="pcfg-sum-${lang}" name="pcfg-sum" rows="8"></textarea>`)}
       <div class="pcfg-nav"><button class="btn btn--secondary" type="button" data-back>${esc(pk.back)}</button><button class="btn btn--primary" type="button" data-next>${esc(pk.next)}</button><button class="btn btn--primary" type="button" data-send hidden>${esc(pk.send)}</button></div>

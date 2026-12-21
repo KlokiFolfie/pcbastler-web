@@ -1172,6 +1172,12 @@ main > .story + .section::before { content: none; }
 .pcfg-range input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 @media (prefers-reduced-motion: no-preference) { .pcfg-range input::-webkit-slider-thumb { transition: scale var(--dur-micro) var(--ease-out); } .pcfg-range input:active::-webkit-slider-thumb { scale: 1.15; } }
 .pcfg-range ~ .pcfg-opts { grid-template-columns: minmax(0, 24rem); }
+.pcfg-group + .pcfg-group { margin-top: var(--space-lg); }
+.pcfg-sub { margin: 0 0 var(--space-xs); font-weight: 500; }
+/* the note for the chosen case size sits under the buttons */
+.pcfg-expl { display: none; margin: var(--space-sm) 0 0; padding: var(--space-xs) var(--space-md); max-width: 60ch; border-left: 3px solid var(--color-accent-edge); background: var(--color-accent-wash); border-radius: 0 var(--radius-input) var(--radius-input) 0; font-size: var(--text-sm); line-height: 1.5; }
+.pcfg-group:has([value="0"]:checked) [data-e="0"], .pcfg-group:has([value="1"]:checked) [data-e="1"], .pcfg-group:has([value="2"]:checked) [data-e="2"] { display: block; }
+@media (prefers-reduced-motion: no-preference) { .pcfg-group:has(:checked) .pcfg-expl { animation: seg-in var(--dur-short) var(--ease-out); } }
 .pcfg-know { display: none; }
 .pcfg-step:has([name=pcfg-path][value=know]:checked) .pcfg-know { display: block; }
 .pcfg-note { display: block; margin-top: var(--space-md); font-weight: 500; }
