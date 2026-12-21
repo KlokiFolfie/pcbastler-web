@@ -545,7 +545,7 @@ function servicePage(site, lang, siteKey, id) {
     <div class="calc plate" data-calc data-cfg="${esc(JSON.stringify({ ...printCalc, bed: printCalc.printers.filter((x) => x.active).map((x) => x.bed).reduce((a, b) => (a[0] * a[1] * a[2] >= b[0] * b[1] * b[2] ? a : b)), vatRate: site.vat, prices: site.print, currency: site.currency, locale: lang === 'en' ? 'en-GB' : site.locale, vat: VAT[lang], text: k }))}">
       <div class="calc-model">
         <label class="calc-drop">${ico('upload')}<strong>${esc(k.drop[0])}</strong><span class="muted">${esc(k.drop[1])}</span><input type="file" accept=".stl,.3mf,.obj,.step,.stp"></label>
-        <div class="calc-view"><canvas tabindex="0" role="img" aria-label="${esc(k.rotate)}"></canvas><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
+        <div class="calc-view"><div class="calc-stage"><canvas tabindex="0" role="img" aria-label="${esc(k.rotate)}"></canvas><div class="calc-zoom"><button type="button" data-zoom="1" aria-label="${esc(k.zoomIn)}">${ico('plus')}</button><button type="button" data-zoom="-1" aria-label="${esc(k.zoomOut)}">${ico('minus')}</button></div></div><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
           <p class="calc-hint muted">${esc(k.rotate)}</p></div>
         <p class="calc-err" role="alert" hidden></p>
         <p class="calc-priv">${ico('shield-check')}<span>${esc(k.privacy)}</span></p>

@@ -1040,6 +1040,15 @@ main > .story + .section::before { content: none; }
 .calc-view { display: none; flex: 1; flex-direction: column; gap: var(--space-sm); }
 .calc.has-model .calc-drop { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .calc.has-model .calc-view { display: flex; }
+.calc-stage { position: relative; flex: 1; display: flex; }
+.calc-zoom { position: absolute; inset-block-end: var(--space-sm); inset-inline-end: var(--space-sm); display: flex; flex-direction: column; gap: 2px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); overflow: hidden; background: var(--color-paper); }
+.calc-zoom button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; background: var(--color-paper); color: var(--color-ink); cursor: pointer; transition: background-color 120ms, transform 120ms; }
+.calc-zoom button:hover:not(:disabled) { background: var(--color-rule); }
+.calc-zoom button:active:not(:disabled) { transform: scale(0.9); }
+.calc-zoom button:disabled { opacity: 0.35; cursor: default; }
+.calc-zoom button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
+.calc-zoom .ic { width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .calc-zoom button { transition: none; } .calc-zoom button:active:not(:disabled) { transform: none; } }
 .calc-view canvas { cursor: grab; touch-action: pan-y; user-select: none; flex: 1; width: 100%; min-height: 16rem; background: var(--color-paper-2); border-radius: var(--radius-card); }
 .calc-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); color: var(--color-ink); font-weight: 500; overflow-wrap: anywhere; }
 .calc-file .textlink { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 44px; }
