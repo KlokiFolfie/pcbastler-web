@@ -3,10 +3,11 @@
 export default {
   sk: {
     title: 'Poskladajte si zadanie pre počítač',
-    lead: 'Päť krátkych krokov. Z odpovedí vznikne text, ktorý vložíme do formulára. Upravíte ho, ako chcete, a odošlete nám. Nič sa neposiela, kým sami nestlačíte Odoslať.',
+    lead: 'Pár krátkych krokov. Z odpovedí vznikne text, ktorý vložíme do formulára. Upravíte ho, ako chcete, a odošlete nám. Nič sa neposiela, kým sami nestlačíte Odoslať.',
     count: 'Krok {n} z {m}', back: 'Späť', next: 'Ďalej', send: 'Vložiť do formulára',
     sendNote: 'Text sa len vloží do formulára nižšie. Pred odoslaním ho môžete prepísať.', skip: 'Radšej napíšem sám',
     head: 'Chcem navrhnúť PC na mieru.',
+    path: { label: 'Výber komponentov', title: 'Viete, aké komponenty chcete?', hint: 'Ak áno, napíšte nám ich. Ak nie, opýtame sa pár otázok.', opts: [['Viem, čo chcem', 'Komponenty napíšem sám'], ['Nechám si poradiť', 'Odpoviem na pár otázok']], know: 'Aké komponenty chcete?', knowLabel: 'Komponenty', knowHint: 'napr. Ryzen 7, RTX 5070, 32 GB RAM, 2 TB SSD, biela skrinka' },
     purpose: { label: 'Účel', title: 'Na čo bude počítač?', hint: 'Vyberte to, čo sa mu bude venovať najviac.',
       opts: [['Práca a domácnosť', 'Web, e-maily, Office, videohovory'], ['Hry', 'Aj online a nové tituly'], ['Tvorba', 'Grafika, video, 3D, programovanie'], ['Firma', 'Viac počítačov alebo špecifický softvér'], ['Zatiaľ neviem', 'Poradíme podľa toho, čo robíte']] },
     budget: { label: 'Rozpočet', title: 'Koľko chcete minúť?', hint: 'Posuňte jazdec. Stačí hrubý odhad, zostavu navrhneme tak, aby sa doň zmestila.', unsure: ['Neviem, poraďte', 'Najprv sa porozprávame'] },
@@ -19,10 +20,11 @@ export default {
   },
   cs: {
     title: 'Sestavte si zadání pro počítač',
-    lead: 'Pět krátkých kroků. Z odpovědí vznikne text, který vložíme do formuláře. Upravíte ho, jak chcete, a odešlete nám. Nic se neposílá, dokud sami nestisknete Odeslat.',
+    lead: 'Pár krátkých kroků. Z odpovědí vznikne text, který vložíme do formuláře. Upravíte ho, jak chcete, a odešlete nám. Nic se neposílá, dokud sami nestisknete Odeslat.',
     count: 'Krok {n} z {m}', back: 'Zpět', next: 'Dál', send: 'Vložit do formuláře',
     sendNote: 'Text se jen vloží do formuláře níže. Před odesláním ho můžete přepsat.', skip: 'Raději napíšu sám',
     head: 'Chci navrhnout PC na míru.',
+    path: { label: 'Výběr komponent', title: 'Víte, jaké komponenty chcete?', hint: 'Pokud ano, napište nám je. Pokud ne, zeptáme se na pár otázek.', opts: [['Vím, co chci', 'Komponenty napíšu sám'], ['Nechám si poradit', 'Odpovím na pár otázek']], know: 'Jaké komponenty chcete?', knowLabel: 'Komponenty', knowHint: 'např. Ryzen 7, RTX 5070, 32 GB RAM, 2 TB SSD, bílá skříň' },
     purpose: { label: 'Účel', title: 'K čemu bude počítač?', hint: 'Vyberte to, čemu se bude věnovat nejvíc.',
       opts: [['Práce a domácnost', 'Web, e-maily, Office, videohovory'], ['Hry', 'I online a nové tituly'], ['Tvorba', 'Grafika, video, 3D, programování'], ['Firma', 'Více počítačů nebo specifický software'], ['Zatím nevím', 'Poradíme podle toho, co děláte']] },
     budget: { label: 'Rozpočet', title: 'Kolik chcete utratit?', hint: 'Posuňte jezdec. Stačí hrubý odhad, sestavu navrhneme tak, aby se do něj vešla.', unsure: ['Nevím, poraďte', 'Nejdřív si promluvíme'] },
@@ -35,10 +37,11 @@ export default {
   },
   en: {
     title: 'Put together a brief for your PC',
-    lead: 'Five short steps. Your answers become a text we drop into the contact form. Edit it however you like, then send it to us. Nothing is sent until you press Send yourself.',
+    lead: 'A few short steps. Your answers become a text we drop into the contact form. Edit it however you like, then send it to us. Nothing is sent until you press Send yourself.',
     count: 'Step {n} of {m}', back: 'Back', next: 'Next', send: 'Put it in the form',
     sendNote: 'The text is only placed in the form below. You can rewrite it before sending.', skip: 'I would rather write it myself',
     head: 'I would like a custom PC designed.',
+    path: { label: 'Choosing components', title: 'Do you know which components you want?', hint: 'If so, write them down. If not, we ask a few questions.', opts: [['I know what I want', 'I will list the components'], ['Advise me', 'I will answer a few questions']], know: 'Which components do you want?', knowLabel: 'Components', knowHint: 'e.g. Ryzen 7, RTX 5070, 32 GB RAM, 2 TB SSD, white case' },
     purpose: { label: 'Use', title: 'What will the PC be used for?', hint: 'Pick what it will do most.',
       opts: [['Work and home', 'Web, email, Office, video calls'], ['Gaming', 'Online and new titles too'], ['Creating', 'Graphics, video, 3D, programming'], ['Business', 'Several PCs or specific software'], ['Not sure yet', 'We will advise based on what you do']] },
     budget: { label: 'Budget', title: 'How much do you want to spend?', hint: 'Move the slider. A rough idea is enough, we design the build to fit it.', unsure: ['Not sure, advise me', 'Let us talk first'] },
