@@ -9,9 +9,22 @@
 
   // "Label: answer, answer" per question; unanswered ones are left out
   const lines = () => [...root.querySelectorAll('[data-label]')].map((f) => {
-    const v = f.matches('textarea') ? f.value.trim() : [...f.querySelectorAll('input:checked + span strong')].map((x) => x.textContent).join(', ');
+    const v = f.matches('textarea') ? f.value.trim() : [...f.querySelectorAll('input:checked + span strong')].map((x) => x.textContent).join(', ') || (f.querySelector('output') || {}).textContent;
     return v && `${f.dataset.label}: ${v}`;
   }).filter(Boolean);
+
+  // budget slider: the value shows live; touching it drops "not sure", ticking "not sure" wins again
+  const range = $('[type=range]'), unsure = $('.pcfg-range ~ .pcfg-opts input'), out = $('.pcfg-range output');
+  const money = new Intl.NumberFormat(range.dataset.locale, { style: 'currency', currency: range.dataset.cur, maximumFractionDigits: 0 }).format;
+  const paint = () => {
+    const t = money(+range.value) + (+range.value >= +range.max ? '+' : '');
+    out.textContent = t; range.setAttribute('aria-valuetext', t);
+    range.style.setProperty('--v', (range.value - range.min) / (range.max - range.min));
+    root.querySelector('.pcfg-range').classList.toggle('is-off', unsure.checked);
+  };
+  range.addEventListener('input', () => { unsure.checked = false; paint(); });
+  unsure.addEventListener('change', paint);
+  paint();
 
   function go(n, focus = true) {
     const last = n === steps.length - 1;

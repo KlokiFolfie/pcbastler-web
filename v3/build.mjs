@@ -580,8 +580,7 @@ function servicePage(site, lang, siteKey, id) {
   const pk = id === 'pc' && pcfgText[lang];
   let pcfg = '';
   if (pk) {
-    const b = pcBudget[site.currency], money = new Intl.NumberFormat(lang === 'en' ? 'en-GB' : site.locale, { style: 'currency', currency: site.currency, maximumFractionDigits: 0 }).format;
-    const bands = [[pk.budget.under.replace('{a}', money(b[0]))], ...b.slice(1).map((x, i) => [pk.budget.between.replace('{a}', money(b[i])).replace('{b}', money(x))]), [pk.budget.over.replace('{a}', money(b.at(-1)))], pk.budget.unsure];
+    const B = pcBudget[site.currency], cur = lang === 'en' ? 'en-GB' : site.locale;
     const opts = (name, type, list, on = -1) => `<div class="pcfg-opts">${list.map(([n, d], i) => `<label class="pcfg-opt"><input type="${type}" name="${name}"${i === on ? ' checked' : ''}><span><strong>${esc(n)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`).join('')}</div>`;
     const step = (n, key, inner, field = '') => `<fieldset class="pcfg-step" data-step${field}><legend tabindex="-1">${esc(pk[key].title)}</legend><p class="muted">${esc(pk[key].hint)}</p>${inner}</fieldset>`;
     pcfg = `<section class="section pcfg-sec" id="konfigurator" aria-labelledby="h-pcfg">
@@ -591,7 +590,7 @@ function servicePage(site, lang, siteKey, id) {
     <div class="pcfg plate" data-pcfg data-head="${esc(pk.head)}" data-count="${esc(pk.count)}">
       <div class="pcfg-top"><p class="pcfg-count" data-count-out aria-live="polite"></p><span class="pcfg-bar" aria-hidden="true"><span></span></span></div>
       ${step(1, 'purpose', opts('pcfg-1', 'radio', pk.purpose.opts, 0), ` data-label="${esc(pk.purpose.label)}"`)}
-      ${step(2, 'budget', opts('pcfg-2', 'radio', bands, bands.length - 1), ` data-label="${esc(pk.budget.label)}"`)}
+      ${step(2, 'budget', `<div class="pcfg-range"><output for="pcfg-r-${lang}" aria-live="off"></output><input id="pcfg-r-${lang}" type="range" name="pcfg-range" min="${B.min}" max="${B.max}" step="${B.step}" value="${B.start}" data-locale="${cur}" data-cur="${site.currency}" aria-label="${esc(pk.budget.title)}"></div>${opts('pcfg-2', 'checkbox', [pk.budget.unsure], 0)}`, ` data-label="${esc(pk.budget.label)}"`)}
       ${step(3, 'wish', opts('pcfg-3', 'checkbox', pk.wish.opts), ` data-label="${esc(pk.wish.label)}"`)}
       ${step(4, 'extra', `${opts('pcfg-4', 'checkbox', pk.extra.opts)}<label class="pcfg-note">${esc(pk.extra.note)}<textarea name="pcfg-note" rows="2" maxlength="400" placeholder="${esc(pk.extra.noteHint)}" data-label="${esc(pk.extra.noteLabel)}"></textarea></label>`, ` data-label="${esc(pk.extra.label)}"`)}
       ${step(5, 'sum', `<label class="visually-hidden" for="pcfg-sum-${lang}">${esc(pk.sum.label)}</label><textarea id="pcfg-sum-${lang}" name="pcfg-sum" rows="8"></textarea>`)}

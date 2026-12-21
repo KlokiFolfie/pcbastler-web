@@ -1159,6 +1159,19 @@ main > .story + .section::before { content: none; }
 .pcfg-opt input:checked + span::after { border-color: var(--color-accent-deep); background: var(--color-accent-deep) radial-gradient(circle, var(--color-paper) 0 3px, transparent 3.5px); }
 .pcfg-opt input[type=checkbox]:checked + span::after { background: var(--color-accent-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5l2.5 2.5 4.5-5'/%3E%3C/svg%3E") center / 12px no-repeat; }
 .pcfg-opt input:focus-visible + span { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.pcfg-range { margin-bottom: var(--space-md); }
+.pcfg-range output { display: block; margin-bottom: var(--space-xs); font: 600 var(--text-3xl) / 1.1 var(--font-body); font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.pcfg-range.is-off output { color: var(--color-muted); }
+/* 44 px tall hit area, 28 px thumb, filled track up to the value */
+.pcfg-range input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.pcfg-range input::-webkit-slider-runnable-track { height: 8px; border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-accent) calc(var(--v, 0) * 100%), var(--color-rule) 0); }
+.pcfg-range input::-moz-range-track { height: 8px; border-radius: var(--radius-pill); background: linear-gradient(to right, var(--color-accent) calc(var(--v, 0) * 100%), var(--color-rule) 0); }
+.pcfg-range input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -10px; border: var(--rule-hair) solid var(--color-accent-edge); border-radius: var(--radius-pill); background: var(--color-key-face); box-shadow: var(--shadow-key); }
+.pcfg-range input::-moz-range-thumb { width: 26px; height: 26px; border: var(--rule-hair) solid var(--color-accent-edge); border-radius: var(--radius-pill); background: var(--color-key-face); box-shadow: var(--shadow-key); }
+.pcfg-range.is-off input { opacity: 0.5; }
+.pcfg-range input:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .pcfg-range input::-webkit-slider-thumb { transition: scale var(--dur-micro) var(--ease-out); } .pcfg-range input:active::-webkit-slider-thumb { scale: 1.15; } }
+.pcfg-range ~ .pcfg-opts { grid-template-columns: minmax(0, 24rem); }
 .pcfg-note { display: block; margin-top: var(--space-md); font-weight: 500; }
 .pcfg-step textarea { display: block; width: 100%; margin-top: var(--space-2xs); padding: var(--space-sm); border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md) / 1.5 var(--font-body); resize: vertical; }
 .pcfg-step textarea:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }

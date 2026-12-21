@@ -1,5 +1,5 @@
 // PC configurator on the "PC na mieru" page (v3/public/pcfg.js): five short steps, the answers become text for the contact form.
-// Budget bands are built in build.mjs from `pcBudget` in src/config.mjs; the strings here are only the labels.
+// The budget slider range comes from `pcBudget` in src/config.mjs.
 export default {
   sk: {
     title: 'Poskladajte si zadanie pre počítač',
@@ -9,7 +9,7 @@ export default {
     head: 'Chcem navrhnúť PC na mieru.',
     purpose: { label: 'Účel', title: 'Na čo bude počítač?', hint: 'Vyberte to, čo sa mu bude venovať najviac.',
       opts: [['Práca a domácnosť', 'Web, e-maily, Office, videohovory'], ['Hry', 'Aj online a nové tituly'], ['Tvorba', 'Grafika, video, 3D, programovanie'], ['Firma', 'Viac počítačov alebo špecifický softvér'], ['Zatiaľ neviem', 'Poradíme podľa toho, čo robíte']] },
-    budget: { label: 'Rozpočet', title: 'Koľko chcete minúť?', hint: 'Stačí hrubý odhad. Zostavu navrhneme tak, aby sa doň zmestila.', under: 'Do {a}', between: '{a} až {b}', over: 'Nad {a}', unsure: ['Neviem, poraďte', 'Najprv sa porozprávame'] },
+    budget: { label: 'Rozpočet', title: 'Koľko chcete minúť?', hint: 'Posuňte jazdec. Stačí hrubý odhad, zostavu navrhneme tak, aby sa doň zmestila.', unsure: ['Neviem, poraďte', 'Najprv sa porozprávame'] },
     wish: { label: 'Dôležité', title: 'Čo je pre vás dôležité?', hint: 'Môžete vybrať viac vecí, alebo nič.',
       opts: [['Tichý chod', 'Aby počítač pri práci nehučal'], ['Čo najvyšší výkon', 'Nech vydrží aj ďalšie roky'], ['Malé rozmery', 'Skrinka, ktorá sa zmestí na stôl'], ['Vzhľad', 'Biela skrinka, svetlá, poriadne káble'], ['Dá sa rozšíriť', 'Neskôr pridať pamäť, disk či grafiku']] },
     extra: { label: 'Potrebujem aj', title: 'Čo ešte k tomu potrebujete?', hint: 'Zaškrtnite, čo už nemáte. Zvyšok nám napíšte nižšie.',
@@ -25,7 +25,7 @@ export default {
     head: 'Chci navrhnout PC na míru.',
     purpose: { label: 'Účel', title: 'K čemu bude počítač?', hint: 'Vyberte to, čemu se bude věnovat nejvíc.',
       opts: [['Práce a domácnost', 'Web, e-maily, Office, videohovory'], ['Hry', 'I online a nové tituly'], ['Tvorba', 'Grafika, video, 3D, programování'], ['Firma', 'Více počítačů nebo specifický software'], ['Zatím nevím', 'Poradíme podle toho, co děláte']] },
-    budget: { label: 'Rozpočet', title: 'Kolik chcete utratit?', hint: 'Stačí hrubý odhad. Sestavu navrhneme tak, aby se do něj vešla.', under: 'Do {a}', between: '{a} až {b}', over: 'Nad {a}', unsure: ['Nevím, poraďte', 'Nejdřív si promluvíme'] },
+    budget: { label: 'Rozpočet', title: 'Kolik chcete utratit?', hint: 'Posuňte jezdec. Stačí hrubý odhad, sestavu navrhneme tak, aby se do něj vešla.', unsure: ['Nevím, poraďte', 'Nejdřív si promluvíme'] },
     wish: { label: 'Důležité', title: 'Co je pro vás důležité?', hint: 'Můžete vybrat víc věcí, nebo nic.',
       opts: [['Tichý chod', 'Aby počítač při práci nehučel'], ['Co nejvyšší výkon', 'Ať vydrží i další roky'], ['Malé rozměry', 'Skříň, která se vejde na stůl'], ['Vzhled', 'Bílá skříň, světla, pořádné kabely'], ['Jde rozšířit', 'Později přidat paměť, disk či grafiku']] },
     extra: { label: 'Potřebuji i', title: 'Co ještě k tomu potřebujete?', hint: 'Zaškrtněte, co ještě nemáte. Zbytek napište níže.',
@@ -41,7 +41,7 @@ export default {
     head: 'I would like a custom PC designed.',
     purpose: { label: 'Use', title: 'What will the PC be used for?', hint: 'Pick what it will do most.',
       opts: [['Work and home', 'Web, email, Office, video calls'], ['Gaming', 'Online and new titles too'], ['Creating', 'Graphics, video, 3D, programming'], ['Business', 'Several PCs or specific software'], ['Not sure yet', 'We will advise based on what you do']] },
-    budget: { label: 'Budget', title: 'How much do you want to spend?', hint: 'A rough idea is enough. We design the build to fit it.', under: 'Up to {a}', between: '{a} to {b}', over: 'Over {a}', unsure: ['Not sure, advise me', 'Let us talk first'] },
+    budget: { label: 'Budget', title: 'How much do you want to spend?', hint: 'Move the slider. A rough idea is enough, we design the build to fit it.', unsure: ['Not sure, advise me', 'Let us talk first'] },
     wish: { label: 'Important', title: 'What matters to you?', hint: 'Pick several, or none.',
       opts: [['Quiet running', 'A PC that does not drone while you work'], ['Top performance', 'Stays fast for years'], ['Small size', 'A case that fits on a desk'], ['Looks', 'White case, lighting, tidy cables'], ['Room to upgrade', 'Add memory, a drive or a graphics card later']] },
     extra: { label: 'Also need', title: 'What else do you need with it?', hint: 'Tick what you do not have yet. Write anything else below.',
