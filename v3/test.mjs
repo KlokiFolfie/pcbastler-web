@@ -32,6 +32,9 @@ for (const domain of ['pcbastler.sk', 'pcbastler.cz']) {
       if (!existsSync(to)) bad.push(`${file}: broken link ${url}`);
     }
   }
+  // the PC configurator is on both PC pages (own language and English), nowhere else
+  const withCfg = pages.filter((f) => readFileSync(join(root, f), 'utf8').includes('data-pcfg'));
+  assert.equal(withCfg.length, 2, `${domain}: configurator on ${withCfg.length} pages, expected 2`);
   assert.equal(marked, 10, `${domain}: marker sentence found on ${marked} of 10 service pages`);
   for (const [, font] of readFileSync(join(root, 'tokens.css'), 'utf8').matchAll(/url\("([^"]+)"\)/g))
     if (!existsSync(join(root, font))) bad.push(`${domain}: missing ${font}`);

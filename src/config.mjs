@@ -61,6 +61,10 @@ export const ratings = {
   google: { url: 'https://www.google.com/maps/search/PC+Bastler+Hrub%C3%A1+Bor%C5%A1a', score: '5,0', count: 13 },
 };
 
+// PC configurator budget bands (v3/public/pcfg.js): the visitor's own budget to pick from, not our prices.
+// n numbers make n+1 bands ("up to a", "a to b", "over z"); "not sure" is always added. Change them freely.
+export const pcBudget = { EUR: [700, 1200, 2000], CZK: [18000, 30000, 50000] };
+
 // 3D print price estimate (v3/public/calc.js), shared by both sites; prices per site are under sites.*.print.
 // Runs only in the visitor's browser: the model is never uploaded or stored.
 export const printCalc = {
