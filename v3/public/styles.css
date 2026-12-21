@@ -1049,7 +1049,7 @@ main > .story + .section::before { content: none; }
 .calc-zoom button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .calc-zoom .ic { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) { .calc-zoom button { transition: none; } .calc-zoom button:active:not(:disabled) { transform: none; } }
-.calc-view canvas { cursor: grab; touch-action: pan-y; user-select: none; flex: 1; width: 100%; min-height: 16rem; background: var(--color-paper-2); border-radius: var(--radius-card); }
+.calc-view canvas { cursor: grab; touch-action: none; user-select: none; flex: 1; width: 100%; min-height: 16rem; background: var(--color-paper-2); border-radius: var(--radius-card); }
 .calc-file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); color: var(--color-ink); font-weight: 500; overflow-wrap: anywhere; }
 .calc-file .textlink { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; min-height: 44px; }
 .calc-err { padding: var(--space-sm) var(--space-md); color: var(--color-ink); background: var(--color-accent-wash); border: var(--rule-hair) solid var(--color-accent-edge); border-radius: var(--radius-input); }

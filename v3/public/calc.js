@@ -220,11 +220,17 @@
   const zoomBtns = () => { zin.disabled = zoomTo >= 4; zout.disabled = zoomTo <= 0.5; };
   const zoomBy = (d) => { zoomTo = Math.min(4, Math.max(0.5, zoomTo * 1.25 ** d)); intro = 1; zoomBtns(); kick(); };
   [zin, zout].forEach((b) => b.addEventListener('click', () => zoomBy(+b.dataset.zoom)));
-  let drag = null;
   const turn = (dx, dy) => { spin = false; yaw += dx * 0.01; pitch = Math.max(-0.4, Math.min(1.5, pitch + dy * 0.01)); kick(); };
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; canvas.setPointerCapture(e.pointerId); intro = 1; });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; turn(e.clientX - drag.x, drag.touch ? 0 : e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; });
-  ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, () => { drag = null; }));
+  // touch: one finger turns in both axes, two fingers pinch to zoom; the canvas takes the touch (touch-action: none), the rest of the page still scrolls
+  const ptrs = new Map(); let pinch = null;
+  const gap = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  canvas.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); intro = 1; if (ptrs.size === 2) pinch = { d: gap(), z: zoomTo }; });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2 && pinch) { zoomTo = Math.min(4, Math.max(0.5, pinch.z * gap() / pinch.d)); spin = false; zoomBtns(); kick(); } else if (ptrs.size === 1) turn(dx, dy);
+  });
+  ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, (e) => { ptrs.delete(e.pointerId); pinch = null; }));
   canvas.addEventListener('keydown', (e) => { if (e.key === '+' || e.key === '=' || e.key === '-') { e.preventDefault(); return zoomBy(e.key === '-' ? -1 : 1); } const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (d) { e.preventDefault(); intro = 1; turn(...d); } });
   new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && model) kick(); }).observe(canvas);
 
