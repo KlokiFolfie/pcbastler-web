@@ -1102,3 +1102,24 @@ main > .story + .section::before { content: none; }
 .calc.is-other .calc-facts > div:not(:first-child) { display: none; }
 .calc-other input:focus-visible, .calc-view canvas:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .calc-price strong, .calc-facts dd, .calc-qty input { font-variant-numeric: tabular-nums; }
+
+/* v3.4 UX pass: hit areas and form feedback (nothing moves, no texts change) */
+/* Fitts: text links keep their look, the clickable area grows around them */
+.office dd a, .form-note a, .crumb a, .foot nav a { position: relative; }
+.office dd a::after, .form-note a::after, .crumb a::after { content: ""; position: absolute; inset: -12px -4px; }
+.foot nav a::after { content: ""; position: absolute; inset: -4px; }
+.quick a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (pointer: coarse) { .foot nav li { padding-block: 0; } .foot nav a { display: flex; align-items: center; min-height: 44px; } }
+
+/* sending: the button says "working", the form status gets a drawn check */
+.btn[aria-busy="true"] { cursor: progress; opacity: 0.6; }
+.form-status.is-ok { display: flex; align-items: center; gap: var(--space-sm); }
+.ok-mark { flex: none; width: 24px; height: 24px; fill: none; stroke: var(--color-success); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: no-preference) {
+  /* circle first, then the tick: 250 + 220 ms */
+  .ok-mark circle { stroke-dasharray: 1; animation: ok-draw 250ms var(--ease-out) backwards; }
+  .ok-mark path { stroke-dasharray: 1; animation: ok-draw 220ms var(--ease-out) 250ms backwards; }
+  @keyframes ok-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .form [aria-invalid="true"] { animation: shake 240ms var(--ease-out); }
+  @keyframes shake { 20% { translate: -5px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 1px 0; } }
+}

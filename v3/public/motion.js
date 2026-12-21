@@ -242,16 +242,19 @@ document.querySelectorAll('form.form').forEach((f) => {
   // Posts to the form service without leaving the page; a bot that fills the hidden field gets a fake "thanks"
   async function send(f) {
     const st = f.querySelector('.form-status'), btn = f.querySelector('[type=submit]');
-    const say = (m, bad) => { st.textContent = m; st.hidden = false; st.classList.toggle('is-bad', !!bad); };
+    const say = (m, bad) => {
+      st.textContent = m; st.hidden = false; st.classList.toggle('is-bad', !!bad); st.classList.toggle('is-ok', !bad);
+      if (!bad) st.insertAdjacentHTML('afterbegin', '<svg class="ok-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" pathLength="1"/><path d="M7 12.5l3.2 3.2L17 9" pathLength="1"/></svg>');
+    };
     if (f.elements.website.value) { say(f.dataset.ok); return; }
-    btn.disabled = true;
+    btn.disabled = true; btn.setAttribute('aria-busy', 'true');
     try {
       const r = await fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) });
       if (!(await r.json()).success) throw 0;
       f.reset(); f.elements.prefer[0].dispatchEvent(new Event('change', { bubbles: true })); say(f.dataset.ok);
     } catch { say(f.dataset.fail, true); }
     window.hcaptcha?.reset(); // a token works once, so the next send needs a fresh check
-    btn.disabled = false;
+    btn.disabled = false; btn.removeAttribute('aria-busy');
   }
   document.querySelectorAll('form.form').forEach((f) => {
     f.noValidate = true;
@@ -259,7 +262,7 @@ document.querySelectorAll('form.form').forEach((f) => {
     f.addEventListener('submit', (e) => {
       let first = null;
       [...f.elements].filter((el) => el.willValidate && el.name && el.name !== 'website').forEach((el) => {
-        clear(el);
+        clear(el); void el.offsetWidth; // flush, so the shake replays on every failed send
         if (el.checkValidity()) return;
         const err = document.createElement('span'); err.className = 'err'; err.setAttribute('role', 'alert');
         err.textContent = el.validity.typeMismatch ? L.bad : (L[el.name] || el.validationMessage);
