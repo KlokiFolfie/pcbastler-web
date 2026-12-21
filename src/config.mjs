@@ -61,6 +61,10 @@ export const ratings = {
   google: { url: 'https://www.google.com/maps/search/PC+Bastler+Hrub%C3%A1+Bor%C5%A1a', score: '5,0', count: 13 },
 };
 
+// PC configurator budget slider (v3/public/pcfg.js): the visitor's own budget, not our prices. The top value shows as "max+".
+// CZK is the euro range at about 24 Kč/€, in rounder steps.
+export const pcBudget = { EUR: { min: 500, max: 5000, step: 50, start: 1000 }, CZK: { min: 12000, max: 120000, step: 1000, start: 24000 } };
+
 // 3D print price estimate (v3/public/calc.js), shared by both sites; prices per site are under sites.*.print.
 // Runs only in the visitor's browser: the model is never uploaded or stored.
 export const printCalc = {

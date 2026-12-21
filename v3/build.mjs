@@ -3,11 +3,12 @@
 import { mkdirSync, writeFileSync, cpSync, rmSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, relative, posix } from 'node:path';
-import { sites, social, charityUrl, ratings, printCalc } from '../src/config.mjs';
+import { sites, social, charityUrl, ratings, printCalc, pcBudget } from '../src/config.mjs';
 import sk from '../src/content/sk.mjs';
 import cs from '../src/content/cs.mjs';
 import en from '../src/content/en.mjs';
 import calcMore from '../src/content/calc-more.mjs';
+import pcfgText from '../src/content/pcfg.mjs';
 import { reviews } from '../src/media.mjs';
 import { privacy } from './privacy.mjs';
 import { lucide } from './lucide.mjs';
@@ -259,6 +260,7 @@ ${body.includes('class="h-captcha"') ? '<script src="https://web3forms.com/clien
 ${page === 'contact' ? '' : `<div class="callbar on-dark" data-callbar inert><a class="btn btn--primary" href="${tel(site.phones[0])}" data-evt="bar-call">${ico('phone')}${esc(t.ui.call)}</a><a class="btn btn--secondary" href="https://wa.me/${social.whatsapp}" data-evt="bar-whatsapp">${brand('whatsapp')}WhatsApp</a></div>`}
 <button class="to-top" type="button" data-top aria-label="${esc(t.ui.top)}" inert>${ico('arrow-up')}</button>
 ${body.includes('data-calc') ? `<script src="${rel(here, '/')}${v('calc.js')}" defer></script>` : ''}
+${body.includes('data-pcfg') ? `<script src="${rel(here, '/')}${v('pcfg.js')}" defer></script>` : ''}
 ${body.includes('class="field"') ? `<script src="${rel(here, '/')}${v('field.js')}" defer></script>` : ''}
 </body>
 </html>`;
@@ -545,7 +547,7 @@ function servicePage(site, lang, siteKey, id) {
     <div class="calc plate" data-calc data-cfg="${esc(JSON.stringify({ ...printCalc, bed: printCalc.printers.filter((x) => x.active).map((x) => x.bed).reduce((a, b) => (a[0] * a[1] * a[2] >= b[0] * b[1] * b[2] ? a : b)), vatRate: site.vat, prices: site.print, currency: site.currency, locale: lang === 'en' ? 'en-GB' : site.locale, vat: VAT[lang], text: k }))}">
       <div class="calc-model">
         <label class="calc-drop">${ico('upload')}<strong>${esc(k.drop[0])}</strong><span class="muted">${esc(k.drop[1])}</span><input type="file" accept=".stl,.3mf,.obj,.step,.stp"></label>
-        <div class="calc-view"><canvas tabindex="0" role="img" aria-label="${esc(k.rotate)}"></canvas><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
+        <div class="calc-view"><div class="calc-stage"><canvas tabindex="0" role="img" aria-label="${esc(k.rotate)}"></canvas><div class="calc-zoom"><button type="button" data-zoom="1" aria-label="${esc(k.zoomIn)}">${ico('plus')}</button><button type="button" data-zoom="-1" aria-label="${esc(k.zoomOut)}">${ico('minus')}</button></div></div><p class="calc-file"><span data-out="name"></span><button class="textlink" type="button" data-again>${esc(k.again)}</button></p>
           <p class="calc-hint muted">${esc(k.rotate)}</p></div>
         <p class="calc-err" role="alert" hidden></p>
         <p class="calc-priv">${ico('shield-check')}<span>${esc(k.privacy)}</span></p>
@@ -574,6 +576,34 @@ function servicePage(site, lang, siteKey, id) {
     </div>
   </div>
 </section>` : '';
+  // PC configurator: plain radios and checkboxes in five steps; pcfg.js shows one step at a time and writes the answers as text for the contact form
+  const pk = id === 'pc' && pcfgText[lang];
+  let pcfg = '';
+  if (pk) {
+    const B = pcBudget[site.currency], cur = lang === 'en' ? 'en-GB' : site.locale;
+    const opts = (name, type, list, on = -1) => `<div class="pcfg-opts">${list.map(([n, d], i) => `<label class="pcfg-opt"><input type="${type}" name="${name}" value="${i}"${i === on ? ' checked' : ''}><span><strong>${esc(n)}</strong>${d ? `<small>${esc(d)}</small>` : ''}</span></label>`).join('')}</div>`;
+    // case size, side panel, lighting: three radio groups in one step; the size has a short "about as big as" note per option
+    const group = (name, g, on, note) => `<div class="pcfg-group" data-label="${esc(g.label)}"><p class="pcfg-sub">${esc(g.label)}</p>${opts(name, 'radio', g.opts, on)}${note ? g.opts.map(([, , e], i) => `<p class="pcfg-expl" data-e="${i}">${esc(e)}</p>`).join('') : ''}</div>`;
+    const step = (n, key, inner, field = '') => `<fieldset class="pcfg-step" data-step${field}><legend tabindex="-1">${esc(pk[key].title)}</legend><p class="muted">${esc(pk[key].hint)}</p>${inner}</fieldset>`;
+    pcfg = `<section class="section pcfg-sec" id="konfigurator" aria-labelledby="h-pcfg">
+  <div class="container">
+    <h2 id="h-pcfg">${esc(pk.title)}</h2>
+    <p class="lead">${esc(pk.lead)}</p>
+    <div class="pcfg plate" data-pcfg data-head="${esc(pk.head)}" data-count="${esc(pk.count)}">
+      <div class="pcfg-top"><p class="pcfg-count" data-count-out aria-live="polite"></p><span class="pcfg-bar" aria-hidden="true"><span></span></span></div>
+      ${step(0, 'path', `<div class="pcfg-opts">${pk.path.opts.map(([n, d], i) => `<label class="pcfg-opt"><input type="radio" name="pcfg-path" value="${i ? 'advice' : 'know'}"${i ? ' checked' : ''}><span><strong>${esc(n)}</strong><small>${esc(d)}</small></span></label>`).join('')}</div><label class="pcfg-note pcfg-know" data-path="know">${esc(pk.path.know)}<textarea name="pcfg-know" rows="3" maxlength="600" placeholder="${esc(pk.path.knowHint)}" data-label="${esc(pk.path.knowLabel)}"></textarea></label>`, ` data-label="${esc(pk.path.label)}"`)}
+      ${step(1, 'purpose', opts('pcfg-1', 'radio', pk.purpose.opts, 0), ` data-path="advice" data-label="${esc(pk.purpose.label)}"`)}
+      ${step(2, 'budget', `<div class="pcfg-range"><output for="pcfg-r-${lang}" aria-live="off"></output><input id="pcfg-r-${lang}" type="range" name="pcfg-range" min="${B.min}" max="${B.max}" step="${B.step}" value="${B.start}" data-locale="${cur}" data-cur="${site.currency}" aria-label="${esc(pk.budget.title)}"></div>${opts('pcfg-2', 'checkbox', [pk.budget.unsure], 0)}`, ` data-label="${esc(pk.budget.label)}"`)}
+      ${step(3, 'wish', opts('pcfg-3', 'checkbox', pk.wish.opts), ` data-path="advice" data-label="${esc(pk.wish.label)}"`)}
+      ${step(3, 'look', group('pcfg-size', pk.look.size, 1, true) + group('pcfg-side', pk.look.side, 1) + group('pcfg-light', pk.look.light, 1), ` data-path="advice"`)}
+      ${step(4, 'extra', `${opts('pcfg-4', 'checkbox', pk.extra.opts)}<label class="pcfg-note">${esc(pk.extra.note)}<textarea name="pcfg-note" rows="2" maxlength="400" placeholder="${esc(pk.extra.noteHint)}" data-label="${esc(pk.extra.noteLabel)}"></textarea></label>`, ` data-label="${esc(pk.extra.label)}"`)}
+      ${step(5, 'sum', `<label class="visually-hidden" for="pcfg-sum-${lang}">${esc(pk.sum.label)}</label><textarea id="pcfg-sum-${lang}" name="pcfg-sum" rows="8"></textarea>`)}
+      <div class="pcfg-nav"><button class="btn btn--secondary" type="button" data-back>${esc(pk.back)}</button><button class="btn btn--primary" type="button" data-next>${esc(pk.next)}</button><button class="btn btn--primary" type="button" data-send hidden>${esc(pk.send)}</button></div>
+      <p class="muted pcfg-foot"><span data-send-note hidden>${esc(pk.sendNote)} </span><a class="textlink" href="#kontakt">${esc(pk.skip)}</a></p>
+    </div>
+  </div>
+</section>`;
+  }
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
@@ -637,6 +667,7 @@ function servicePage(site, lang, siteKey, id) {
 ${seg}
 ${it}
 ${calc}
+${pcfg}
 ${steps}
 ${servis}
 ${reviewsSection(t, lang, false)}
