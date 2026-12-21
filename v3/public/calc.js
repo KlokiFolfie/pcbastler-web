@@ -161,7 +161,7 @@
       gl_FragColor = vec4(vec3(0.36, 0.45, 0.62) * (0.5 + 0.62 * d) + 0.1 * rim, 1.0);
     }`;
   const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-  let prog, buf, count = 0, yaw = -0.7, pitch = 0.55, spin = !still, intro = 0, raf = 0, visible = true;
+  let prog, buf, count = 0, yaw = -0.7, pitch = 0.55, spin = !still, intro = 0, raf = 0, visible = true, zoom = 1, zoomTo = 1;
 
   // flat normals per triangle; a very large mesh is thinned to every n-th triangle (preview only)
   function geometry(tris) {
@@ -185,7 +185,7 @@
     const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    const { lo, hi } = model.m, r = Math.hypot(...model.m.size) / 2 || 1, k = 0.92 / r, e = 1 - intro, ya = yaw + (still ? 0 : -0.9 * e * e * e + Math.sin(intro * Math.PI) * 0.08);
+    const { lo, hi } = model.m, r = Math.hypot(...model.m.size) / 2 || 1, k = 0.92 * zoom / r, e = 1 - intro, ya = yaw + (still ? 0 : -0.9 * e * e * e + Math.sin(intro * Math.PI) * 0.08);
     const cy = Math.cos(ya), sy = Math.sin(ya), cp = Math.cos(pitch), sp = Math.sin(pitch), at = (n) => gl.getUniformLocation(prog, n);
     // columns of R: yaw about the model's up axis, then tilt; screen x, screen up, depth (nearer is smaller)
     gl.uniformMatrix3fv(at('R'), false, [cy, sy * sp, sy * cp, -sy, cy * sp, cy * cp, 0, cp, -sp]);
@@ -200,8 +200,9 @@
     const dt = Math.min(now - (prev || now), 50);
     if (spin) yaw += dt * 0.0004;
     if (intro < 1) intro = Math.min(1, intro + dt / 520);
+    zoom = still ? zoomTo : zoom + (zoomTo - zoom) * (1 - Math.exp(-dt / 70)); if (Math.abs(zoomTo - zoom) < 0.002) zoom = zoomTo; // ~200 ms ease, none with reduced motion
     draw();
-    if (visible && (spin || intro < 1)) raf = requestAnimationFrame((t) => frame(t, now));
+    if (visible && (spin || intro < 1 || zoom !== zoomTo)) raf = requestAnimationFrame((t) => frame(t, now));
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame((t) => frame(t, t)); };
 
@@ -210,16 +211,27 @@
     if (!prog) setup();
     gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, model.gpu, gl.STATIC_DRAW);
     for (const [n, off] of [['p', 0], ['n', 12]]) { const a = gl.getAttribLocation(prog, n); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 3, gl.FLOAT, false, 24, off); }
-    count = model.count; yaw = -0.7; pitch = 0.55; spin = !still; intro = still ? 1 : 0;
+    count = model.count; yaw = -0.7; pitch = 0.55; spin = !still; intro = still ? 1 : 0; zoom = zoomTo = 1; zoomBtns();
     kick();
   }
 
-  let drag = null;
+  // + / - buttons and keys: a step of 1.25x between 0.5x and 4x, so the model can neither vanish nor fill the plate with one face
+  const zin = $('[data-zoom="1"]'), zout = $('[data-zoom="-1"]');
+  const zoomBtns = () => { zin.disabled = zoomTo >= 4; zout.disabled = zoomTo <= 0.5; };
+  const zoomBy = (d) => { zoomTo = Math.min(4, Math.max(0.5, zoomTo * 1.25 ** d)); intro = 1; zoomBtns(); kick(); };
+  [zin, zout].forEach((b) => b.addEventListener('click', () => zoomBy(+b.dataset.zoom)));
   const turn = (dx, dy) => { spin = false; yaw += dx * 0.01; pitch = Math.max(-0.4, Math.min(1.5, pitch + dy * 0.01)); kick(); };
-  canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; canvas.setPointerCapture(e.pointerId); intro = 1; });
-  canvas.addEventListener('pointermove', (e) => { if (!drag) return; turn(e.clientX - drag.x, drag.touch ? 0 : e.clientY - drag.y); drag.x = e.clientX; drag.y = e.clientY; });
-  ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, () => { drag = null; }));
-  canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (d) { e.preventDefault(); intro = 1; turn(...d); } });
+  // touch: one finger turns in both axes, two fingers pinch to zoom; the canvas takes the touch (touch-action: none), the rest of the page still scrolls
+  const ptrs = new Map(); let pinch = null;
+  const gap = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  canvas.addEventListener('pointerdown', (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); canvas.setPointerCapture(e.pointerId); intro = 1; if (ptrs.size === 2) pinch = { d: gap(), z: zoomTo }; });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size === 2 && pinch) { zoomTo = Math.min(4, Math.max(0.5, pinch.z * gap() / pinch.d)); spin = false; zoomBtns(); kick(); } else if (ptrs.size === 1) turn(dx, dy);
+  });
+  ['pointerup', 'pointercancel'].forEach((ev) => canvas.addEventListener(ev, (e) => { ptrs.delete(e.pointerId); pinch = null; }));
+  canvas.addEventListener('keydown', (e) => { if (e.key === '+' || e.key === '=' || e.key === '-') { e.preventDefault(); return zoomBy(e.key === '-' ? -1 : 1); } const d = { ArrowLeft: [-12, 0], ArrowRight: [12, 0], ArrowUp: [0, -12], ArrowDown: [0, 12] }[e.key]; if (d) { e.preventDefault(); intro = 1; turn(...d); } });
   new IntersectionObserver(([x]) => { visible = x.isIntersecting; if (visible && model) kick(); }).observe(canvas);
 
   async function load(file) {
