@@ -1,0 +1,26 @@
+name: Update Google rating
+on:
+  schedule: [{ cron: '0 6 * * 1' }] # Mondays
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  ratings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node v3/update-ratings.mjs
+        env: { GOOGLE_PLACES_KEY: '${{ secrets.GOOGLE_PLACES_KEY }}' }
+      - name: Open PR if numbers changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git diff --quiet && exit 0
+          b=bot/ratings-$(date +%F)
+          git switch -c "$b"
+          f=changelog/$(date +%F)-ratings-refresh.md
+          echo "Google rating and review count refreshed from the Places API (weekly job)." > "$f"
+          git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -m "Refresh Google rating"
+          git push -u origin "$b"
+          gh pr create --base main --head "$b" --title "Refresh Google rating" --body "Weekly numbers from the Places API. Check and merge."

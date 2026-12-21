@@ -1,0 +1,1 @@
+Google score and review count now refresh weekly: `v3/update-ratings.mjs` (Places API) plus a GitHub Action that opens a PR when the numbers change. Needs the `GOOGLE_PLACES_KEY` secret. Facebook stays manual.
