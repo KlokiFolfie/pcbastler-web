@@ -145,16 +145,17 @@ export default {
     net: {
       name: 'Networks & Wi-Fi',
       short: 'Wi-Fi that reaches every room, office and the terrace. Ubiquiti, TP-Link and, for special cases, MikroTik.',
-      title: 'Wi-Fi and networks for homes and businesses | PC Bastler',
-      meta: 'Wi-Fi and wired networks for homes, offices, guesthouses and restaurants. Ubiquiti UniFi and TP-Link Omada, installed, set up and managed remotely.',
-      lead: 'Wi-Fi and wired networks for homes, businesses, venues and holiday properties, from a single flat to a guesthouse with a terrace.',
+      title: 'Wi-Fi networks and cabling for homes and businesses | PC Bastler',
+      meta: 'Strong Wi-Fi without dead spots and wired networks for homes, offices, guesthouses and restaurants. Ubiquiti UniFi and TP-Link Omada, installed, set up and managed remotely.',
+      lead: 'Wi-Fi without dead spots and a reliable wired network for homes, businesses and guesthouses.',
       cta: 'Get a no-obligation quote',
       features: [
-        ['One system', 'You see and manage the Wi-Fi and the wired network in one app. Access points and connected devices are in the same place.'],
-        ['Performance', 'Fast Wi-Fi on current [[standards|Wi-Fi develops in generations (Wi-Fi 6, 6E, 7). A newer generation handles more devices at once.]], including the spots where the signal drops today.'],
+        ['One system', 'You see and manage the Wi-Fi and the wired network in one app. Access points and connected devices are in one place.'],
+        ['Performance', 'Fast Wi-Fi on current [[standards|Wi-Fi develops in generations (Wi-Fi 6, 6E, 7). A newer generation handles more devices at once.]] and no [[dead spots|Corners where Wi-Fi does not reach because walls, ceilings or distance weaken the signal.]].'],
         ['Easy to extend', 'A new room, office or garden house? We add another [[access point|A device that broadcasts the Wi-Fi. A bigger flat or guesthouse needs more of them for the signal to reach everywhere.]] without redoing the network.'],
         ['Remote management', 'You can check the network on your phone. With your permission we can fix it remotely, without a trip out.'],
       ],
+      nav: ['On this page', [['pribeh', 'What we solve'], ['vyhody', 'What you get'], ['znacky', 'Brands'], ['postup', 'How it works'], ['kontakt', 'Contact']]],
       listTitle: 'Brands we work with',
       brandNote: 'Ubiquiti® and UniFi® are trademarks of Ubiquiti Inc. in the United States and other countries. Other marks belong to their owners.',
       brands: [
@@ -178,7 +179,7 @@ export default {
       story: [
         'Friday evening, a full restaurant, and orders stop going through. At a guesthouse the Wi-Fi in a guest’s room is down. At home the picture vanishes in the middle of a video call.',
         'More depends on your network than you usually notice. We build it for small businesses, doctor’s offices, restaurants, guesthouses and small hotels with no IT person of their own, for households, and for owners of holiday apartments and cottages.',
-        'We start with your space, not with a catalogue: where people work, where guests sit, where you watch TV at home and where the signal drops. Only then do we choose the hardware.',
+        'We start with your space, not with a catalogue: where people work, where guests sit, where you watch TV at home and where the signal drops. Only then do we choose the hardware and plan the [[cabling|Data cables in the walls that connect access points, computers and TVs. A cable is steadier than Wi-Fi and suits anywhere the connection must not drop.]].',
         'We place the Wi-Fi so it is where you need it, including the bedroom, the study and the terrace.',
         'Guests get [[their own network|A separate Wi-Fi for guests. It gets them onto the internet but not to your computers, printer or files.]], so they are comfortable and cannot reach your devices. And of course we set up a [[VPN|A secured tunnel over the internet into your network. From outside you connect as if you were sitting at home.]], so you can safely reach home or the office from anywhere.',
         'You can manage the network yourself from your phone. If you prefer, we can keep an eye on it too. With your permission we can connect remotely and fix some problems without a visit, which helps most with a cottage or an apartment you do not want to travel to for every small thing.',

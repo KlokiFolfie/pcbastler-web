@@ -138,16 +138,17 @@ export default {
     net: {
       name: 'Sítě a Wi-Fi',
       short: 'Wi-Fi, která dosáhne do každého pokoje, kanceláře i na terasu. Ubiquiti, TP-Link a ve zvláštních případech MikroTik.',
-      title: 'Wi-Fi a sítě pro domácnosti a firmy | PC Bastler',
-      meta: 'Wi-Fi a kabelové sítě pro domácnosti, firmy, penziony a restaurace. Ubiquiti UniFi a TP-Link Omada, montáž, nastavení a správa na dálku.',
-      lead: 'Wi-Fi a kabelová síť pro domácnosti, firmy, provozovny i rekreační objekty, od jednoho bytu po penzion s terasou.',
+      title: 'Wi-Fi síť a kabeláž pro domácnost a firmu | PC Bastler',
+      meta: 'Silná Wi-Fi bez mrtvých míst a kabelová síť pro domácnosti, firmy, penziony a restaurace. Ubiquiti UniFi a TP-Link Omada, montáž, nastavení a správa na dálku.',
+      lead: 'Wi-Fi bez mrtvých míst a spolehlivá kabelová síť pro domácnosti, firmy a penziony.',
       cta: 'Chci nezávaznou nabídku',
       features: [
-        ['Jeden systém', 'Wi-Fi i kabelovou síť vidíte a spravujete v jedné aplikaci. I přístupové body a připojená zařízení máte pohromadě.'],
-        ['Výkon', 'Rychlá Wi-Fi podle aktuálních [[standardů|Wi-Fi se vyvíjí po generacích (Wi-Fi 6, 6E, 7). Novější generace zvládne víc zařízení najednou.]], i tam, kde se dnes signál ztrácí.'],
+        ['Jeden systém', 'Wi-Fi i kabelovou síť vidíte a spravujete v jedné aplikaci. Přístupové body i připojená zařízení máte na jednom místě.'],
+        ['Výkon', 'Rychlá Wi-Fi podle aktuálních [[standardů|Wi-Fi se vyvíjí po generacích (Wi-Fi 6, 6E, 7). Novější generace zvládne víc zařízení najednou.]] a bez [[mrtvých míst|Kouty, kde Wi-Fi nechytá, protože ji tlumí stěny, stropy nebo vzdálenost od zařízení.]].'],
         ['Jde rozšířit', 'Přibude pokoj, kancelář nebo altán? Další [[přístupový bod|Zařízení, které vysílá Wi-Fi. Větší byt nebo penzion jich potřebuje víc, aby signál dosáhl všude.]] přidáme bez předělávání celé sítě.'],
         ['Správa na dálku', 'Na síť se podíváte z mobilu. S vaším souhlasem ji umíme opravit i my, bez cesty na místo.'],
       ],
+      nav: ['Na této stránce', [['pribeh', 'Co řešíme'], ['vyhody', 'Co dostanete'], ['znacky', 'Značky'], ['postup', 'Jak to probíhá'], ['kontakt', 'Kontakt']]],
       listTitle: 'Značky, se kterými pracujeme',
       brandNote: 'Ubiquiti® a UniFi® jsou ochranné známky společnosti Ubiquiti Inc. v USA a jiných zemích. Ostatní značky patří jejich vlastníkům.',
       brands: [
@@ -171,7 +172,7 @@ export default {
       story: [
         'Pátek večer, plná restaurace, a objednávky se přestanou odesílat. V penzionu nejde hostovi na pokoji Wi-Fi. Doma uprostřed videohovoru zmizí obraz.',
         'Na síti stojí víc, než si běžně všimnete. Děláme ji pro malé firmy, ordinace, restaurace, penziony a menší hotely bez vlastního IT člověka, pro domácnosti i pro majitele apartmánů, chat a chalup.',
-        'Začínáme u vašeho prostoru, ne u katalogu: kde se pracuje, kde sedí hosté, kde se doma díváte na televizi a kde se signál ztrácí. Teprve potom vybíráme techniku.',
+        'Začínáme u vašeho prostoru, ne u katalogu: kde se pracuje, kde sedí hosté, kde se doma díváte na televizi a kde se signál ztrácí. Teprve potom vybíráme techniku a plánujeme [[kabeláž|Datové kabely ve zdech, které spojují přístupové body, počítače a televize. Kabel je stabilnější než Wi-Fi a hodí se všude, kde se spojení nesmí trhat.]].',
         'Wi-Fi rozmístíme tak, aby byla tam, kde ji potřebujete, i v ložnici, v pracovně nebo na terase.',
         'Hostům uděláme [[vlastní síť|Samostatná Wi-Fi pro hosty. Dostanou se přes ni na internet, ale ne k vašim počítačům, tiskárně nebo souborům.]], aby měli pohodlí a nedostali se k vašim zařízením. A samozřejmě nastavíme [[VPN|Zabezpečený tunel přes internet do vaší sítě. Zvenku se k ní připojíte, jako byste seděli doma.]], takže se domů či do firmy bezpečně dostanete odkudkoli.',
         'Síť si můžete spravovat sami z mobilu. Pokud chcete, dohlédneme na ni i my. S vaším souhlasem se k ní umíme připojit na dálku a část problémů vyřešit bez návštěvy, což se hodí hlavně u chaty nebo apartmánu, kam nechcete jezdit kvůli každé drobnosti.',
