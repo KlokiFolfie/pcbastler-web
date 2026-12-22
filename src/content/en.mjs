@@ -184,6 +184,24 @@ export default {
         'You can manage the network yourself from your phone. If you prefer, we can keep an eye on it too. With your permission we can connect remotely and fix some problems without a visit, which helps most with a cottage or an apartment you do not want to travel to for every small thing.',
         'Tell us what kind of space you have and where it drops. We will get back to you as soon as we can, with no obligation.',
       ],
+      starlink: {
+        title: 'When cable and mobile signal are not enough: Starlink',
+        lead: 'Starlink is internet from low-orbit satellites. It works wherever the dish can see the sky, even in a valley with no fibre and no decent mobile signal. We choose it, mount it and connect it to your network.',
+        cards: [
+          ['Home and cottage', 'A residential plan with unlimited data for a house, cottage or holiday flat where nothing else works. Typical latency is around 25 to 50 ms, enough for video calls, streaming and working from home. Which plans you can order depends on your address.'],
+          ['Business and premises', 'A guesthouse, surgery, building site or farm with no decent connection, or a business that wants a backup line. We connect Starlink next to the main line so it takes over on its own when that fails. Business plans with priority access to the network exist too, and we pick one and price it for your address.'],
+          ['Roaming on the move', 'The smaller Mini dish for a caravan, a boat, a building site or an event, small enough for a backpack. Roam has a data limit and its own rules for use on the move and abroad, so we go through what you need first.'],
+        ],
+        bestTitle: 'Where Starlink pays off most',
+        best: [
+          'A mountain cottage or holiday flat with no fibre, in thinly covered areas such as Orava, the Tatras, the Bohemian Forest or the Giant Mountains.',
+          'A family house on the edge of a village that neither fibre nor decent 4G/5G reaches.',
+          'A guesthouse or mountain chalet where guests expect Wi-Fi that does not drop.',
+          'A backup for a business, surgery or restaurant: the till and bookings keep running when the main line fails.',
+          'Building sites, farms and events that need internet for a few weeks.',
+        ],
+        note: 'The dish needs a clear view of the sky, so before you order we check the roof, wall or mast and the trees around it. It copes with winter, rain and snow, though short drop-outs in heavy weather can happen. Exact plans and prices for your address come with the quote, because they vary with location and over time.',
+      },
     },
     smart: {
       name: 'Smart home',

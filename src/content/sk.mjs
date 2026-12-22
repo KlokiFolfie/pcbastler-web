@@ -178,6 +178,24 @@ export default {
         'Sieť si môžete spravovať sami z mobilu. Ak chcete, dohliadneme na ňu aj my. S vaším súhlasom sa k nej vieme pripojiť na diaľku a časť problémov vyriešiť bez návštevy, čo sa hodí najmä pri chate alebo apartmáne, kam nechcete cestovať pre každú drobnosť.',
         'Napíšte nám, aký máte priestor a kde to padá. Ozveme sa čo najskôr, ponuka je nezáväzná.',
       ],
+      starlink: {
+        title: 'Keď kábel ani mobilný signál nestačí: Starlink',
+        lead: 'Starlink je internet zo satelitov na nízkej obežnej dráhe. Funguje všade, kde má anténa výhľad na oblohu, aj v údolí bez optiky a bez slušného signálu operátorov. Vieme ho vybrať, namontovať a napojiť na vašu sieť.',
+        cards: [
+          ['Domácnosť a chata', 'Rezidenčný plán s neobmedzenými dátami pre dom, chalupu či apartmán tam, kde sa internet inak nedá. Typická odozva je okolo 25 až 50 ms, na videohovory, streamovanie aj prácu z domu to stačí. Dostupnosť plánov závisí od adresy.'],
+          ['Firma a prevádzka', 'Penzión, ambulancia, stavba alebo farma, ktoré nemajú rozumné pripojenie, alebo firma, ktorá chce záložnú linku. Starlink zapojíme do siete vedľa hlavného pripojenia, aby sa pri výpadku prepol sám. Pre firmy existujú aj osobitné plány s prednostným prístupom do siete, výber a cenu určíme podľa vašej adresy.'],
+          ['Roaming na cesty', 'Menšia anténa Mini do karavanu, na loď, na stavbu či na akciu, ktorú si zbalíte do batohu. Roam má dátový limit a pravidlá pre pohyb a zahraničie, preto spolu vopred prejdeme, čo budete potrebovať.'],
+        ],
+        bestTitle: 'Kde sa Starlink najviac oplatí',
+        best: [
+          'Chata, chalupa alebo apartmán v horách mimo optiky, napríklad v oblastiach s riedkym pokrytím na Orave, v Tatrách, na Šumave či v Krkonošiach.',
+          'Rodinný dom na okraji obce, kam sa optika ani rozumný signál 4G/5G nedostanú.',
+          'Penzión a horská chata, kde hostia čakajú Wi-Fi bez výpadkov.',
+          'Záloha pre firmu, ambulanciu či reštauráciu: pokladňa a rezervácie bežia, aj keď vypadne hlavná linka.',
+          'Stavenisko, farma a akcie, kde internet dočasne potrebujete na pár týždňov.',
+        ],
+        note: 'Anténa potrebuje voľný výhľad na oblohu, preto pred objednávkou skontrolujeme strechu, fasádu alebo stožiar a okolité stromy. Zimu, dážď a sneh anténa zvláda, krátke výpadky pri silnom počasí sa dajú čakať. Presné plány a ceny pre vašu adresu zistíme v ponuke, menia sa podľa lokality aj času.',
+      },
     },
     smart: {
       name: 'Chytrá domácnosť',
