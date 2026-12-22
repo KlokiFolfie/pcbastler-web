@@ -391,3 +391,16 @@ document.querySelectorAll('.segs input').forEach((r) => r.addEventListener('chan
     r.addEventListener('click', () => { if (last === r && r.checked) { r.checked = false; last = null; } });
   });
 })();
+
+// "On this page" bar: the link of the section being read is marked, and the bar scrolls to keep it in view on small screens
+(() => {
+  const links = [...document.querySelectorAll('.onpage a')]; if (!links.length || !('IntersectionObserver' in window)) return;
+  const by = new Map(links.map((a) => [document.getElementById(a.hash.slice(1)), a]).filter(([el]) => el));
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const a = by.get(e.target), ul = a.closest('ul');
+    links.forEach((x) => x.removeAttribute('aria-current')); a.setAttribute('aria-current', 'true');
+    ul.scrollTo({ left: a.offsetLeft - (ul.clientWidth - a.offsetWidth) / 2 });
+  }), { rootMargin: '-170px 0px -70% 0px' });
+  by.forEach((_, el) => io.observe(el));
+})();

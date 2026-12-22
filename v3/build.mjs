@@ -468,7 +468,7 @@ function sheetsOf(s) {
 const brandUrl = { ubiquiti: 'https://ui.com/', tplink: 'https://www.tp-link.com/', mikrotik: 'https://mikrotik.com/', teltonika: 'https://teltonika-networks.com/' };
 // brand logos link to the maker and have a bubble (motion.js). Drop the vendor's own file in public/img/brands/<key>.svg or .png; until then the name shows as text
 const brandFile = (key) => ['svg', 'png'].map((x) => `img/brands/${key}.${x}`).find((f) => existsSync(`v3/public/${f}`));
-const logosOf = (s, here) => s.brands ? `<div class="brandset"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
+const logosOf = (s, here) => s.brands ? `<div class="brandset" id="znacky"><h2>${esc(s.listTitle)}</h2><ul class="mks">${s.brands.map(([key, name, desc]) => `<li class="mk-item mk-item--${key}"><a class="mk-btn" href="${brandUrl[key]}" target="_blank" rel="noopener" aria-describedby="brand-${key}">${brandFile(key) ? `<img src="${rel(here, '/')}${brandFile(key)}" alt="${esc(name)}">` : `<span class="mk-word">${esc(name)}</span>`}</a><span class="bubble" role="tooltip" id="brand-${key}"><strong>${esc(name)}</strong> ${esc(desc)}</span></li>`).join('')}</ul><p class="brand-note">${esc(s.brandNote)}</p></div>` : '';
 const featureIcons = { pc: ['cpu', 'shield-check', 'fan', 'activity'], net: ['network', 'gauge', 'share-nodes', 'smartphone'], it: ['wrench', 'shield-check', 'laptop-minimal', 'video'], smart: ['thermometer', 'lightbulb', 'chart-column', 'sprout'], print: ['puzzle', 'lightbulb', 'box', 'sun'] };
 // icons of the extra sections: situations, the three points under "one supplier / one system", the two add-on sheets
 const sectionIcons = {
@@ -481,7 +481,7 @@ const featuresOf = (s, id, list = s.features, icons = featureIcons[id], cls = ''
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
-  const steps = s.steps ? `<section class="section on-dark" aria-labelledby="h-steps">
+  const steps = s.steps ? `<section class="section on-dark" id="postup" aria-labelledby="h-steps">
   <div class="container">
     <h2 id="h-steps">${esc(s.stepsTitle)}</h2>
     ${stepsList(s.steps, 'h3')}
@@ -505,32 +505,32 @@ function servicePage(site, lang, siteKey, id) {
     <p class="seg-know">${esc(sg.know[0])} <a class="textlink" href="#kontakt">${esc(sg.know[1])}</a></p>
   </div>
 </section>` : '';
-  const it = (s.cases ? `<section class="section" aria-labelledby="h-cases">
+  const it = (s.cases ? `<section class="section" id="situacie" aria-labelledby="h-cases">
   <div class="container">
     <h2 id="h-cases">${esc(s.casesTitle)}</h2>
     <p class="lead">${esc(s.casesLead)}</p>
     ${featuresOf(s, id, s.cases, X.cases, ' features--3')}
   </div>
 </section>` : '') + (tg ? `
-<section class="section" aria-labelledby="h-together">
+<section class="section" id="dodavatel" aria-labelledby="h-together">
   <div class="container">
     <h2 id="h-together">${esc(tg.title)}</h2>
     <div class="servis-story"><p class="story-open">${mark(tg.open, tg.mark)}</p><div class="story-body">${tg.body.map((x) => `<p>${rich(esc(x))}</p>`).join('')}</div></div>
     <ul class="fixes fixes--sum">${tg.points.map((x, i) => `<li>${ico(X.points[i])}<span>${esc(x)}</span></li>`).join('')}</ul>
   </div>
 </section>` : '') + (tr ? `
-<section class="section" aria-labelledby="h-trust">
+<section class="section" id="bezpecnost" aria-labelledby="h-trust">
   <div class="container">
     <h2 id="h-trust">${esc(tr.title)}</h2>
-    <p class="lead trust-lead">${esc(tr.lead)}</p>
+    <p class="lead trust-lead">${rich(esc(tr.lead))}</p>
     <ul class="layers">${tr.layers.map(([a, b], i) => `<li data-reveal style="--i:${i}">${ico(['laptop-minimal', 'router', 'database-backup', 'calendar-check'][i])}<h3>${esc(a)}</h3><p>${rich(esc(b))}</p></li>`).join('')}</ul>
     <p class="trust-note">${esc(tr.note)}</p>
   </div>
 </section>` : '') + (av ? `
-<section class="section" aria-labelledby="h-av">
+<section class="section" id="panely" aria-labelledby="h-av">
   <div class="container">
     <h2 id="h-av">${esc(av.title)}</h2>
-    <p class="lead">${esc(av.lead)}</p>
+    <p class="lead">${rich(esc(av.lead))}</p>
     <div class="sheets sheets--av">${av.blocks.map((b, i) => `<div class="sheet plate"><div class="sheet-head">${ico(X.blocks[i])}<h3>${esc(b.name)}</h3></div><ul class="rows">${b.rows.map(([k, v]) => `<li><strong>${rich(esc(k))}</strong><span>${rich(esc(v))}</span></li>`).join('')}</ul><p class="muted">${rich(esc(b.note))}</p></div>`).join('')}</div>${av.note ? `
     <p class="trust-note">${rich(esc(av.note))}</p>` : ''}
   </div>
@@ -574,6 +574,8 @@ function servicePage(site, lang, siteKey, id) {
     </div>
   </div>
 </section>` : '';
+  // "On this page" bar of a long service page: links to its sections, the one being read is marked (motion.js)
+  const onpage = s.nav ? `<nav class="onpage" aria-label="${esc(s.nav[0])}"><div class="container"><ul>${s.nav[1].map(([to, label]) => `<li><a href="#${to}">${esc(label)}</a></li>`).join('')}</ul></div></nav>` : '';
   // a sentence opening with a word that explains itself on hover, focus or tap
   const tipLine = ([word, rest, tip]) => `<p class="tip-line"><span class="tip"><dfn tabindex="0" aria-describedby="tip-delid">${esc(word)}</dfn><span class="tip-bubble" role="tooltip" id="tip-delid">${esc(tip)}</span></span> ${esc(rest)}</p>`;
   // PC na mieru a servis: the repair service lives here as its own section with the diagnostics fee
@@ -621,13 +623,14 @@ function servicePage(site, lang, siteKey, id) {
   ${motionToggle(t)}
   ${heroNext(lang, '#pribeh')}
 </section>
+${onpage}
 <section class="section story${id === 'net' ? ' story--flow' : ''}" id="pribeh">
   <div class="container">
     <p class="story-open">${mark(s.story[0])}</p>
     <div class="story-body">${s.story.slice(1).map((x, i) => `<p>${mark(x)}</p>`).join('')}${s.delid ? tipLine(s.delid) : ''}</div>
   </div>
 </section>
-<section class="section${id === 'net' ? ' net-features' : ''}" aria-labelledby="h-features">
+<section class="section${id === 'net' ? ' net-features' : ''}" id="vyhody" aria-labelledby="h-features">
   <div class="container">
     <h2 id="h-features" class="visually-hidden">${esc(s.name)}</h2>
     ${featuresOf(s, id)}

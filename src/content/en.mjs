@@ -145,16 +145,17 @@ export default {
     net: {
       name: 'Networks & Wi-Fi',
       short: 'Wi-Fi that reaches every room, office and the terrace. Ubiquiti, TP-Link and, for special cases, MikroTik.',
-      title: 'Wi-Fi and networks for homes and businesses | PC Bastler',
-      meta: 'Wi-Fi and wired networks for homes, offices, guesthouses and restaurants. Ubiquiti UniFi and TP-Link Omada, installed, set up and managed remotely.',
-      lead: 'Wi-Fi and wired networks for homes, businesses, venues and holiday properties, from a single flat to a guesthouse with a terrace.',
+      title: 'Wi-Fi networks and cabling for homes and businesses | PC Bastler',
+      meta: 'Strong Wi-Fi without dead spots and wired networks for homes, offices, guesthouses and restaurants. Ubiquiti UniFi and TP-Link Omada, installed, set up and managed remotely.',
+      lead: 'Wi-Fi without dead spots and a reliable wired network for homes, businesses and guesthouses.',
       cta: 'Get a no-obligation quote',
       features: [
-        ['One system', 'You see and manage the Wi-Fi and the wired network in one app. Access points and connected devices are in the same place.'],
-        ['Performance', 'Fast Wi-Fi on current [[standards|Wi-Fi develops in generations (Wi-Fi 6, 6E, 7). A newer generation handles more devices at once.]], including the spots where the signal drops today.'],
+        ['One system', 'You see and manage the Wi-Fi and the wired network in one app. Access points and connected devices are in one place.'],
+        ['Performance', 'Fast Wi-Fi on current [[standards|Wi-Fi develops in generations (Wi-Fi 6, 6E, 7). A newer generation handles more devices at once.]] and no [[dead spots|Corners where Wi-Fi does not reach because walls, ceilings or distance weaken the signal.]].'],
         ['Easy to extend', 'A new room, office or garden house? We add another [[access point|A device that broadcasts the Wi-Fi. A bigger flat or guesthouse needs more of them for the signal to reach everywhere.]] without redoing the network.'],
         ['Remote management', 'You can check the network on your phone. With your permission we can fix it remotely, without a trip out.'],
       ],
+      nav: ['On this page', [['pribeh', 'What we solve'], ['vyhody', 'What you get'], ['znacky', 'Brands'], ['postup', 'How it works'], ['kontakt', 'Contact']]],
       listTitle: 'Brands we work with',
       brandNote: 'Ubiquiti® and UniFi® are trademarks of Ubiquiti Inc. in the United States and other countries. Other marks belong to their owners.',
       brands: [
@@ -178,7 +179,7 @@ export default {
       story: [
         'Friday evening, a full restaurant, and orders stop going through. At a guesthouse the Wi-Fi in a guest’s room is down. At home the picture vanishes in the middle of a video call.',
         'More depends on your network than you usually notice. We build it for small businesses, doctor’s offices, restaurants, guesthouses and small hotels with no IT person of their own, for households, and for owners of holiday apartments and cottages.',
-        'We start with your space, not with a catalogue: where people work, where guests sit, where you watch TV at home and where the signal drops. Only then do we choose the hardware.',
+        'We start with your space, not with a catalogue: where people work, where guests sit, where you watch TV at home and where the signal drops. Only then do we choose the hardware and plan the [[cabling|Data cables in the walls that connect access points, computers and TVs. A cable is steadier than Wi-Fi and suits anywhere the connection must not drop.]].',
         'We place the Wi-Fi so it is where you need it, including the bedroom, the study and the terrace.',
         'Guests get [[their own network|A separate Wi-Fi for guests. It gets them onto the internet but not to your computers, printer or files.]], so they are comfortable and cannot reach your devices. And of course we set up a [[VPN|A secured tunnel over the internet into your network. From outside you connect as if you were sitting at home.]], so you can safely reach home or the office from anywhere.',
         'You can manage the network yourself from your phone. If you prefer, we can keep an eye on it too. With your permission we can connect remotely and fix some problems without a visit, which helps most with a cottage or an apartment you do not want to travel to for every small thing.',
@@ -395,14 +396,14 @@ export default {
       perk: "hardware, network, backups, care, signage and sound",
       name: 'IT services',
       short: 'Support, backups, cloud and Microsoft 365. We also supply hardware and a meeting room with video conferencing.',
-      title: 'IT services for small businesses and clinics | PC Bastler',
-      meta: "IT for small businesses, clinics and guesthouses: hardware, a secured network, backups, ongoing care, digital signage and sound from one supplier.",
-      lead: "Hardware, network, backups and care for small businesses, clinics and guesthouses. All from us, set up so that it works together.",
+      title: 'IT services and IT support for small businesses and clinics | PC Bastler',
+      meta: "IT support for small businesses, clinics and guesthouses: computers, a secured Wi-Fi network, backups, Microsoft 365, digital signage and sound from one supplier.",
+      lead: "Computers, network, backups and IT support for small businesses, clinics and guesthouses. From one supplier, set up so that it works together.",
       cta: 'Advise me',
       rot: 'manage, back up, secure',
       features: [
-        ['Support and care', 'Regular maintenance, [[servers|A computer that runs non-stop and holds shared files, backups or programs for the whole company.]] and help when something breaks.'],
-        ['Backups and security', 'Local and cloud backups, with updates and access under control.'],
+        ['Support and care', 'Maintenance of computers and [[servers|A computer that runs non-stop and holds shared files, backups or programs for the whole company.]], updates and help when something breaks.'],
+        ['Backups and security', 'Backups in two places, yours and the cloud, with updates and access under control.'],
         [
           'Hardware and equipment',
           'Computers, laptops, monitors and networks: supplied, set up and handed over ready.',
@@ -599,8 +600,9 @@ export default {
           "Audio"
         ]
       },
+      nav: ["On this page", [["typ", "What you run"], ["situacie", "When to call"], ["dodavatel", "One supplier"], ["bezpecnost", "Security"], ["panely", "Signage and sound"], ["postup", "How it works"], ["kontakt", "Contact"]]],
       casesTitle: "When to get in touch",
-      casesLead: "It usually starts with one of these situations.",
+      casesLead: "This is how it usually starts. Do you recognise one of these?",
       cases: [
         [
           "You are opening a new site",
@@ -608,7 +610,7 @@ export default {
         ],
         [
           "The equipment is a mix and nobody knows what is where",
-          "We go through what you have, what needs replacing and what only needs updating. You get an overview and an order of steps, not a shopping list drawn up blind."
+          "We run an IT audit: what you have, what needs replacing and what only needs updating. You get an overview and an order of steps to decide by."
         ],
         [
           "Guests complain about the Wi-Fi",
@@ -628,7 +630,7 @@ export default {
         ]
       ],
       together: {
-        "title": "Everything from one supplier",
+        "title": "All your IT from one supplier",
         "open": "Behind most of these situations sits the same thing: hardware, network and backups from different people that nobody tied together. They should work as one whole.",
         "mark": "work as one whole",
         "body": [
@@ -644,7 +646,7 @@ export default {
       },
       trust: {
         "title": "IT security is part of a good reputation",
-        "lead": "When things work together, they can also be protected properly. And customers and patients now expect it of you. A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When a company’s computers get locked or a fraudulent message goes out from its e-mail, customers and the owner both remember.",
+        "lead": "When things work together, they can also be protected properly. And customers and patients now expect it of you. A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When [[ransomware|A malicious program that encrypts files and demands a ransom to unlock them.]] locks a company’s computers or a [[phishing message|A fake e-mail that poses as a bank, a courier or a colleague and lures you into giving a password or clicking a link.]] goes out from its e-mail, customers and the owner both remember.",
         "layers": [
           [
             "Up-to-date hardware and software",
@@ -656,7 +658,7 @@ export default {
           ],
           [
             "Backups that work",
-            "Local and in the cloud, with a demonstration that restoring works."
+            "Backups on your premises and in the cloud. We test a restore with you, because a backup nobody has tested is only hope."
           ],
           [
             "Regular care",
@@ -666,8 +668,8 @@ export default {
         "note": "Total security does not exist. We do what lowers the risk and shortens the time when something breaks."
       },
       av: {
-        "title": "Digital signage and sound",
-        "lead": "With the basics in order, you can add what guests see and hear. They notice right away that someone looks after the place. We set up digital signage and sound and connect them to your network.",
+        "title": "Digital signage and sound systems",
+        "lead": "With the basics in order, you can add what guests see and hear. They notice that someone looks after the place. We set up [[digital signage|Screens that show a changing menu, notices or a programme. You update the content from a phone or computer.]] and sound and connect them to your network.",
         "blocks": [
           {
             "name": "Digital signage",
@@ -726,7 +728,7 @@ export default {
       story: [
         'Monday morning, the printer will not print, someone has lost their e-mail password, and everyone looks at the one person who “knows a bit about this”. In a small business it is often the owner. At a doctor’s office the nurse, at a guesthouse whoever is at reception.',
         'Your work is the patient, the guest or the customer. Leave the IT to us.',
-        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and [[cloud|Storage on the internet, in a data centre outside your business. A backup there survives a fire or a stolen computer.]] backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
+        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and [[cloud|Storage on the internet, in a data centre outside your business. A backup there survives a fire or a stolen computer.]] backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we handle IT management: maintenance, updates and access, and help when something breaks.',
         'You never notice IT that works, because it works without trouble.',
         'We help households and people who work from home too. We back up photos and documents, move your data to a new laptop, for your parents say, and set everything up. We repair a slow or broken computer and get Wi-Fi working across the whole house.',
       ],

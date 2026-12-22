@@ -138,16 +138,17 @@ export default {
     net: {
       name: 'Sítě a Wi-Fi',
       short: 'Wi-Fi, která dosáhne do každého pokoje, kanceláře i na terasu. Ubiquiti, TP-Link a ve zvláštních případech MikroTik.',
-      title: 'Wi-Fi a sítě pro domácnosti a firmy | PC Bastler',
-      meta: 'Wi-Fi a kabelové sítě pro domácnosti, firmy, penziony a restaurace. Ubiquiti UniFi a TP-Link Omada, montáž, nastavení a správa na dálku.',
-      lead: 'Wi-Fi a kabelová síť pro domácnosti, firmy, provozovny i rekreační objekty, od jednoho bytu po penzion s terasou.',
+      title: 'Wi-Fi síť a kabeláž pro domácnost a firmu | PC Bastler',
+      meta: 'Silná Wi-Fi bez mrtvých míst a kabelová síť pro domácnosti, firmy, penziony a restaurace. Ubiquiti UniFi a TP-Link Omada, montáž, nastavení a správa na dálku.',
+      lead: 'Wi-Fi bez mrtvých míst a spolehlivá kabelová síť pro domácnosti, firmy a penziony.',
       cta: 'Chci nezávaznou nabídku',
       features: [
-        ['Jeden systém', 'Wi-Fi i kabelovou síť vidíte a spravujete v jedné aplikaci. I přístupové body a připojená zařízení máte pohromadě.'],
-        ['Výkon', 'Rychlá Wi-Fi podle aktuálních [[standardů|Wi-Fi se vyvíjí po generacích (Wi-Fi 6, 6E, 7). Novější generace zvládne víc zařízení najednou.]], i tam, kde se dnes signál ztrácí.'],
+        ['Jeden systém', 'Wi-Fi i kabelovou síť vidíte a spravujete v jedné aplikaci. Přístupové body i připojená zařízení máte na jednom místě.'],
+        ['Výkon', 'Rychlá Wi-Fi podle aktuálních [[standardů|Wi-Fi se vyvíjí po generacích (Wi-Fi 6, 6E, 7). Novější generace zvládne víc zařízení najednou.]] a bez [[mrtvých míst|Kouty, kde Wi-Fi nechytá, protože ji tlumí stěny, stropy nebo vzdálenost od zařízení.]].'],
         ['Jde rozšířit', 'Přibude pokoj, kancelář nebo altán? Další [[přístupový bod|Zařízení, které vysílá Wi-Fi. Větší byt nebo penzion jich potřebuje víc, aby signál dosáhl všude.]] přidáme bez předělávání celé sítě.'],
         ['Správa na dálku', 'Na síť se podíváte z mobilu. S vaším souhlasem ji umíme opravit i my, bez cesty na místo.'],
       ],
+      nav: ['Na této stránce', [['pribeh', 'Co řešíme'], ['vyhody', 'Co dostanete'], ['znacky', 'Značky'], ['postup', 'Jak to probíhá'], ['kontakt', 'Kontakt']]],
       listTitle: 'Značky, se kterými pracujeme',
       brandNote: 'Ubiquiti® a UniFi® jsou ochranné známky společnosti Ubiquiti Inc. v USA a jiných zemích. Ostatní značky patří jejich vlastníkům.',
       brands: [
@@ -171,7 +172,7 @@ export default {
       story: [
         'Pátek večer, plná restaurace, a objednávky se přestanou odesílat. V penzionu nejde hostovi na pokoji Wi-Fi. Doma uprostřed videohovoru zmizí obraz.',
         'Na síti stojí víc, než si běžně všimnete. Děláme ji pro malé firmy, ordinace, restaurace, penziony a menší hotely bez vlastního IT člověka, pro domácnosti i pro majitele apartmánů, chat a chalup.',
-        'Začínáme u vašeho prostoru, ne u katalogu: kde se pracuje, kde sedí hosté, kde se doma díváte na televizi a kde se signál ztrácí. Teprve potom vybíráme techniku.',
+        'Začínáme u vašeho prostoru, ne u katalogu: kde se pracuje, kde sedí hosté, kde se doma díváte na televizi a kde se signál ztrácí. Teprve potom vybíráme techniku a plánujeme [[kabeláž|Datové kabely ve zdech, které spojují přístupové body, počítače a televize. Kabel je stabilnější než Wi-Fi a hodí se všude, kde se spojení nesmí trhat.]].',
         'Wi-Fi rozmístíme tak, aby byla tam, kde ji potřebujete, i v ložnici, v pracovně nebo na terase.',
         'Hostům uděláme [[vlastní síť|Samostatná Wi-Fi pro hosty. Dostanou se přes ni na internet, ale ne k vašim počítačům, tiskárně nebo souborům.]], aby měli pohodlí a nedostali se k vašim zařízením. A samozřejmě nastavíme [[VPN|Zabezpečený tunel přes internet do vaší sítě. Zvenku se k ní připojíte, jako byste seděli doma.]], takže se domů či do firmy bezpečně dostanete odkudkoli.',
         'Síť si můžete spravovat sami z mobilu. Pokud chcete, dohlédneme na ni i my. S vaším souhlasem se k ní umíme připojit na dálku a část problémů vyřešit bez návštěvy, což se hodí hlavně u chaty nebo apartmánu, kam nechcete jezdit kvůli každé drobnosti.',
@@ -388,16 +389,16 @@ export default {
       perk: "technika, síť, zálohy, správa, panely a zvuk",
       name: 'IT služby',
       short: 'Správa, zálohy, cloud a Microsoft 365. Dodáme i techniku a zasedačku s videokonferencí.',
-      title: 'IT služby pro malé firmy a ordinace | PC Bastler',
-      meta: "IT pro malé firmy, ordinace a penziony: technika, bezpečná síť, zálohy, správa, digitální panely a ozvučení od jednoho dodavatele.",
-      lead: "Technika, síť, zálohy a správa pro malé firmy, ordinace a penziony. Všechno od nás, nastavené tak, aby to spolu fungovalo.",
+      title: 'IT služby a správa IT pro malé firmy a ordinace | PC Bastler',
+      meta: "IT podpora a správa IT pro malé firmy, ordinace a penziony: počítače, zabezpečená Wi-Fi síť, zálohy dat, Microsoft 365, digitální panely a ozvučení od jednoho dodavatele.",
+      lead: "Počítače, síť, zálohy a IT podpora pro malé firmy, ordinace a penziony. Od jednoho dodavatele, nastavené tak, aby to spolu fungovalo.",
       cta: 'Poraďte mi',
       rot: 'spravíme, zálohujeme, zabezpečíme',
       features: [
-        ['Správa a podpora', 'Pravidelná údržba, [[servery|Počítač, který běží nepřetržitě a drží společné soubory, zálohy nebo programy pro celou firmu.]] a pomoc, když se něco pokazí.'],
+        ['Správa a podpora', 'Údržba počítačů a [[serverů|Počítač, který běží nepřetržitě a drží společné soubory, zálohy nebo programy pro celou firmu.]], aktualizace a pomoc, když se něco pokazí.'],
         [
           'Zálohy a zabezpečení',
-          'Zálohujeme lokálně i do cloudu a držíme aktualizace a přístupy pod kontrolou.',
+          'Zálohujeme na dvě místa, u vás i do cloudu, a držíme aktualizace a přístupy pod kontrolou.',
         ],
         ['Technika a vybavení', 'Počítače, notebooky, monitory i sítě: dodáme, nastavíme a předáme hotové.'],
         ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem. Poradu spustíte jedním klepnutím.'],
@@ -589,8 +590,9 @@ export default {
           "Audio technika"
         ]
       },
+      nav: ["Na této stránce", [["typ", "Co provozujete"], ["situacie", "Kdy se ozvat"], ["dodavatel", "Jeden dodavatel"], ["bezpecnost", "Bezpečnost"], ["panely", "Panely a zvuk"], ["postup", "Jak to probíhá"], ["kontakt", "Kontakt"]]],
       casesTitle: "Kdy se nám ozvat",
-      casesLead: "Většinou to začne jednou z těchto situací.",
+      casesLead: "Takhle to obvykle začíná. Poznáte se v některé z nich?",
       cases: [
         [
           "Otevíráte novou provozovnu",
@@ -598,7 +600,7 @@ export default {
         ],
         [
           "Technika je promíchaná a nikdo neví, co kde je",
-          "Projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, ne nákupní seznam naslepo."
+          "Uděláme IT audit: projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, podle kterého se dá rozhodovat."
         ],
         [
           "Hosté si stěžují na Wi-Fi",
@@ -618,7 +620,7 @@ export default {
         ]
       ],
       together: {
-        "title": "Všechno od jednoho dodavatele",
+        "title": "Celé IT od jednoho dodavatele",
         "open": "Za většinou těchto situací stojí totéž: technika, síť a zálohy od různých lidí, které nikdo nesladil. Mají fungovat jako jeden celek.",
         "mark": "fungovat jako jeden celek",
         "body": [
@@ -634,7 +636,7 @@ export default {
       },
       trust: {
         "title": "IT bezpečnost patří k dobré pověsti",
-        "lead": "Když věci fungují spolu, dají se i pořádně chránit. A dnes to od vás čekají zákazníci i pacienti. Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě zamknou počítače nebo z jejího e-mailu odejde podvodná zpráva, zapamatuje si to zákazník i majitel.",
+        "lead": "Když věci fungují spolu, dají se i pořádně chránit. A dnes to od vás čekají zákazníci i pacienti. Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě počítače zamkne [[ransomware|Škodlivý program, který zašifruje soubory a za jejich odemčení chce výkupné.]] nebo z jejího e-mailu odejde [[phishingová zpráva|Podvodný e-mail, který se tváří jako banka, kurýr nebo kolega a láká na heslo či kliknutí.]], zapamatuje si to zákazník i majitel.",
         "layers": [
           [
             "Aktuální technika a software",
@@ -646,7 +648,7 @@ export default {
           ],
           [
             "Zálohy, které fungují",
-            "Lokálně i do cloudu, s ukázkou, že se dají obnovit."
+            "Zálohy u vás i v cloudu. Obnovu si vyzkoušíme společně, protože záloha, kterou nikdo nevyzkoušel, je jen naděje."
           ],
           [
             "Pravidelná správa",
@@ -656,8 +658,8 @@ export default {
         "note": "Stoprocentní bezpečnost neexistuje. Děláme to, co snižuje riziko a zkracuje čas, když se něco pokazí."
       },
       av: {
-        "title": "Digitální panely a zvuk",
-        "lead": "Když je základ v pořádku, dá se přidat i to, co host vidí a slyší. Host hned pozná, že se o provoz někdo stará. Připravíme digitální panely i ozvučení a připojíme je do vaší sítě.",
+        "title": "Digitální panely a ozvučení",
+        "lead": "Když je základ v pořádku, dá se přidat i to, co host vidí a slyší. Host si všimne, že se o provoz někdo stará. Připravíme [[digitální panely|Obrazovky, na kterých se mění menu, oznámení nebo program. Obsah upravíte z mobilu nebo počítače.]] i ozvučení a připojíme je do vaší sítě.",
         "blocks": [
           {
             "name": "Digitální panely",
@@ -716,7 +718,7 @@ export default {
       story: [
         'Pondělí ráno, tiskárna netiskne, někdo neví heslo k e-mailu a všichni se podívají na jediného člověka, který „tomu trochu rozumí“. V malé firmě to bývá majitel. V ordinaci sestra, v penzionu ten, kdo je zrovna na recepci.',
         'Vaše práce je pacient, host nebo zákazník. IT nechte vyřídit nám.',
-        'Pro malé firmy, ordinace, restaurace, penziony a menší hotely dodáme a nastavíme techniku, zavedeme zálohy lokálně i do [[cloudu|Úložiště na internetu, v datovém centru mimo vaši firmu. Záloha tam přežije i požár nebo krádež počítače.]], připravíme [[Microsoft 365|Kancelářské programy od Microsoftu v předplatném: firemní e-mail, Word, Excel, Teams a úložiště OneDrive.]] nebo zasedačku s videokonferencí. Potom se staráme o údržbu, aktualizace a přístupy a pomůžeme, když se něco pokazí.',
+        'Pro malé firmy, ordinace, restaurace, penziony a menší hotely dodáme a nastavíme techniku, zavedeme zálohy lokálně i do [[cloudu|Úložiště na internetu, v datovém centru mimo vaši firmu. Záloha tam přežije i požár nebo krádež počítače.]], připravíme [[Microsoft 365|Kancelářské programy od Microsoftu v předplatném: firemní e-mail, Word, Excel, Teams a úložiště OneDrive.]] nebo zasedačku s videokonferencí. Potom se staráme o správu IT: údržbu, aktualizace a přístupy, a pomůžeme, když se něco pokazí.',
         'O fungující IT nevíte, protože funguje bez starostí.',
         'Pomáháme i domácnostem a lidem, kteří pracují z domova. Zálohujeme fotky a doklady, přeneseme data na nový notebook, například pro rodiče, a vše nastavíme. Opravíme pomalý nebo pokažený počítač a rozběhneme Wi-Fi v celém domě.',
       ],
