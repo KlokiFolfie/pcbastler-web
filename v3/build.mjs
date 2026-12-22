@@ -481,6 +481,15 @@ const featuresOf = (s, id, list = s.features, icons = featureIcons[id], cls = ''
 
 function servicePage(site, lang, siteKey, id) {
   const t = content[lang], s = t.services[id], here = pathOf(lang, id);
+  const sl = s.starlink;
+  const starlink = sl ? `<section class="section" id="starlink" aria-labelledby="h-starlink">
+  <div class="container">
+    <h2 id="h-starlink">${esc(sl.title)}</h2>
+    <p class="lead">${esc(sl.lead)}</p>
+    ${featuresOf(s, id, sl.cards, ['house-wifi', 'store', 'map-pin'], ' features--3')}
+    <div class="sheets"><div class="sheet"><h3>${esc(sl.bestTitle)}</h3><ul class="rows">${sl.best.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><p class="muted">${esc(sl.note)}</p></div></div>
+  </div>
+</section>` : '';
   const steps = s.steps ? `<section class="section on-dark" aria-labelledby="h-steps">
   <div class="container">
     <h2 id="h-steps">${esc(s.stepsTitle)}</h2>
@@ -634,6 +643,7 @@ function servicePage(site, lang, siteKey, id) {
     ${sheetsOf(s)}${logosOf(s, here)}
   </div>
 </section>
+${starlink}
 ${seg}
 ${it}
 ${calc}
