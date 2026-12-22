@@ -1123,3 +1123,13 @@ main > .story + .section::before { content: none; }
   .form [aria-invalid="true"] { animation: shake 240ms var(--ease-out); }
   @keyframes shake { 20% { translate: -5px 0; } 40% { translate: 4px 0; } 60% { translate: -3px 0; } 80% { translate: 1px 0; } }
 }
+
+/* ---------- "On this page" bar of long service pages: sticks under the floating nav, the section being read is marked ---------- */
+html:has(.onpage) { scroll-padding-top: 148px; }
+.onpage { position: sticky; top: 78px; z-index: var(--z-sticky); background: var(--color-paper); border-block: var(--rule-hair) solid var(--color-rule-2); }
+.onpage ul { position: relative; display: flex; gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+.onpage ul::-webkit-scrollbar { display: none; }
+.onpage a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-md); border-bottom: 3px solid transparent; color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; text-decoration: none; white-space: nowrap; transition: color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.onpage a:hover { color: var(--color-ink); border-bottom-color: var(--color-rule-2); }
+.onpage a[aria-current="true"] { color: var(--color-ink); border-bottom-color: var(--color-accent-edge); }
+.onpage a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }

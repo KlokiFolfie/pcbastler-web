@@ -388,16 +388,16 @@ export default {
       perk: "technika, síť, zálohy, správa, panely a zvuk",
       name: 'IT služby',
       short: 'Správa, zálohy, cloud a Microsoft 365. Dodáme i techniku a zasedačku s videokonferencí.',
-      title: 'IT služby pro malé firmy a ordinace | PC Bastler',
-      meta: "IT pro malé firmy, ordinace a penziony: technika, bezpečná síť, zálohy, správa, digitální panely a ozvučení od jednoho dodavatele.",
-      lead: "Technika, síť, zálohy a správa pro malé firmy, ordinace a penziony. Všechno od nás, nastavené tak, aby to spolu fungovalo.",
+      title: 'IT služby a správa IT pro malé firmy a ordinace | PC Bastler',
+      meta: "IT podpora a správa IT pro malé firmy, ordinace a penziony: počítače, zabezpečená Wi-Fi síť, zálohy dat, Microsoft 365, digitální panely a ozvučení od jednoho dodavatele.",
+      lead: "Počítače, síť, zálohy a IT podpora pro malé firmy, ordinace a penziony. Od jednoho dodavatele, nastavené tak, aby to spolu fungovalo.",
       cta: 'Poraďte mi',
       rot: 'spravíme, zálohujeme, zabezpečíme',
       features: [
-        ['Správa a podpora', 'Pravidelná údržba, [[servery|Počítač, který běží nepřetržitě a drží společné soubory, zálohy nebo programy pro celou firmu.]] a pomoc, když se něco pokazí.'],
+        ['Správa a podpora', 'Údržba počítačů a [[serverů|Počítač, který běží nepřetržitě a drží společné soubory, zálohy nebo programy pro celou firmu.]], aktualizace a pomoc, když se něco pokazí.'],
         [
           'Zálohy a zabezpečení',
-          'Zálohujeme lokálně i do cloudu a držíme aktualizace a přístupy pod kontrolou.',
+          'Zálohujeme na dvě místa, u vás i do cloudu, a držíme aktualizace a přístupy pod kontrolou.',
         ],
         ['Technika a vybavení', 'Počítače, notebooky, monitory i sítě: dodáme, nastavíme a předáme hotové.'],
         ['Videokonference', 'Zasedačka s kamerou, mikrofony a displejem. Poradu spustíte jedním klepnutím.'],
@@ -589,8 +589,9 @@ export default {
           "Audio technika"
         ]
       },
+      nav: ["Na této stránce", [["typ", "Co provozujete"], ["situacie", "Kdy se ozvat"], ["dodavatel", "Jeden dodavatel"], ["bezpecnost", "Bezpečnost"], ["panely", "Panely a zvuk"], ["postup", "Jak to probíhá"], ["kontakt", "Kontakt"]]],
       casesTitle: "Kdy se nám ozvat",
-      casesLead: "Většinou to začne jednou z těchto situací.",
+      casesLead: "Takhle to obvykle začíná. Poznáte se v některé z nich?",
       cases: [
         [
           "Otevíráte novou provozovnu",
@@ -598,7 +599,7 @@ export default {
         ],
         [
           "Technika je promíchaná a nikdo neví, co kde je",
-          "Projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, ne nákupní seznam naslepo."
+          "Uděláme IT audit: projdeme, co máte, co je třeba vyměnit a co stačí aktualizovat. Dostanete přehled a pořadí kroků, podle kterého se dá rozhodovat."
         ],
         [
           "Hosté si stěžují na Wi-Fi",
@@ -618,7 +619,7 @@ export default {
         ]
       ],
       together: {
-        "title": "Všechno od jednoho dodavatele",
+        "title": "Celé IT od jednoho dodavatele",
         "open": "Za většinou těchto situací stojí totéž: technika, síť a zálohy od různých lidí, které nikdo nesladil. Mají fungovat jako jeden celek.",
         "mark": "fungovat jako jeden celek",
         "body": [
@@ -634,7 +635,7 @@ export default {
       },
       trust: {
         "title": "IT bezpečnost patří k dobré pověsti",
-        "lead": "Když věci fungují spolu, dají se i pořádně chránit. A dnes to od vás čekají zákazníci i pacienti. Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě zamknou počítače nebo z jejího e-mailu odejde podvodná zpráva, zapamatuje si to zákazník i majitel.",
+        "lead": "Když věci fungují spolu, dají se i pořádně chránit. A dnes to od vás čekají zákazníci i pacienti. Host nechá v penzionu údaje o platbě. Pacient řekne ordinaci víc než kdokoli jiný. Když firmě počítače zamkne [[ransomware|Škodlivý program, který zašifruje soubory a za jejich odemčení chce výkupné.]] nebo z jejího e-mailu odejde [[phishingová zpráva|Podvodný e-mail, který se tváří jako banka, kurýr nebo kolega a láká na heslo či kliknutí.]], zapamatuje si to zákazník i majitel.",
         "layers": [
           [
             "Aktuální technika a software",
@@ -646,7 +647,7 @@ export default {
           ],
           [
             "Zálohy, které fungují",
-            "Lokálně i do cloudu, s ukázkou, že se dají obnovit."
+            "Zálohy u vás i v cloudu. Obnovu si vyzkoušíme společně, protože záloha, kterou nikdo nevyzkoušel, je jen naděje."
           ],
           [
             "Pravidelná správa",
@@ -656,8 +657,8 @@ export default {
         "note": "Stoprocentní bezpečnost neexistuje. Děláme to, co snižuje riziko a zkracuje čas, když se něco pokazí."
       },
       av: {
-        "title": "Digitální panely a zvuk",
-        "lead": "Když je základ v pořádku, dá se přidat i to, co host vidí a slyší. Host hned pozná, že se o provoz někdo stará. Připravíme digitální panely i ozvučení a připojíme je do vaší sítě.",
+        "title": "Digitální panely a ozvučení",
+        "lead": "Když je základ v pořádku, dá se přidat i to, co host vidí a slyší. Host si všimne, že se o provoz někdo stará. Připravíme [[digitální panely|Obrazovky, na kterých se mění menu, oznámení nebo program. Obsah upravíte z mobilu nebo počítače.]] i ozvučení a připojíme je do vaší sítě.",
         "blocks": [
           {
             "name": "Digitální panely",
@@ -716,7 +717,7 @@ export default {
       story: [
         'Pondělí ráno, tiskárna netiskne, někdo neví heslo k e-mailu a všichni se podívají na jediného člověka, který „tomu trochu rozumí“. V malé firmě to bývá majitel. V ordinaci sestra, v penzionu ten, kdo je zrovna na recepci.',
         'Vaše práce je pacient, host nebo zákazník. IT nechte vyřídit nám.',
-        'Pro malé firmy, ordinace, restaurace, penziony a menší hotely dodáme a nastavíme techniku, zavedeme zálohy lokálně i do [[cloudu|Úložiště na internetu, v datovém centru mimo vaši firmu. Záloha tam přežije i požár nebo krádež počítače.]], připravíme [[Microsoft 365|Kancelářské programy od Microsoftu v předplatném: firemní e-mail, Word, Excel, Teams a úložiště OneDrive.]] nebo zasedačku s videokonferencí. Potom se staráme o údržbu, aktualizace a přístupy a pomůžeme, když se něco pokazí.',
+        'Pro malé firmy, ordinace, restaurace, penziony a menší hotely dodáme a nastavíme techniku, zavedeme zálohy lokálně i do [[cloudu|Úložiště na internetu, v datovém centru mimo vaši firmu. Záloha tam přežije i požár nebo krádež počítače.]], připravíme [[Microsoft 365|Kancelářské programy od Microsoftu v předplatném: firemní e-mail, Word, Excel, Teams a úložiště OneDrive.]] nebo zasedačku s videokonferencí. Potom se staráme o správu IT: údržbu, aktualizace a přístupy, a pomůžeme, když se něco pokazí.',
         'O fungující IT nevíte, protože funguje bez starostí.',
         'Pomáháme i domácnostem a lidem, kteří pracují z domova. Zálohujeme fotky a doklady, přeneseme data na nový notebook, například pro rodiče, a vše nastavíme. Opravíme pomalý nebo pokažený počítač a rozběhneme Wi-Fi v celém domě.',
       ],

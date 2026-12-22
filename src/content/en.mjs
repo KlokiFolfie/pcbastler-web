@@ -395,14 +395,14 @@ export default {
       perk: "hardware, network, backups, care, signage and sound",
       name: 'IT services',
       short: 'Support, backups, cloud and Microsoft 365. We also supply hardware and a meeting room with video conferencing.',
-      title: 'IT services for small businesses and clinics | PC Bastler',
-      meta: "IT for small businesses, clinics and guesthouses: hardware, a secured network, backups, ongoing care, digital signage and sound from one supplier.",
-      lead: "Hardware, network, backups and care for small businesses, clinics and guesthouses. All from us, set up so that it works together.",
+      title: 'IT services and IT support for small businesses and clinics | PC Bastler',
+      meta: "IT support for small businesses, clinics and guesthouses: computers, a secured Wi-Fi network, backups, Microsoft 365, digital signage and sound from one supplier.",
+      lead: "Computers, network, backups and IT support for small businesses, clinics and guesthouses. From one supplier, set up so that it works together.",
       cta: 'Advise me',
       rot: 'manage, back up, secure',
       features: [
-        ['Support and care', 'Regular maintenance, [[servers|A computer that runs non-stop and holds shared files, backups or programs for the whole company.]] and help when something breaks.'],
-        ['Backups and security', 'Local and cloud backups, with updates and access under control.'],
+        ['Support and care', 'Maintenance of computers and [[servers|A computer that runs non-stop and holds shared files, backups or programs for the whole company.]], updates and help when something breaks.'],
+        ['Backups and security', 'Backups in two places, yours and the cloud, with updates and access under control.'],
         [
           'Hardware and equipment',
           'Computers, laptops, monitors and networks: supplied, set up and handed over ready.',
@@ -599,8 +599,9 @@ export default {
           "Audio"
         ]
       },
+      nav: ["On this page", [["typ", "What you run"], ["situacie", "When to call"], ["dodavatel", "One supplier"], ["bezpecnost", "Security"], ["panely", "Signage and sound"], ["postup", "How it works"], ["kontakt", "Contact"]]],
       casesTitle: "When to get in touch",
-      casesLead: "It usually starts with one of these situations.",
+      casesLead: "This is how it usually starts. Do you recognise one of these?",
       cases: [
         [
           "You are opening a new site",
@@ -608,7 +609,7 @@ export default {
         ],
         [
           "The equipment is a mix and nobody knows what is where",
-          "We go through what you have, what needs replacing and what only needs updating. You get an overview and an order of steps, not a shopping list drawn up blind."
+          "We run an IT audit: what you have, what needs replacing and what only needs updating. You get an overview and an order of steps to decide by."
         ],
         [
           "Guests complain about the Wi-Fi",
@@ -628,7 +629,7 @@ export default {
         ]
       ],
       together: {
-        "title": "Everything from one supplier",
+        "title": "All your IT from one supplier",
         "open": "Behind most of these situations sits the same thing: hardware, network and backups from different people that nobody tied together. They should work as one whole.",
         "mark": "work as one whole",
         "body": [
@@ -644,7 +645,7 @@ export default {
       },
       trust: {
         "title": "IT security is part of a good reputation",
-        "lead": "When things work together, they can also be protected properly. And customers and patients now expect it of you. A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When a company’s computers get locked or a fraudulent message goes out from its e-mail, customers and the owner both remember.",
+        "lead": "When things work together, they can also be protected properly. And customers and patients now expect it of you. A guest leaves payment details at a guesthouse. A patient tells a clinic more than anyone else. When [[ransomware|A malicious program that encrypts files and demands a ransom to unlock them.]] locks a company’s computers or a [[phishing message|A fake e-mail that poses as a bank, a courier or a colleague and lures you into giving a password or clicking a link.]] goes out from its e-mail, customers and the owner both remember.",
         "layers": [
           [
             "Up-to-date hardware and software",
@@ -656,7 +657,7 @@ export default {
           ],
           [
             "Backups that work",
-            "Local and in the cloud, with a demonstration that restoring works."
+            "Backups on your premises and in the cloud. We test a restore with you, because a backup nobody has tested is only hope."
           ],
           [
             "Regular care",
@@ -666,8 +667,8 @@ export default {
         "note": "Total security does not exist. We do what lowers the risk and shortens the time when something breaks."
       },
       av: {
-        "title": "Digital signage and sound",
-        "lead": "With the basics in order, you can add what guests see and hear. They notice right away that someone looks after the place. We set up digital signage and sound and connect them to your network.",
+        "title": "Digital signage and sound systems",
+        "lead": "With the basics in order, you can add what guests see and hear. They notice that someone looks after the place. We set up [[digital signage|Screens that show a changing menu, notices or a programme. You update the content from a phone or computer.]] and sound and connect them to your network.",
         "blocks": [
           {
             "name": "Digital signage",
@@ -726,7 +727,7 @@ export default {
       story: [
         'Monday morning, the printer will not print, someone has lost their e-mail password, and everyone looks at the one person who “knows a bit about this”. In a small business it is often the owner. At a doctor’s office the nurse, at a guesthouse whoever is at reception.',
         'Your work is the patient, the guest or the customer. Leave the IT to us.',
-        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and [[cloud|Storage on the internet, in a data centre outside your business. A backup there survives a fire or a stolen computer.]] backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we look after maintenance, updates and access, and help when something breaks.',
+        'For small businesses, doctors’ offices, restaurants, guesthouses and small hotels we supply and set up hardware, put local and [[cloud|Storage on the internet, in a data centre outside your business. A backup there survives a fire or a stolen computer.]] backups in place, and prepare [[Microsoft 365|Microsoft’s office apps as a subscription: business e-mail, Word, Excel, Teams and OneDrive storage.]] or a meeting room with video conferencing. After that we handle IT management: maintenance, updates and access, and help when something breaks.',
         'You never notice IT that works, because it works without trouble.',
         'We help households and people who work from home too. We back up photos and documents, move your data to a new laptop, for your parents say, and set everything up. We repair a slow or broken computer and get Wi-Fi working across the whole house.',
       ],
